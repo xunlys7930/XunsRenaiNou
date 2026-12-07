@@ -7,6 +7,7 @@ import { ComicOverlays } from '../components/fx/ComicOverlays.tsx';
 import { ParticleCanvas } from '../components/fx/ParticleCanvas.tsx';
 import { ShaderStage } from '../components/fx/ShaderStage.tsx';
 import { TegakiAtmosphere } from '../components/fx/TegakiAtmosphere.tsx';
+import { POP_BLUE, POP_CREAM, POP_ORANGE, PopPaperGrainOverlay, SceneWipeOverlay } from '../components/pop/PopGraphics.tsx';
 import { SHOT_MANIFEST } from '../lib/storyboard.ts';
 import {
   MV_FPS,
@@ -15,8 +16,13 @@ import {
   getOnsetImpulse,
   getShotAtFrame,
   sampleFrameBand,
+  secToFrame,
 } from '../lib/timeline.ts';
 import type { BeatPoint, RenaiNouProps } from '../types/mv.ts';
+import { Act1IntroAndTitlePop } from './acts/Act1IntroAndTitlePop.tsx';
+import { Act3VerseA1Pop } from './acts/Act3VerseA1Pop.tsx';
+import { Act4PreChorusB1Pop } from './acts/Act4PreChorusB1Pop.tsx';
+import { Act5Chorus1Pop } from './acts/Act5Chorus1Pop.tsx';
 
 function computeBeatIndices(
   timeSec: number,
@@ -83,6 +89,73 @@ export const RenaiNouFull: React.FC<RenaiNouProps> = ({
   const rmsEnergy = sampleFrameBand(frameCurves, frame, 'rms', shot.energyBias ?? 0.45);
   const bassEnergy = sampleFrameBand(frameCurves, frame, 'bass', shot.energyBias ?? 0.4);
   const effectiveEnergy = Math.min(1, 0.65 * rmsEnergy + 0.35 * bassEnergy);
+  const beatFlip = Math.floor((timeSec * audioAnalysis.bpm) / 60);
+
+  if (timeSec < 82.1) {
+    const actIdx =
+      timeSec >= 57.3 ? 3 : timeSec >= 37.19 ? 2 : timeSec >= 18.85 ? 1 : 0;
+    const actStartSec = [0, 18.85, 37.19, 57.3][actIdx];
+    const actSf = Math.max(0, frame - secToFrame(actStartSec));
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: POP_CREAM, overflow: 'hidden' }}>
+        {audioFile && <Audio src={staticFile(audioFile)} startFrom={sliceOffsetFrames} />}
+
+        {actIdx === 0 && (
+          <Act1IntroAndTitlePop
+            absFrame={frame}
+            timeSec={timeSec}
+            beatImpulse={beatImpulse}
+            kickImpulse={kickImpulse}
+            beatFlip={beatFlip}
+            frameCurves={frameCurves}
+            availableAssets={availableAssets}
+          />
+        )}
+        {actIdx === 1 && (
+          <Act3VerseA1Pop
+            absFrame={frame}
+            timeSec={timeSec}
+            beatImpulse={beatImpulse}
+            beatFlip={beatFlip}
+            availableAssets={availableAssets}
+          />
+        )}
+        {actIdx === 2 && (
+          <Act4PreChorusB1Pop
+            absFrame={frame}
+            timeSec={timeSec}
+            beatImpulse={beatImpulse}
+            availableAssets={availableAssets}
+          />
+        )}
+        {actIdx === 3 && (
+          <Act5Chorus1Pop
+            absFrame={frame}
+            timeSec={timeSec}
+            beatImpulse={beatImpulse}
+            kickImpulse={kickImpulse}
+            beatFlip={beatFlip}
+            frameCurves={frameCurves}
+            availableAssets={availableAssets}
+          />
+        )}
+
+        {actIdx > 0 && actSf < 7 && (
+          <SceneWipeOverlay sf={actSf} color={actIdx % 2 === 1 ? POP_BLUE : POP_ORANGE} />
+        )}
+
+        <ZhSubtitleBar
+          timeSec={timeSec}
+          cues={wordsTimeline.cues}
+          zhTranslations={zhTranslations}
+          visible={showZhSubtitles}
+        />
+
+        <PopPaperGrainOverlay frame={frame} />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#FAF7F2' }}>

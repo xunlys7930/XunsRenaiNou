@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Img, interpolate, spring, staticFile } from 'remotion';
+import { AbsoluteFill, Img, interpolate, spring, staticFile } from 'remotion';
 import { clamp01, sampleFrameBand } from '../../lib/timeline.ts';
 import type { FrameCurves } from '../../types/mv.ts';
 
@@ -587,3 +587,112 @@ export const PopCharacterCard: React.FC<{
     </div>
   );
 };
+
+export function pickTwoFrameAsset(
+  primary: string,
+  secondary: string,
+  availableAssets: Record<string, boolean>,
+  beatFlip: number
+): string | undefined {
+  const hasA = Boolean(availableAssets[primary]);
+  const hasB = Boolean(availableAssets[secondary]);
+  if (hasA && hasB) return beatFlip % 2 === 0 ? primary : secondary;
+  if (hasA) return primary;
+  if (hasB) return secondary;
+  return undefined;
+}
+
+export const PopWordSticker: React.FC<{
+  text: string;
+  enterFrame: number;
+  bg?: string;
+  fg?: string;
+  fontSize?: number;
+  rotateDeg?: number;
+  fromX?: number;
+  fromY?: number;
+  vertical?: boolean;
+  fontFamily?: string;
+}> = ({
+  text,
+  enterFrame,
+  bg = '#FFFFFF',
+  fg = POP_INK,
+  fontSize = 84,
+  rotateDeg = 0,
+  fromX = 0,
+  fromY = 60,
+  vertical = false,
+  fontFamily = POP_SANS,
+}) => {
+  if (enterFrame < 0) return null;
+  const s = popSpring(enterFrame, 0, { damping: 11, stiffness: 280, mass: 0.55 });
+  const tx = interpolate(s, [0, 1], [fromX, 0]);
+  const ty = interpolate(s, [0, 1], [fromY, 0]);
+  const sc = interpolate(s, [0, 1], [0.68, 1]);
+
+  return (
+    <div
+      style={{
+        display: 'inline-block',
+        backgroundColor: bg,
+        color: fg,
+        border: `6px solid ${POP_INK}`,
+        borderRadius: 20,
+        padding: vertical ? '22px 16px' : '12px 28px',
+        boxShadow: `10px 10px 0 ${POP_INK}`,
+        fontSize,
+        fontWeight: 900,
+        fontFamily,
+        letterSpacing: 3,
+        lineHeight: 1.08,
+        whiteSpace: 'nowrap',
+        writingMode: vertical ? 'vertical-rl' : undefined,
+        textOrientation: vertical ? 'upright' : undefined,
+        transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rotateDeg}deg) scale(${sc.toFixed(3)})`,
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
+export const SceneWipeOverlay: React.FC<{ sf: number; color: string }> = ({ sf, color }) => {
+  const p = clamp01(sf / 7);
+  const eased = 1 - Math.pow(1 - p, 3);
+  const shift = eased * 135;
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden', zIndex: 30 }}>
+      <div
+        style={{
+          position: 'absolute',
+          top: '-10%',
+          bottom: '-10%',
+          left: '-15%',
+          width: '130%',
+          transform: `translateX(${shift.toFixed(1)}%) skewX(-14deg)`,
+          display: 'flex',
+        }}
+      >
+        <div style={{ flex: 1, backgroundColor: color }} />
+        <div style={{ width: 28, backgroundColor: '#FFFFFF' }} />
+        <div style={{ width: 16, backgroundColor: POP_INK }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const PopPaperGrainOverlay: React.FC<{ frame: number }> = ({ frame }) => (
+  <AbsoluteFill
+    style={{
+      backgroundImage: POP_GRAIN_URI,
+      backgroundRepeat: 'repeat',
+      backgroundSize: '96px 96px',
+      backgroundPosition: `${(Math.floor(frame / 5) * 13) % 96}px ${(Math.floor(frame / 5) * 9) % 96}px`,
+      mixBlendMode: 'multiply',
+      opacity: 0.24,
+      pointerEvents: 'none',
+      zIndex: 50,
+    }}
+  />
+);

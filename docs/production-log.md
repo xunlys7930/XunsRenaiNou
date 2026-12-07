@@ -47,12 +47,34 @@
 ## 4. Pop-Tegaki 标杆 Demo 定型里程碑（`2026-12-07 16:40`）
 
 * **用户拍板**：`PopDemoSlice`（`00:57.30–01:15.47`，6 幕波普动态图形 + 纯平涂抠底角色 + 底部中文字幕条）通过完整视觉验收，正式作为后续全片统一画风与工程基准（`ok，就按照这个风格来了`）。
-* **已入库波普角色资产（`public/assets/demo/`，4 张原画 → 6 张紧致透明 PNG）**：
+* **已入库波普角色资产（`public/assets/demo/` & `public/assets/pop/`，共 8 张原画 → 14 张紧致透明 PNG）**：
   * `demo-01-sway.png` & `demo-01-sway-b.png`（`877×889`，`--cutout-bg --tight --seal-bottom` 2×1 双人卡拍摇摆，经品红底 QA 验证围裙/裙摆零渗漏）；
   * `demo-02-deepseek-pop.png`（`1138×1223`，`--cutout-bg --tight --seal-bottom` DeepSeek 指点挑眉立绘）；
   * `demo-03-claude-pop.png`（`1216×1238`，`--cutout-bg --tight --seal-bottom` Claude 竖书遮面锐利眼神立绘）；
-  * `demo-04-chibi-chaos.png` & `demo-04-chibi-chaos-b.png`（`849×708`，`--cutout-bg --tight` 2×1 Q 版扑抱 & 竖书拦截含小螃蟹）。
+  * `demo-04-chibi-chaos.png` & `demo-04-chibi-chaos-b.png`（`849×708`，`--cutout-bg --tight` 2×1 Q 版扑抱 & 竖书拦截含小螃蟹）；
+  * **Batch A（`4 / 4` 已入库 `public/assets/pop/`，`S++` 经品红底 QA 全检通过）**：
+    * `pop-a1-bowl-panic` / `-b`（`820×933`，`--cutout-bg --tight --seal-bottom` 鲸碗偷瞄与慌张掩饰）；
+    * `pop-a2-eye-contact-freeze` / `-b`（`772×856`，`--cutout-bg --tight --seal-bottom` 锐利侧目对视与呆住）；
+    * `pop-a3-unsaid-split` / `-b`（`837×941`，`--cutout-bg --tight --seal-bottom` 抱尾嘴硬与轻压书角）；
+    * `pop-a4-chibi-123` / `-b`（`791×943`，`--cutout-bg --tight` Q 版比 3 计数与轻敲书本吐槽）。
+  * **正片模块化重构进度**：已完成 **Acts 1–5（`00:00.0 – 01:22.1`，全片前半程）** Pop-Tegaki 舞台（[Act1IntroAndTitlePop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act1IntroAndTitlePop.tsx)、[Act3VerseA1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act3VerseA1Pop.tsx)、[Act4PreChorusB1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act4PreChorusB1Pop.tsx)、[Act5Chorus1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act5Chorus1Pop.tsx)）并无缝挂载进 `RenaiNouFull`。
 * **工程与字幕基线落地**：
   * **Scene 3 修正与 Scene 4 留白**：移除空心黑洞圆环，实装全中心轻芒射线 + 网点 + `LIMIT: チョウド/テキド → OVERLOAD 999%!!` 分段能量条与角位双人探头；上移 `不安定していたい` 字块彻底避让立绘；
   * **方案 A 中文字幕管线**：新增全曲 64 句翻译 `materials/lyrics/renainou.zh.json`、`ZhSubtitleBar.tsx`（含 `showZhSubtitles` 开关与 9/9 单测），由 `scripts/sync_public_data.py` 同步运行时数据并自动导出 `renainou.zh.srt` 与 `renainou.bilingual.srt`；
-  * **全片规划路线**：见 [pop-mv-roadmap.md](file:///d:/project/Art/RenaiNou/docs/pop-mv-roadmap.md)（9 幕分镜重组架构 + 精简 16 组波普角色池 + 随时可复制的 Batch A 扩展提示词）。
+  * **全片规划路线**：见 [pop-mv-roadmap.md](file:///d:/project/Art/RenaiNou/docs/pop-mv-roadmap.md)（9 幕分镜重组架构 + 精简 16 组波普角色池 + 随时可复制的 Batch A / B 扩展提示词）。
+
+---
+
+## 5. 双机交接快照（`2026-12-07 17:25`）
+
+* **Git 同步进度**：**Acts 1–5（`00:00.0–01:22.1`）** Pop-Tegaki 重构、Batch A 资产注册与 **Batch B 4 组完整生图提示词**已核验通过（`tsc --noEmit` + `9/9` 单测），准备/已推送至 `origin/main`。
+* **离线资源交接包**：打包生成 `out/RenaiNou-assets-handoff-2026-12-07.zip`，覆盖全部未入库本地核心资产：
+  * `public/audio/`（主音频 `.m4a`）
+  * `public/assets/demo/`（已定稿 6 张 Demo 紧致 PNG）
+  * `public/assets/pop/`（已定稿 8 张 Batch A 紧致 PNG）
+  * `public/data/local/`（4 个运行时同步 JSON）
+  * `materials/`（3 张角色设定原图、音轨分析、歌词时间轴与中文字幕 `.json` / `.srt` / `.ass`）
+* **回家主力机接手步骤**：
+  1. `git pull origin main`
+  2. 将 `RenaiNou-assets-handoff-2026-12-07.zip` 直接解压覆盖到仓库根目录（确认生成 `public/` 与 `materials/`）
+  3. 如需重装依赖运行 `npm install`，随后 `npm run dev` 启动 Remotion Studio；按 [pop-mv-roadmap.md](file:///d:/project/Art/RenaiNou/docs/pop-mv-roadmap.md) 第四节生成 **Batch B（`pop-b1`–`pop-b4`）** 并切片入库 `public/assets/pop/`，继续开发 **Acts 6–7（`82.10s–121.75s`）**。

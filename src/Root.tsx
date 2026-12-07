@@ -103,6 +103,14 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     'assets/demo/demo-03-claude-pop.png',
     'assets/demo/demo-04-chibi-chaos.png',
     'assets/demo/demo-04-chibi-chaos-b.png',
+    'assets/pop/pop-a1-bowl-panic.png',
+    'assets/pop/pop-a1-bowl-panic-b.png',
+    'assets/pop/pop-a2-eye-contact-freeze.png',
+    'assets/pop/pop-a2-eye-contact-freeze-b.png',
+    'assets/pop/pop-a3-unsaid-split.png',
+    'assets/pop/pop-a3-unsaid-split-b.png',
+    'assets/pop/pop-a4-chibi-123.png',
+    'assets/pop/pop-a4-chibi-123-b.png',
   ]);
   for (const shot of SHOT_MANIFEST) {
     uniquePaths.add(shot.assetPath);

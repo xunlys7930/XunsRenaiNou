@@ -2,6 +2,7 @@ import type React from 'react';
 import { AbsoluteFill, interpolate } from 'remotion';
 import {
   ChromaticText,
+  LiveSvgHeart,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -9,11 +10,12 @@ import {
   POP_GOLD,
   POP_INK,
   POP_ORANGE,
+  POP_RED,
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
+  PopTransitionOverlay,
   PopWordSticker,
-  SceneWipeOverlay,
   popSpring,
 } from '../../components/pop/PopGraphics.tsx';
 import { MV_HEIGHT, clamp01, secToFrame } from '../../lib/timeline.ts';
@@ -48,6 +50,7 @@ export const Act4PreChorusB1Pop: React.FC<Act4Props> = ({
         <MotionTurnAroundScene
           sf={sf}
           absFrame={absFrame}
+          timeSec={timeSec}
           beatImpulse={beatImpulse}
           availableAssets={availableAssets}
         />
@@ -70,8 +73,12 @@ export const Act4PreChorusB1Pop: React.FC<Act4Props> = ({
         />
       )}
 
-      {sceneIdx > 0 && sf < 7 && (
-        <SceneWipeOverlay sf={sf} color={sceneIdx % 2 === 1 ? POP_ORANGE : POP_BLUE} />
+      {sceneIdx > 0 && (
+        <PopTransitionOverlay
+          sf={sf}
+          kind={sceneIdx === 1 ? 'flash' : 'wipe'}
+          color={sceneIdx % 2 === 1 ? POP_ORANGE : POP_BLUE}
+        />
       )}
     </AbsoluteFill>
   );
@@ -81,39 +88,97 @@ export const Act4PreChorusB1Pop: React.FC<Act4Props> = ({
 const MotionTurnAroundScene: React.FC<{
   sf: number;
   absFrame: number;
+  timeSec: number;
   beatImpulse: number;
   availableAssets: Record<string, boolean>;
-}> = ({ sf, absFrame, beatImpulse, availableAssets }) => {
-  const nudge = Math.sin(sf * 0.14) * 24;
+}> = ({ sf, absFrame, timeSec, beatImpulse, availableAssets }) => {
+  const nudge = Math.sin(sf * 0.14) * 20;
+  const isTurnAround = timeSec >= 40.55;
+  const pushIn = isTurnAround
+    ? interpolate(timeSec, [40.55, 43.48], [1.02, 1.1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : interpolate(timeSec, [37.19, 40.55], [1, 1.03], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const dashOffset = -(sf * 3.5) % 48;
+  const miniHeartProg = clamp01((timeSec - 38.2) / 0.8);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_CREAM }}>
-      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_ORANGE} opacity={0.22} />
+    <AbsoluteFill
+      style={{
+        backgroundColor: isTurnAround ? '#FFF3E4' : POP_CREAM,
+        transform: `scale(${pushIn.toFixed(4)})`,
+      }}
+    >
+      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_ORANGE} opacity={0.24} />
 
-      <div style={{ position: 'absolute', left: 50 + Math.max(0, nudge), bottom: -28 }}>
+      {/* Center dashed sightline + heartbeat wave connecting the two characters */}
+      <svg
+        width={760}
+        height={220}
+        viewBox="0 0 760 220"
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '56%',
+          transform: 'translate(-50%, -50%)',
+          pointerEvents: 'none',
+          zIndex: 4,
+        }}
+      >
+        <path
+          d="M 30 120 L 210 120 L 245 84 L 275 162 L 310 56 L 342 164 L 372 110 L 405 120 L 730 120"
+          fill="none"
+          stroke={POP_RED}
+          strokeWidth="6"
+          strokeDasharray="16 12"
+          strokeDashoffset={dashOffset}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="30" cy="120" r="10" fill={POP_BLUE} stroke={POP_INK} strokeWidth="4" />
+        <circle cx="730" cy="120" r="10" fill={POP_ORANGE} stroke={POP_INK} strokeWidth="4" />
+      </svg>
+
+      {/* Floating hand-drawn mini hearts between them */}
+      {timeSec >= 38.2 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '54%',
+            transform: `translate(-50%, -50%) scale(${(0.95 + 0.14 * beatImpulse).toFixed(3)})`,
+            zIndex: 6,
+            pointerEvents: 'none',
+          }}
+        >
+          <LiveSvgHeart progress={miniHeartProg} size={115} color={POP_RED} />
+        </div>
+      )}
+
+      <div style={{ position: 'absolute', left: 118 + Math.max(0, nudge), bottom: -24 }}>
         <PopCharacterCard
           assetPath="assets/demo/demo-02-deepseek-pop.png"
           availableAssets={availableAssets}
           fallbackKind="whale"
           frame={absFrame}
           beatImpulse={beatImpulse}
-          width={640}
-          height={700}
+          breathPhase={0}
+          width={680}
+          height={740}
           rotateDeg={-3}
           shadowColor={POP_BLUE}
           anchorBottom
         />
       </div>
 
-      <div style={{ position: 'absolute', right: 50, bottom: -28 }}>
+      <div style={{ position: 'absolute', right: 118, bottom: -24 }}>
         <PopCharacterCard
           assetPath="assets/demo/demo-03-claude-pop.png"
           availableAssets={availableAssets}
           fallbackKind="sunburst"
           frame={absFrame}
           beatImpulse={beatImpulse}
-          width={640}
-          height={700}
+          breathPhase={1.8}
+          width={680}
+          height={740}
           rotateDeg={3}
           shadowColor={POP_ORANGE}
           anchorBottom
@@ -124,12 +189,12 @@ const MotionTurnAroundScene: React.FC<{
         style={{
           position: 'absolute',
           left: '50%',
-          top: 96,
+          top: 86,
           transform: 'translateX(-50%)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 24,
+          gap: 20,
           zIndex: 10,
         }}
       >
@@ -174,6 +239,9 @@ const Chibi123WeightScene: React.FC<{
 }> = ({ absFrame, timeSec, beatImpulse, availableAssets }) => {
   const isWeightPhase = timeSec >= 46.17;
   const activeCount = timeSec >= 44.28 ? 3 : timeSec >= 43.88 ? 2 : 1;
+  const pushScale = isWeightPhase
+    ? interpolate(timeSec, [46.17, 49.75], [1.03, 1.09], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : interpolate(timeSec, [43.48, 46.17], [1, 1.04], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill style={{ backgroundColor: isWeightPhase ? '#FFF4E6' : POP_CREAM }}>
@@ -181,17 +249,26 @@ const Chibi123WeightScene: React.FC<{
         frame={absFrame}
         beatImpulse={beatImpulse}
         accent={isWeightPhase ? POP_ORANGE : POP_BLUE}
-        opacity={0.22}
+        opacity={0.24}
       />
 
       {/* Full-body Chibi Swapping at 46.17s */}
-      <div style={{ position: 'absolute', right: 80, top: 150 }}>
+      <div
+        style={{
+          position: 'absolute',
+          right: 80,
+          top: 145,
+          transform: `scale(${pushScale.toFixed(3)})`,
+          transformOrigin: '60% 60%',
+        }}
+      >
         <PopCharacterCard
           assetPath={isWeightPhase ? 'assets/pop/pop-a4-chibi-123-b.png' : 'assets/pop/pop-a4-chibi-123.png'}
           availableAssets={availableAssets}
           fallbackKind={isWeightPhase ? 'sunburst' : 'whale'}
           frame={absFrame}
           beatImpulse={beatImpulse}
+          breathPhase={isWeightPhase ? 1.5 : 0}
           width={760}
           height={760}
           rotateDeg={isWeightPhase ? 3 : -3}
@@ -313,8 +390,9 @@ const UnsaidSplitScene: React.FC<{
 }> = ({ sf, absFrame, timeSec, beatImpulse, availableAssets }) => {
   const splitS = popSpring(sf, 0, { damping: 14, stiffness: 200 });
   const slide = interpolate(splitS, [0, 1], [520, 0]);
+  const isUnsaid = timeSec >= 52.64;
   const isAmbiguous = timeSec >= 54.24;
-  const buildupPulse = isAmbiguous ? 1 + clamp01((timeSec - 54.24) / 3.0) * 0.06 * beatImpulse : 1;
+  const buildupPulse = isAmbiguous ? 1.03 + clamp01((timeSec - 54.24) / 3.0) * 0.08 * (0.5 + 0.5 * beatImpulse) : 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: POP_INK, transform: `scale(${buildupPulse.toFixed(4)})` }}>
@@ -333,6 +411,9 @@ const UnsaidSplitScene: React.FC<{
             fallbackKind="whale"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            breathPhase={0}
+            cropScale={isUnsaid ? 1.18 : 1}
+            cropOrigin="50% 30%"
             width={720}
             height={780}
             rotateDeg={-2}
@@ -357,6 +438,9 @@ const UnsaidSplitScene: React.FC<{
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            breathPhase={1.8}
+            cropScale={isUnsaid ? 1.18 : 1}
+            cropOrigin="50% 30%"
             width={720}
             height={780}
             rotateDeg={2}

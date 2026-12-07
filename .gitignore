@@ -10,6 +10,8 @@
 /dist/
 /.cache/
 /.remotion/
+/RenaiNou-assets-handoff-*.zip
+/README-EXTRACT.txt
 *.tsbuildinfo
 *.log
 

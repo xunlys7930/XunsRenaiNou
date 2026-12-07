@@ -1,6 +1,6 @@
 import type React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile } from 'remotion';
-import { clamp01, sampleFrameBand } from '../../lib/timeline.ts';
+import { clamp01, sampleFrameBand, secToFrame } from '../../lib/timeline.ts';
 import type { FrameCurves } from '../../types/mv.ts';
 
 export const POP_INK = '#141724';
@@ -487,6 +487,8 @@ export const ChromaticText: React.FC<{
   );
 };
 
+export type PopMotionMode = 'pop' | 'tender' | 'shock' | 'float';
+
 export const PopCharacterCard: React.FC<{
   assetPath?: string;
   availableAssets: Record<string, boolean>;
@@ -499,6 +501,12 @@ export const PopCharacterCard: React.FC<{
   scale?: number;
   shadowColor?: string;
   anchorBottom?: boolean;
+  overlay?: React.ReactNode;
+  motionMode?: PopMotionMode;
+  breathPhase?: number;
+  shockFrames?: number;
+  cropScale?: number;
+  cropOrigin?: string;
 }> = ({
   assetPath,
   availableAssets,
@@ -511,12 +519,52 @@ export const PopCharacterCard: React.FC<{
   scale = 1,
   shadowColor = POP_INK,
   anchorBottom = false,
+  overlay,
+  motionMode = 'pop',
+  breathPhase = 0,
+  shockFrames = -1,
+  cropScale = 1,
+  cropOrigin = '50% 50%',
 }) => {
   const hasPng = Boolean(assetPath && availableAssets[assetPath]);
-  const sqX = scale * (1 + 0.025 * beatImpulse);
-  const sqY = scale * (1 - 0.02 * beatImpulse);
-  const hopY = (anchorBottom ? -10 : -14) * beatImpulse;
-  const stepRot = rotateDeg + (Math.floor(frame / 15) % 2 === 0 ? -1.4 : 1.4);
+  const isTender = motionMode === 'tender';
+  const isFloat = motionMode === 'float';
+  const isShock = motionMode === 'shock';
+
+  let sqX = scale;
+  let sqY = scale;
+  let hopY = 0;
+  let stepRot = rotateDeg;
+  let shockX = 0;
+
+  if (isTender) {
+    const breath = Math.sin(frame * 0.042 + breathPhase);
+    const breathSc = 1 + 0.012 * breath;
+    sqX = scale * breathSc;
+    sqY = scale * breathSc;
+    hopY = breath * 5;
+    stepRot = rotateDeg + Math.sin(frame * 0.032 + breathPhase) * 0.75;
+  } else if (isFloat) {
+    const floatWave = Math.sin(frame * 0.06 + breathPhase);
+    const floatSc = 1 + 0.014 * Math.sin(frame * 0.045 + breathPhase);
+    sqX = scale * floatSc;
+    sqY = scale * floatSc;
+    hopY = floatWave * 11;
+    stepRot = rotateDeg + Math.sin(frame * 0.045 + breathPhase) * 2.2;
+  } else {
+    const breath = Math.sin(frame * 0.052 + breathPhase);
+    const breathSc = 1 + 0.011 * breath;
+    sqX = scale * breathSc * (1 + 0.025 * beatImpulse);
+    sqY = scale * breathSc * (1 - 0.02 * beatImpulse);
+    hopY = (anchorBottom ? -10 : -14) * beatImpulse + breath * 3.5;
+    stepRot =
+      rotateDeg +
+      (Math.floor(frame / 15) % 2 === 0 ? -1.4 : 1.4) +
+      Math.sin(frame * 0.038 + breathPhase) * 0.35;
+    if (isShock && shockFrames >= 0 && shockFrames < 14) {
+      shockX = Math.sin(shockFrames * 2.4) * (1 - shockFrames / 14) * 9;
+    }
+  }
 
   if (hasPng && assetPath) {
     // Crisp white sticker border + hard comic block shadow via layered drop-shadows
@@ -527,14 +575,16 @@ export const PopCharacterCard: React.FC<{
       'drop-shadow(0 -5px 0 #FFFFFF)',
       `drop-shadow(12px 12px 0 ${shadowColor})`,
     ].join(' ');
+    const useCrop = Math.abs(cropScale - 1) > 0.005;
 
     return (
       <div
         style={{
+          position: 'relative',
           width,
           height,
           transformOrigin: anchorBottom ? '50% 100%' : '50% 50%',
-          transform: `translateY(${hopY.toFixed(2)}px) rotate(${stepRot.toFixed(2)}deg) scale(${sqX.toFixed(4)}, ${sqY.toFixed(4)})`,
+          transform: `translate(${shockX.toFixed(2)}px, ${hopY.toFixed(2)}px) rotate(${stepRot.toFixed(2)}deg) scale(${sqX.toFixed(4)}, ${sqY.toFixed(4)})`,
           filter: stickerFilter,
           display: 'flex',
           alignItems: anchorBottom ? 'flex-end' : 'center',
@@ -548,8 +598,11 @@ export const PopCharacterCard: React.FC<{
             height: '100%',
             objectFit: 'contain',
             objectPosition: anchorBottom ? 'center bottom' : 'center center',
+            transformOrigin: cropOrigin,
+            transform: useCrop ? `scale(${cropScale.toFixed(3)})` : undefined,
           }}
         />
+        {overlay}
       </div>
     );
   }
@@ -679,6 +732,310 @@ export const SceneWipeOverlay: React.FC<{ sf: number; color: string }> = ({ sf, 
         <div style={{ width: 16, backgroundColor: POP_INK }} />
       </div>
     </AbsoluteFill>
+  );
+};
+
+export type PopTransitionKind = 'wipe' | 'iris-heart' | 'flash' | 'fade';
+
+export const PopTransitionOverlay: React.FC<{
+  sf: number;
+  kind?: PopTransitionKind;
+  color?: string;
+  durationFrames?: number;
+}> = ({ sf, kind = 'wipe', color = POP_BLUE, durationFrames }) => {
+  if (kind === 'wipe') {
+    const dur = durationFrames ?? 7;
+    if (sf >= dur) return null;
+    return <SceneWipeOverlay sf={sf} color={color} />;
+  }
+
+  if (kind === 'flash') {
+    const dur = durationFrames ?? 6;
+    if (sf < 0 || sf >= dur) return null;
+    const alpha = sf < 2 ? 0.92 : interpolate(sf, [2, dur], [0.85, 0], { extrapolateRight: 'clamp' });
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: `rgba(255, 255, 255, ${alpha.toFixed(3)})`,
+          pointerEvents: 'none',
+          zIndex: 32,
+        }}
+      />
+    );
+  }
+
+  if (kind === 'fade') {
+    const dur = durationFrames ?? 14;
+    if (sf < 0 || sf >= dur) return null;
+    const alpha = 1 - Math.pow(clamp01(sf / dur), 1.4);
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: color,
+          opacity: Number(alpha.toFixed(3)),
+          pointerEvents: 'none',
+          zIndex: 32,
+        }}
+      />
+    );
+  }
+
+  // iris-heart: center heart/circle ring quickly expands outward revealing new shot
+  const dur = durationFrames ?? 12;
+  if (sf < 0 || sf >= dur) return null;
+  const p = clamp01(sf / dur);
+  const eased = 1 - Math.pow(1 - p, 3);
+  const holeScale = interpolate(eased, [0, 1], [0.06, 2.4]);
+  const borderW = Math.max(8, Math.round((1 - p) * 260));
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden', zIndex: 32 }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '48%',
+          width: 1100,
+          height: 1100,
+          borderRadius: '50%',
+          transform: `translate(-50%, -50%) scale(${holeScale.toFixed(3)})`,
+          boxShadow: `0 0 0 1400px ${color}`,
+          border: `${borderW}px solid #FFFFFF`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const MiniCrabMascot: React.FC<{
+  size?: number;
+  frame: number;
+  pose?: 'peek' | 'steal' | 'cheer' | 'sign';
+  signText?: string;
+  holdingHeart?: boolean;
+  flipX?: boolean;
+}> = ({
+  size = 120,
+  frame,
+  pose = 'peek',
+  signText,
+  holdingHeart = false,
+  flipX = false,
+}) => {
+  const bob = Math.sin(frame * 0.22) * 4;
+  const clawAngle = Math.sin(frame * 0.28) * (pose === 'cheer' ? 16 : 9);
+  const tilt = pose === 'steal' ? Math.sin(frame * 0.35) * 6 : Math.sin(frame * 0.14) * 3;
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: size,
+        height: size,
+        transform: `translateY(${bob.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scaleX(${flipX ? -1 : 1})`,
+        pointerEvents: 'none',
+      }}
+    >
+      {signText && (
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: -Math.round(size * 0.26),
+            transform: `translateX(-50%) scaleX(${flipX ? -1 : 1}) rotate(-4deg)`,
+            backgroundColor: '#FFFFFF',
+            color: POP_INK,
+            border: `4px solid ${POP_INK}`,
+            borderRadius: 10,
+            padding: '2px 10px',
+            boxShadow: `4px 4px 0 ${POP_INK}`,
+            fontFamily: POP_DISPLAY,
+            fontSize: Math.max(18, Math.round(size * 0.2)),
+            fontWeight: 900,
+            whiteSpace: 'nowrap',
+            zIndex: 3,
+          }}
+        >
+          {signText}
+        </div>
+      )}
+      <svg width={size} height={size} viewBox="0 0 120 120" style={{ overflow: 'visible' }}>
+        {/* Left & Right Claws */}
+        <g transform={`translate(24, 46) rotate(${(-clawAngle).toFixed(1)})`}>
+          <circle cx="-10" cy="-12" r="13" fill={POP_ORANGE} stroke={POP_INK} strokeWidth="5" />
+          <path d="M-16,-16 L-10,-8 L-3,-16" fill="#FAF4E8" stroke={POP_INK} strokeWidth="3.5" strokeLinejoin="round" />
+        </g>
+        <g transform={`translate(96, 46) rotate(${clawAngle.toFixed(1)})`}>
+          <circle cx="10" cy="-12" r="13" fill={POP_ORANGE} stroke={POP_INK} strokeWidth="5" />
+          <path d="M3,-16 L10,-8 L16,-16" fill="#FAF4E8" stroke={POP_INK} strokeWidth="3.5" strokeLinejoin="round" />
+          {holdingHeart && (
+            <path
+              d="M10 -22 C6 -27 0 -27 0 -21 C0 -16 10 -10 10 -10 C10 -10 20 -16 20 -21 C20 -27 14 -27 10 -22 Z"
+              fill={POP_RED}
+              stroke={POP_INK}
+              strokeWidth="3.5"
+            />
+          )}
+        </g>
+        {/* Little Legs */}
+        <path
+          d="M28,74 L14,88 M34,82 L22,96 M92,74 L106,88 M86,82 L98,96"
+          stroke={POP_INK}
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+        {/* Body */}
+        <ellipse cx="60" cy="68" rx="34" ry="24" fill={POP_ORANGE} stroke={POP_INK} strokeWidth="6" />
+        {/* Blush */}
+        <ellipse cx="40" cy="70" rx="5.5" ry="3.5" fill="#FF8FA3" opacity="0.85" />
+        <ellipse cx="80" cy="70" rx="5.5" ry="3.5" fill="#FF8FA3" opacity="0.85" />
+        {/* Eyes */}
+        <line x1="46" y1="45" x2="43" y2="34" stroke={POP_INK} strokeWidth="5" strokeLinecap="round" />
+        <line x1="74" y1="45" x2="77" y2="34" stroke={POP_INK} strokeWidth="5" strokeLinecap="round" />
+        <circle cx="43" cy="32" r="7" fill="#FFFFFF" stroke={POP_INK} strokeWidth="4" />
+        <circle cx="77" cy="32" r="7" fill="#FFFFFF" stroke={POP_INK} strokeWidth="4" />
+        <circle cx="44" cy="32" r="3" fill={POP_INK} />
+        <circle cx="76" cy="32" r="3" fill={POP_INK} />
+        {/* Smile */}
+        <path d="M51,70 Q60,79 69,70" fill="none" stroke={POP_INK} strokeWidth="4.5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+};
+
+export const FloatingRomanceParticles: React.FC<{
+  sf: number;
+  count?: number;
+}> = ({ sf, count = 24 }) => (
+  <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
+    {Array.from({ length: count }, (_, idx) => {
+      const xBase = ((idx * 173 + 97) % 1840) + 40;
+      const speedY = 0.9 + (idx % 4) * 0.35;
+      const y = ((1120 - ((sf * speedY + idx * 91) % 1200)) + 1200) % 1200 - 60;
+      const x = xBase + Math.sin(sf * 0.04 + idx * 1.1) * 26;
+      const rot = (idx * 37 + sf * (idx % 2 === 0 ? 0.7 : -0.7)) % 360;
+      const kind = idx % 4; // 0: page, 1: bubble, 2: sparkle, 3: orb
+      const color = idx % 2 === 0 ? POP_BLUE : POP_ORANGE;
+
+      return (
+        <div
+          key={idx}
+          style={{
+            position: 'absolute',
+            left: x,
+            top: y,
+            transform: `translate(-50%, -50%) rotate(${rot.toFixed(1)}deg)`,
+            opacity: kind === 3 ? 0.34 : 0.82,
+          }}
+        >
+          {kind === 0 && (
+            <svg width="42" height="50" viewBox="0 0 42 50">
+              <rect
+                x="4"
+                y="4"
+                width="34"
+                height="42"
+                rx="4"
+                fill="#FFFFFF"
+                stroke={POP_INK}
+                strokeWidth="3.5"
+              />
+              <line x1="11" y1="15" x2="31" y2="15" stroke={color} strokeWidth="3" strokeLinecap="round" />
+              <line x1="11" y1="24" x2="27" y2="24" stroke={POP_INK} strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="11" y1="33" x2="29" y2="33" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          )}
+          {kind === 1 && (
+            <div
+              style={{
+                width: 28 + (idx % 3) * 10,
+                height: 28 + (idx % 3) * 10,
+                borderRadius: '50%',
+                border: `3.5px solid ${idx % 2 === 0 ? POP_CYAN : POP_GOLD}`,
+                backgroundColor: idx % 2 === 0 ? 'rgba(76, 201, 240, 0.22)' : 'rgba(255, 183, 3, 0.2)',
+              }}
+            />
+          )}
+          {kind === 2 && (
+            <svg width="32" height="32" viewBox="0 0 32 32">
+              <path
+                d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"
+                fill={idx % 3 === 0 ? POP_GOLD : color}
+                stroke={POP_INK}
+                strokeWidth="2.5"
+              />
+            </svg>
+          )}
+          {kind === 3 && (
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: '50%',
+                backgroundColor: color,
+              }}
+            />
+          )}
+        </div>
+      );
+    })}
+  </AbsoluteFill>
+);
+
+export const StaggeredRenaiNouTitle: React.FC<{
+  absFrame: number;
+  charStartSecs: readonly [number, number, number];
+  suffix?: string;
+  fontSize?: number;
+  colors?: readonly [string, string, string];
+  beatImpulse?: number;
+}> = ({
+  absFrame,
+  charStartSecs,
+  suffix = '',
+  fontSize = 192,
+  colors = [POP_BLUE, POP_RED, POP_ORANGE],
+  beatImpulse = 0,
+}) => {
+  const chars = ['恋', '愛', `脳${suffix}`] as const;
+  const tilts = [-4, 2, -3] as const;
+  const globalScale = 1 + 0.035 * beatImpulse;
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: 14,
+        fontSize,
+        fontWeight: 900,
+        fontFamily: POP_SERIF,
+        lineHeight: 1.0,
+        WebkitTextStroke: `16px ${POP_INK}`,
+        paintOrder: 'stroke fill',
+        filter: `drop-shadow(14px 14px 0 ${POP_INK})`,
+        transform: `scale(${globalScale.toFixed(3)})`,
+      }}
+    >
+      {chars.map((ch, idx) => {
+        const localF = absFrame - secToFrame(charStartSecs[idx]);
+        if (localF < 0) return null;
+        const s = popSpring(localF, 0, { damping: 9, stiffness: 320, mass: 0.55 });
+        const sc = interpolate(s, [0, 1], [1.68, 1]);
+        const ty = interpolate(s, [0, 1], [-54, 0]);
+        return (
+          <span
+            key={ch}
+            style={{
+              color: colors[idx],
+              display: 'inline-block',
+              transform: `translateY(${ty.toFixed(1)}px) rotate(${tilts[idx]}deg) scale(${sc.toFixed(3)})`,
+            }}
+          >
+            {ch}
+          </span>
+        );
+      })}
+    </div>
   );
 };
 

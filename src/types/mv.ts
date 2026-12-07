@@ -203,6 +203,14 @@ export interface ShotSpec {
   energyBias?: number;
 }
 
+export const RenaiNouEditorPropsSchema = z.object({
+  enableSfx: z.boolean(),
+  sfxVolume: z.number().min(0).max(1).step(0.02),
+  showZhSubtitles: z.boolean(),
+});
+
+export type RenaiNouEditorProps = z.infer<typeof RenaiNouEditorPropsSchema>;
+
 export interface RenaiNouProps {
   audioAnalysis: AudioAnalysis;
   frameCurves: FrameCurves | null;
@@ -210,6 +218,9 @@ export interface RenaiNouProps {
   zhTranslations: Record<string, string>;
   showZhSubtitles?: boolean;
   audioFile: string | null;
+  sfxAudioFile?: string | null;
+  enableSfx?: boolean;
+  sfxVolume?: number;
   availableAssets: Record<string, boolean>;
   sliceOffsetFrames?: number;
 }

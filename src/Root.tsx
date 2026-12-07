@@ -1,10 +1,11 @@
 import type React from 'react';
-import { Composition, staticFile } from 'remotion';
+import { Composition, Still, staticFile } from 'remotion';
 import {
   POP_DEMO_DURATION,
   POP_DEMO_START_FRAME,
   PopDemoSlice,
 } from './compositions/PopDemoSlice.tsx';
+import { RenaiNouCover } from './compositions/RenaiNouCover.tsx';
 import { RenaiNouFull } from './compositions/RenaiNouFull.tsx';
 import {
   CLIMAX_SLICE_DURATION,
@@ -15,15 +16,18 @@ import { MV_DURATION_FRAMES, MV_FPS, MV_HEIGHT, MV_WIDTH } from './lib/timeline.
 import {
   AudioAnalysisSchema,
   FrameCurvesSchema,
+  RenaiNouEditorPropsSchema,
   WordsTimelineSchema,
   ZhTranslationsSchema,
   type AudioAnalysis,
   type FrameCurves,
+  type RenaiNouEditorProps,
   type RenaiNouProps,
   type WordsTimeline,
 } from './types/mv.ts';
 
 const LOCAL_AUDIO_PATH = 'audio/恋愛脳 - 七音阿卡莉（原唱完整版）.m4a';
+const LOCAL_SFX_PATH = 'audio/renainou-sfx-subtle.wav';
 const LOCAL_AUDIO_JSON = 'data/local/renainou.audio.json';
 const LOCAL_FRAMES_JSON = 'data/local/renainou.frames.60fps.json';
 const LOCAL_WORDS_JSON = 'data/local/renainou.ja.words.json';
@@ -50,13 +54,14 @@ async function fetchJsonSafe(relPath: string): Promise<unknown | null> {
 }
 
 async function loadProjectData(): Promise<RenaiNouProps> {
-  const [rawAudio, rawFrames, rawWords, rawZh, rawExample, hasAudio] = await Promise.all([
+  const [rawAudio, rawFrames, rawWords, rawZh, rawExample, hasAudio, hasSfx] = await Promise.all([
     fetchJsonSafe(LOCAL_AUDIO_JSON),
     fetchJsonSafe(LOCAL_FRAMES_JSON),
     fetchJsonSafe(LOCAL_WORDS_JSON),
     fetchJsonSafe(LOCAL_ZH_JSON),
     fetchJsonSafe(EXAMPLE_JSON),
     assetExists(LOCAL_AUDIO_PATH),
+    assetExists(LOCAL_SFX_PATH),
   ]);
 
   const fallbackObj = (rawExample && typeof rawExample === 'object' ? rawExample : {}) as {
@@ -111,6 +116,36 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     'assets/pop/pop-a3-unsaid-split-b.png',
     'assets/pop/pop-a4-chibi-123.png',
     'assets/pop/pop-a4-chibi-123-b.png',
+    'assets/pop/pop-b1-mime-notes.png',
+    'assets/pop/pop-b1-mime-notes-b.png',
+    'assets/pop/pop-b2-100pt-smug.png',
+    'assets/pop/pop-b2-100pt-smug-b.png',
+    'assets/pop/pop-b3-mine-pout.png',
+    'assets/pop/pop-b3-mine-pout-b.png',
+    'assets/pop/pop-b4-lie-loop-duo.png',
+    'assets/pop/pop-b4-lie-loop-duo-b.png',
+    'assets/pop/pop-s1-overload-hearts.png',
+    'assets/pop/pop-s1-overload-hearts-b.png',
+    'assets/pop/pop-s2-unstable-float.png',
+    'assets/pop/pop-s2-unstable-float-b.png',
+    'assets/pop/pop-s3-chorus-finale-duo.png',
+    'assets/pop/pop-s3-chorus-finale-duo-b.png',
+    'assets/pop/pop-c1-boundary-reach.png',
+    'assets/pop/pop-c1-boundary-reach-b.png',
+    'assets/pop/pop-c2-ego-cheer-tea.png',
+    'assets/pop/pop-c2-ego-cheer-tea-b.png',
+    'assets/pop/pop-c3-empty-bowl-quiet.png',
+    'assets/pop/pop-c3-empty-bowl-quiet-b.png',
+    'assets/pop/pop-c5-confession-embrace.png',
+    'assets/pop/pop-c5-confession-embrace-b.png',
+    'assets/pop/pop-c6-finale-call-response.png',
+    'assets/pop/pop-c6-finale-call-response-b.png',
+    'assets/pop/pop-c7-outro-wave-chibi.png',
+    'assets/pop/pop-c7-outro-wave-chibi-b.png',
+    'assets/pop/pop-c4-close-tease-duo.png',
+    'assets/pop/pop-c4-close-tease-duo-b.png',
+    'assets/pop/pop-emblems-duo.png',
+    'assets/pop/pop-emblems-duo-b.png',
   ]);
   for (const shot of SHOT_MANIFEST) {
     uniquePaths.add(shot.assetPath);
@@ -134,10 +169,31 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     zhTranslations,
     showZhSubtitles: true,
     audioFile: hasAudio ? LOCAL_AUDIO_PATH : null,
+    sfxAudioFile: hasSfx ? LOCAL_SFX_PATH : null,
+    enableSfx: false,
+    sfxVolume: 0.28,
     availableAssets,
     sliceOffsetFrames: 0,
   };
 }
+
+let cachedProjectDataPromise: Promise<RenaiNouProps> | null = null;
+
+function getProjectDataCached(): Promise<RenaiNouProps> {
+  if (!cachedProjectDataPromise) {
+    cachedProjectDataPromise = loadProjectData().catch((err) => {
+      cachedProjectDataPromise = null;
+      throw err;
+    });
+  }
+  return cachedProjectDataPromise;
+}
+
+const DEFAULT_EDITOR_PROPS: RenaiNouEditorProps = {
+  enableSfx: false,
+  sfxVolume: 0.28,
+  showZhSubtitles: true,
+};
 
 const DEFAULT_EMPTY_PROPS: RenaiNouProps = {
   audioAnalysis: {
@@ -160,17 +216,30 @@ const DEFAULT_EMPTY_PROPS: RenaiNouProps = {
   zhTranslations: {},
   showZhSubtitles: true,
   audioFile: null,
+  sfxAudioFile: null,
+  enableSfx: false,
+  sfxVolume: 0.28,
   availableAssets: {},
   sliceOffsetFrames: 0,
 };
 
-function mergeShowZhSubtitles(
+function mergeInputProps(
   loaded: RenaiNouProps,
   inputProps: Record<string, unknown>
 ): RenaiNouProps {
-  return typeof inputProps.showZhSubtitles === 'boolean'
-    ? { ...loaded, showZhSubtitles: inputProps.showZhSubtitles }
-    : loaded;
+  return {
+    ...loaded,
+    showZhSubtitles:
+      typeof inputProps.showZhSubtitles === 'boolean'
+        ? inputProps.showZhSubtitles
+        : loaded.showZhSubtitles,
+    enableSfx:
+      typeof inputProps.enableSfx === 'boolean' ? inputProps.enableSfx : loaded.enableSfx,
+    sfxVolume:
+      typeof inputProps.sfxVolume === 'number' && Number.isFinite(inputProps.sfxVolume)
+        ? Math.min(1, Math.max(0, inputProps.sfxVolume))
+        : (loaded.sfxVolume ?? 0.28),
+  };
 }
 
 export const RemotionRoot: React.FC = () => {
@@ -178,60 +247,71 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Composition
         id="RenaiNouFull"
-        component={RenaiNouFull as unknown as React.ComponentType<Record<string, unknown>>}
+        component={RenaiNouFull as unknown as React.ComponentType<RenaiNouEditorProps>}
         durationInFrames={MV_DURATION_FRAMES}
         fps={MV_FPS}
         width={MV_WIDTH}
         height={MV_HEIGHT}
-        defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
+        schema={RenaiNouEditorPropsSchema}
+        defaultProps={DEFAULT_EDITOR_PROPS}
         calculateMetadata={async ({ props }) => {
-          const loaded = await loadProjectData();
+          const loaded = await getProjectDataCached();
           return {
-            props: mergeShowZhSubtitles(loaded, props) as unknown as Record<string, unknown>,
+            props: mergeInputProps(loaded, props) as unknown as RenaiNouEditorProps,
           };
         }}
       />
 
       <Composition
         id="ClimaxSlice"
-        component={RenaiNouFull as unknown as React.ComponentType<Record<string, unknown>>}
+        component={RenaiNouFull as unknown as React.ComponentType<RenaiNouEditorProps>}
         durationInFrames={CLIMAX_SLICE_DURATION}
         fps={MV_FPS}
         width={MV_WIDTH}
         height={MV_HEIGHT}
-        defaultProps={{
-          ...(DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>),
-          sliceOffsetFrames: CLIMAX_SLICE_START_FRAME,
-        }}
+        schema={RenaiNouEditorPropsSchema}
+        defaultProps={DEFAULT_EDITOR_PROPS}
         calculateMetadata={async ({ props }) => {
-          const loaded = await loadProjectData();
+          const loaded = await getProjectDataCached();
           return {
             props: {
-              ...mergeShowZhSubtitles(loaded, props),
+              ...mergeInputProps(loaded, props),
               sliceOffsetFrames: CLIMAX_SLICE_START_FRAME,
-            } as unknown as Record<string, unknown>,
+            } as unknown as RenaiNouEditorProps,
+          };
+        }}
+      />
+
+      <Still
+        id="RenaiNouCover"
+        component={RenaiNouCover as unknown as React.ComponentType<Record<string, unknown>>}
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={async () => {
+          const loaded = await getProjectDataCached();
+          return {
+            props: loaded as unknown as Record<string, unknown>,
           };
         }}
       />
 
       <Composition
         id="PopDemoSlice"
-        component={PopDemoSlice as unknown as React.ComponentType<Record<string, unknown>>}
+        component={PopDemoSlice as unknown as React.ComponentType<RenaiNouEditorProps>}
         durationInFrames={POP_DEMO_DURATION}
         fps={MV_FPS}
         width={MV_WIDTH}
         height={MV_HEIGHT}
-        defaultProps={{
-          ...(DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>),
-          sliceOffsetFrames: POP_DEMO_START_FRAME,
-        }}
+        schema={RenaiNouEditorPropsSchema}
+        defaultProps={DEFAULT_EDITOR_PROPS}
         calculateMetadata={async ({ props }) => {
-          const loaded = await loadProjectData();
+          const loaded = await getProjectDataCached();
           return {
             props: {
-              ...mergeShowZhSubtitles(loaded, props),
+              ...mergeInputProps(loaded, props),
               sliceOffsetFrames: POP_DEMO_START_FRAME,
-            } as unknown as Record<string, unknown>,
+            } as unknown as RenaiNouEditorProps,
           };
         }}
       />

@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate } from 'remotion';
 import {
   HazardTickerBar,
   LiveSvgHeart,
+  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -14,8 +15,8 @@ import {
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
+  PopTransitionOverlay,
   PopWordSticker,
-  SceneWipeOverlay,
   pickTwoFrameAsset,
   popSpring,
 } from '../../components/pop/PopGraphics.tsx';
@@ -78,8 +79,12 @@ export const Act3VerseA1Pop: React.FC<Act3Props> = ({
         />
       )}
 
-      {sceneIdx > 0 && sf < 7 && (
-        <SceneWipeOverlay sf={sf} color={sceneIdx % 2 === 1 ? POP_BLUE : POP_RED} />
+      {sceneIdx > 0 && (
+        <PopTransitionOverlay
+          sf={sf}
+          kind={sceneIdx === 2 ? 'flash' : 'wipe'}
+          color={sceneIdx % 2 === 1 ? POP_BLUE : POP_RED}
+        />
       )}
     </AbsoluteFill>
   );
@@ -97,14 +102,27 @@ const DiagnosisBowlScene: React.FC<{
   const bowlAsset = isBusted
     ? 'assets/pop/pop-a1-bowl-panic-b.png'
     : 'assets/pop/pop-a1-bowl-panic.png';
+  const dotDrift = ((absFrame * 0.8) % 38).toFixed(1);
+  const pushIn = isBusted
+    ? 1.04 + Math.min(0.05, phaseF * 0.0003)
+    : interpolate(timeSec, [18.85, 22.02], [1, 1.06], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cardFloat = Math.sin(absFrame * 0.06) * 4;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: isBusted ? '#FFF0EB' : POP_CREAM }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: isBusted ? '#FFF0EB' : POP_CREAM,
+        backgroundImage: isBusted
+          ? 'repeating-linear-gradient(-28deg, #FFF0EB 0 36px, #FFE1D6 36px 72px)'
+          : undefined,
+      }}
+    >
       <AbsoluteFill
         style={{
           backgroundImage: `radial-gradient(${isBusted ? POP_RED : POP_BLUE} 5px, transparent 5px)`,
+          backgroundPosition: `${dotDrift}px ${dotDrift}px`,
           backgroundSize: '38px 38px',
-          opacity: 0.14,
+          opacity: 0.16,
         }}
       />
 
@@ -120,7 +138,7 @@ const DiagnosisBowlScene: React.FC<{
           borderRadius: 24,
           padding: '22px 28px',
           boxShadow: `14px 14px 0 ${isBusted ? POP_RED : POP_BLUE}`,
-          transform: 'rotate(-1.5deg)',
+          transform: `translateY(${(-cardFloat * 0.6).toFixed(1)}px) rotate(-1.5deg)`,
         }}
       >
         <div
@@ -143,22 +161,38 @@ const DiagnosisBowlScene: React.FC<{
           </span>
         </div>
         <div style={{ marginTop: 18, fontSize: 32, fontWeight: 900, color: POP_INK, lineHeight: 1.55 }}>
-          <div>SYMPTOM: ラブが重症（恋心重度依赖）</div>
-          <div>PROGNOSIS: 寛解困難（难以好转）</div>
+          <div style={{ color: timeSec >= 18.88 && timeSec < 20.45 ? POP_BLUE : POP_INK }}>
+            SYMPTOM: ラブが重症（恋心重度依赖）
+          </div>
+          <div style={{ color: timeSec >= 20.45 && !isBusted ? POP_ORANGE : POP_INK }}>
+            PROGNOSIS: 寛解困難（难以好转）
+          </div>
           <div style={{ color: isBusted ? POP_RED : POP_ORANGE }}>
             COMPOSURE: {isBusted ? 'PANIC // 装作平常失败！' : 'PEEKING...'}
           </div>
         </div>
       </div>
 
-      {/* Bottom-right Bottom-anchored DeepSeek Rice Bowl Swap */}
-      <div style={{ position: 'absolute', right: 70, bottom: -28 }}>
+      {/* Bottom-right Bottom-anchored DeepSeek Rice Bowl Swap (splits to close-up panic at 22.02s) */}
+      <div
+        style={{
+          position: 'absolute',
+          right: 70,
+          bottom: -28,
+          transform: `scale(${pushIn.toFixed(3)})`,
+          transformOrigin: '60% 100%',
+        }}
+      >
         <PopCharacterCard
           assetPath={bowlAsset}
           availableAssets={availableAssets}
           fallbackKind="whale"
           frame={absFrame}
           beatImpulse={beatImpulse}
+          motionMode={isBusted ? 'shock' : 'pop'}
+          shockFrames={phaseF}
+          cropScale={isBusted ? 1.18 : 1}
+          cropOrigin="50% 35%"
           width={760}
           height={820}
           rotateDeg={isBusted ? 3 : -2}
@@ -168,7 +202,18 @@ const DiagnosisBowlScene: React.FC<{
       </div>
 
       {/* Kinetic stickers clear above ZhSubtitleBar */}
-      <div style={{ position: 'absolute', left: 90, top: 430, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 90,
+          top: 430,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          gap: 22,
+          transform: `translateY(${cardFloat.toFixed(1)}px)`,
+        }}
+      >
         <PopWordSticker
           text="ラブが重症でつらい"
           enterFrame={absFrame - secToFrame(18.88)}
@@ -190,13 +235,13 @@ const DiagnosisBowlScene: React.FC<{
       </div>
 
       {isBusted && (
-        <div style={{ position: 'absolute', left: 100, bottom: 96, zIndex: 10 }}>
+        <div style={{ position: 'absolute', left: 100, bottom: 116, zIndex: 10 }}>
           <PopWordSticker
             text="(繕って正常ではいられない)"
             enterFrame={phaseF}
             bg={POP_GOLD}
             fg={POP_INK}
-            fontSize={58}
+            fontSize={56}
             rotateDeg={-3}
             fromY={90}
           />
@@ -223,10 +268,26 @@ const BlankAddressScene: React.FC<{
     availableAssets,
     beatFlip
   );
+  const pushIn = isResponse
+    ? 1.03 + Math.sin((absFrame - secToFrame(28.22)) * 0.08) * 0.02
+    : interpolate(timeSec, [25.02, 28.22], [1, 1.07], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cardDrift = Math.sin(absFrame * 0.055) * 5;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_CREAM }}>
-      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_BLUE} opacity={0.22} />
+    <AbsoluteFill
+      style={{
+        backgroundColor: isResponse ? '#FFF6E2' : POP_CREAM,
+        backgroundImage: isResponse
+          ? 'repeating-linear-gradient(135deg, #FFF6E2 0 40px, #FFEBCA 40px 80px)'
+          : undefined,
+      }}
+    >
+      <PerspectivePopGrid
+        frame={absFrame}
+        beatImpulse={beatImpulse}
+        accent={isResponse ? POP_GOLD : POP_BLUE}
+        opacity={0.25}
+      />
 
       {/* Left Cobalt Postcard */}
       <div
@@ -239,10 +300,11 @@ const BlankAddressScene: React.FC<{
           border: `6px solid ${POP_INK}`,
           borderRadius: 24,
           padding: '24px 30px',
-          boxShadow: `12px 12px 0 ${POP_BLUE}`,
+          boxShadow: `12px 12px 0 ${isResponse ? POP_GOLD : POP_BLUE}`,
           display: 'flex',
           alignItems: 'center',
           gap: 24,
+          transform: `translateY(${(-cardDrift * 0.6).toFixed(1)}px)`,
         }}
       >
         <LiveSvgHeart progress={heartProg} size={150} color={POP_BLUE} />
@@ -257,22 +319,49 @@ const BlankAddressScene: React.FC<{
       </div>
 
       {/* Right character */}
-      <div style={{ position: 'absolute', right: 80, bottom: isResponse ? 110 : -28 }}>
+      <div
+        style={{
+          position: 'absolute',
+          right: 80,
+          bottom: isResponse ? 114 : -28,
+          transform: `scale(${pushIn.toFixed(3)})`,
+          transformOrigin: '55% 95%',
+        }}
+      >
         <PopCharacterCard
           assetPath={isResponse ? 'assets/pop/pop-a4-chibi-123.png' : panicAsset}
           availableAssets={availableAssets}
           fallbackKind="whale"
           frame={absFrame}
           beatImpulse={beatImpulse}
-          width={isResponse ? 660 : 720}
-          height={isResponse ? 680 : 800}
+          breathPhase={0.6}
+          width={isResponse ? 680 : 720}
+          height={isResponse ? 700 : 800}
           rotateDeg={isResponse ? 3 : -2}
           shadowColor={isResponse ? POP_GOLD : POP_BLUE}
           anchorBottom={!isResponse}
         />
       </div>
 
-      <div style={{ position: 'absolute', left: 96, top: 340, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      {/* Corner MiniCrab Easter Egg peeking at 99% */}
+      {!isResponse && sf > 18 && (
+        <div style={{ position: 'absolute', right: 34, bottom: 96, zIndex: 12 }}>
+          <MiniCrabMascot size={115} frame={absFrame} pose="sign" signText="99%" />
+        </div>
+      )}
+
+      <div
+        style={{
+          position: 'absolute',
+          left: 96,
+          top: 340,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          gap: 22,
+          transform: `translateY(${cardDrift.toFixed(1)}px)`,
+        }}
+      >
         <PopWordSticker
           text="ハートの住所がブランク"
           enterFrame={absFrame - secToFrame(25.04)}
@@ -319,24 +408,34 @@ const EyeContactTrapScene: React.FC<{
   const isPattern = timeSec >= 34.27;
   const splitS = popSpring(sf, 0, { damping: 13, stiffness: 260 });
   const slide = interpolate(splitS, [0, 1], [480, 0]);
+  const patternPush = isPattern
+    ? interpolate(timeSec, [34.27, 37.19], [1, 1.07], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : interpolate(timeSec, [30.85, 34.27], [1, 1.04], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_INK }}>
-      {/* Left Cobalt Panel: DeepSeek frozen! */}
+    <AbsoluteFill style={{ backgroundColor: POP_INK, transform: `scale(${patternPush.toFixed(4)})` }}>
+      {/* Left Cobalt Panel: DeepSeek frozen! (switches to close-up eye-level framing in pattern phase) */}
       <AbsoluteFill
         style={{
-          backgroundColor: POP_BLUE,
-          clipPath: 'polygon(0 0, 54% 0, 46% 100%, 0 100%)',
+          backgroundColor: isPattern ? '#1455C0' : POP_BLUE,
+          clipPath: isPattern
+            ? 'polygon(0 0, 46% 0, 54% 100%, 0 100%)'
+            : 'polygon(0 0, 54% 0, 46% 100%, 0 100%)',
           transform: `translateX(${-slide}px)`,
         }}
       >
-        <div style={{ position: 'absolute', left: 50, bottom: -30 }}>
+        <div style={{ position: 'absolute', left: isPattern ? 35 : 50, bottom: -30 }}>
           <PopCharacterCard
             assetPath="assets/pop/pop-a2-eye-contact-freeze-b.png"
             availableAssets={availableAssets}
             fallbackKind="whale"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            motionMode={isPattern ? 'pop' : 'shock'}
+            shockFrames={sf}
+            breathPhase={0}
+            cropScale={isPattern ? 1.24 : 1}
+            cropOrigin="50% 26%"
             width={720}
             height={780}
             rotateDeg={isPattern && beatFlip % 2 === 0 ? -4 : -2}
@@ -349,18 +448,23 @@ const EyeContactTrapScene: React.FC<{
       {/* Right Orange Panel: Claude sharp side-glance */}
       <AbsoluteFill
         style={{
-          backgroundColor: POP_ORANGE,
-          clipPath: 'polygon(54% 0, 100% 0, 100% 100%, 46% 100%)',
+          backgroundColor: isPattern ? '#E8541A' : POP_ORANGE,
+          clipPath: isPattern
+            ? 'polygon(46% 0, 100% 0, 100% 100%, 54% 100%)'
+            : 'polygon(54% 0, 100% 0, 100% 100%, 46% 100%)',
           transform: `translateX(${slide}px)`,
         }}
       >
-        <div style={{ position: 'absolute', right: 50, bottom: -30 }}>
+        <div style={{ position: 'absolute', right: isPattern ? 35 : 50, bottom: -30 }}>
           <PopCharacterCard
             assetPath="assets/pop/pop-a2-eye-contact-freeze.png"
             availableAssets={availableAssets}
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            breathPhase={1.7}
+            cropScale={isPattern ? 1.24 : 1}
+            cropOrigin="50% 26%"
             width={720}
             height={780}
             rotateDeg={isPattern && beatFlip % 2 === 1 ? 4 : 2}
@@ -378,26 +482,21 @@ const EyeContactTrapScene: React.FC<{
           width: 18,
           height: MV_HEIGHT + 160,
           backgroundColor: POP_INK,
-          transform: 'translateX(-50%) rotate(4.2deg)',
+          transform: `translateX(-50%) rotate(${isPattern ? '-4.6deg' : '4.2deg'})`,
         }}
       />
 
-      <HazardTickerBar
-        text="STOP!! // THIS IS A TRAP? // EYE CONTACT!!"
-        frame={absFrame}
-        top={18}
-        bg={POP_RED}
-        fg="#FFFFFF"
-        speed={6}
-      />
-      <HazardTickerBar
-        text="DELUSION OR REALITY // WHICH PATTERN IS THIS?!"
-        frame={absFrame}
-        bottom={78}
-        bg={POP_INK}
-        fg={POP_GOLD}
-        speed={-5.5}
-      />
+      {/* Keep only top ticker bar at reduced opacity so faces & ZhSubtitleBar stay clear */}
+      <div style={{ opacity: 0.86 }}>
+        <HazardTickerBar
+          text={isPattern ? 'DELUSION OR REALITY // WHICH PATTERN?!' : 'STOP!! // THIS IS A TRAP? // EYE CONTACT!!'}
+          frame={absFrame}
+          top={18}
+          bg={isPattern ? POP_INK : POP_RED}
+          fg={isPattern ? POP_GOLD : '#FFFFFF'}
+          speed={6}
+        />
+      </div>
 
       {!isPattern && (
         <>

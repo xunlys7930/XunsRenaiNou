@@ -47,7 +47,7 @@
 ## 4. Pop-Tegaki 标杆 Demo 定型里程碑（`2026-12-07 16:40`）
 
 * **用户拍板**：`PopDemoSlice`（`00:57.30–01:15.47`，6 幕波普动态图形 + 纯平涂抠底角色 + 底部中文字幕条）通过完整视觉验收，正式作为后续全片统一画风与工程基准（`ok，就按照这个风格来了`）。
-* **已入库波普角色资产（`public/assets/demo/` & `public/assets/pop/`，共 8 张原画 → 14 张紧致透明 PNG）**：
+* **已入库波普角色资产（`public/assets/demo/` & `public/assets/pop/`，共 23 张原画 → 44 张紧致透明 PNG）**：
   * `demo-01-sway.png` & `demo-01-sway-b.png`（`877×889`，`--cutout-bg --tight --seal-bottom` 2×1 双人卡拍摇摆，经品红底 QA 验证围裙/裙摆零渗漏）；
   * `demo-02-deepseek-pop.png`（`1138×1223`，`--cutout-bg --tight --seal-bottom` DeepSeek 指点挑眉立绘）；
   * `demo-03-claude-pop.png`（`1216×1238`，`--cutout-bg --tight --seal-bottom` Claude 竖书遮面锐利眼神立绘）；
@@ -57,7 +57,25 @@
     * `pop-a2-eye-contact-freeze` / `-b`（`772×856`，`--cutout-bg --tight --seal-bottom` 锐利侧目对视与呆住）；
     * `pop-a3-unsaid-split` / `-b`（`837×941`，`--cutout-bg --tight --seal-bottom` 抱尾嘴硬与轻压书角）；
     * `pop-a4-chibi-123` / `-b`（`791×943`，`--cutout-bg --tight` Q 版比 3 计数与轻敲书本吐槽）。
-  * **正片模块化重构进度**：已完成 **Acts 1–5（`00:00.0 – 01:22.1`，全片前半程）** Pop-Tegaki 舞台（[Act1IntroAndTitlePop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act1IntroAndTitlePop.tsx)、[Act3VerseA1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act3VerseA1Pop.tsx)、[Act4PreChorusB1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act4PreChorusB1Pop.tsx)、[Act5Chorus1Pop.tsx](file:///d:/project/Art/RenaiNou/src/compositions/acts/Act5Chorus1Pop.tsx)）并无缝挂载进 `RenaiNouFull`。
+  * **Batch B（`4 / 4` 已入库 `public/assets/pop/`，`S++` 经品红底 QA 全检通过）**：
+    * `pop-b1-mime-notes` / `-b`（`749×821`，`--cutout-bg --tight` Q 版间奏举牌吹泡泡与书上喝茶打拍）；
+    * `pop-b2-100pt-smug` / `-b`（`807×805`，`--cutout-bg --tight --seal-bottom` 得意亮卷与羞恼抗议）；
+    * `pop-b3-mine-pout` / `-b`（`862×928`，`--cutout-bg --tight --seal-bottom` 独占索要与害羞摆手）；
+    * `pop-b4-lie-loop-duo` / `-b`（`853×732`，`--cutout-bg --tight --seal-bottom` 双人正反谎言套娃反转）。
+  * **Batch S（`3 / 3` 已入库 `public/assets/pop/`，`S++` 经品红底 QA 全检通过，已回装升级 Act 5 副歌 1 去复用）**：
+    * `pop-s1-overload-hearts` / `-b`（`855×855`，`--cutout-bg --tight --seal-bottom` 沉溺过载与动摇失守）；
+    * `pop-s2-unstable-float` / `-b`（`754×920`，`--cutout-bg --tight` 失重动摇全身漂浮）；
+    * `pop-s3-chorus-finale-duo` / `-b`（`685×641`，`--cutout-bg --tight --seal-bottom` 表面嘴硬背对背与重度沦陷终极爆发）。
+  * **Batch C（`7 / 7` 已全部入库 `public/assets/pop/`，`S++` 经品红底 QA 全检通过）**：
+    * `pop-c1-boundary-reach` / `-b`（`849×800`，`--cutout-bg --tight --seal-bottom` 破界伸手相迎）；
+    * `pop-c2-ego-cheer-tea` / `-b`（`810×934`，`--cutout-bg --tight` Q 版打 call 应援与宠溺递热茶）；
+    * `pop-c3-empty-bowl-quiet` / `-b`（`842×904`，`--cutout-bg --tight --seal-bottom` 静谧抱空碗与空手温柔走近）；
+    * `pop-c4-close-tease-duo` / `-b`（`754×548`，`--cutout-bg --tight --seal-bottom` 返工定稿版双人近距离轻挑下颌与温柔整理刘海，衣袖与白围裙零渗漏）；
+    * `pop-c5-confession-embrace` / `-b`（`857×774`，`--cutout-bg --tight --seal-bottom` 十指相握告白与紧紧相拥大爆发）；
+    * `pop-c6-finale-call-response` / `-b`（`852×805`，`--cutout-bg --tight --seal-bottom` 甜趣假拒绝与双人头顶拼大爱心定格）；
+    * `pop-c7-outro-wave-chibi` / `-b`（`766×956`，`--cutout-bg --tight` 尾奏 Q 版挥手告别与贵族屈膝礼）；
+    * `pop-emblems-duo` / `-b`（`590×598`，`--cutout-bg --tight` 蓝鲸 × 小螃蟹双圆形手绘徽章，已实装至 Act 6 Phase 1 并供 Act 9 复用）。
+  * **正片模块化重构进度**：已完成 **Acts 1–9 全片 Pop-Tegaki 舞台（`00:00.0 – 03:06.5`，含 Act 8 过渡高潮与 Act 9 尾奏谢幕）**（[Act1IntroAndTitlePop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act1IntroAndTitlePop.tsx)、[Act3VerseA1Pop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act3VerseA1Pop.tsx)、[Act4PreChorusB1Pop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act4PreChorusB1Pop.tsx)、[Act5Chorus1Pop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act5Chorus1Pop.tsx)、[Act6InterludeMimePop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act6InterludeMimePop.tsx)、[Act7VerseA2FastPop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act7VerseA2FastPop.tsx)、[Act8BridgeClimaxPop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act8BridgeClimaxPop.tsx)、[Act9OutroEndcardPop.tsx](file:///d:/Projects/xunsMV/RenaiNou/src/compositions/acts/Act9OutroEndcardPop.tsx)）并全片贯通挂载进 `RenaiNouFull`。
 * **工程与字幕基线落地**：
   * **Scene 3 修正与 Scene 4 留白**：移除空心黑洞圆环，实装全中心轻芒射线 + 网点 + `LIMIT: チョウド/テキド → OVERLOAD 999%!!` 分段能量条与角位双人探头；上移 `不安定していたい` 字块彻底避让立绘；
   * **方案 A 中文字幕管线**：新增全曲 64 句翻译 `materials/lyrics/renainou.zh.json`、`ZhSubtitleBar.tsx`（含 `showZhSubtitles` 开关与 9/9 单测），由 `scripts/sync_public_data.py` 同步运行时数据并自动导出 `renainou.zh.srt` 与 `renainou.bilingual.srt`；
@@ -78,3 +96,15 @@
   1. `git pull origin main`
   2. 将 `RenaiNou-assets-handoff-2026-12-07.zip` 直接解压覆盖到仓库根目录（确认生成 `public/` 与 `materials/`）
   3. 如需重装依赖运行 `npm install`，随后 `npm run dev` 启动 Remotion Studio；按 [pop-mv-roadmap.md](file:///d:/project/Art/RenaiNou/docs/pop-mv-roadmap.md) 第四节生成 **Batch B（`pop-b1`–`pop-b4`）** 并切片入库 `public/assets/pop/`，继续开发 **Acts 6–7（`82.10s–121.75s`）**。
+
+---
+
+## 6. 全片 Acts 1–9 贯通与观众评审精修快照（`2026-12-08`）
+
+* **全片完成度**：Batch B（4 组）、Batch S（3 组）、Batch C（7 组 + 蓝鲸 × 小螃蟹双徽章，含 `pop-c4` 与 `pop-c6-b` 双人比心手部返工定稿）全部通过品红底 QA 入库；**Acts 1–9（`00:00.0–03:06.5`）** 已全片贯通接入 `RenaiNouFull`。
+* **观众审片与全片精修**：整合三方观众审片建议（见 [audience-review-2026-12-07.md](./audience-review-2026-12-07.md) 与 Studio 实机评审），落地 `PopCharacterCard` 四档情绪动效（`pop / tender / shock / float`）、三层视差、多风格转场（`wipe / iris-heart / flash / fade`）、`34px` 中文字幕与短句安全延寿（`findDisplayCue`）、全片「恋愛脳」真唱同步逐字弹出、木牌实测 `-15.2°` 倾角对齐与小螃蟹爬行彩蛋、片尾拍立得回忆杀与 `FIN.` 彩蛋延时缓白。
+* **新增交付物**：高对比专属封面 `RenaiNouCover`（`src/compositions/RenaiNouCover.tsx`）与可选 `-18 dBFS` 轻拟音轨离线生成脚本 `scripts/generate_pop_sfx.py`（默认 `enableSfx: false`）。
+* **当前待办与已知事项**：
+  1. 为 `<Composition>` 绑定轻量 Zod `schema`（暴露 `enableSfx`、`sfxVolume`、`showZhSubtitles`），消除 Remotion Studio 右侧 Props 面板的不可编辑提示；
+  2. 确认封面 `RenaiNouCover` 保持拥抱图还是切换为手部已修好的新版双人比心图 `pop-c6-finale-call-response-b.png`；
+  3. 审片定稿后使用 Windows 本机 Chrome 导出 1080p60 正式成片。

@@ -3,9 +3,11 @@ import { AbsoluteFill, interpolate } from 'remotion';
 import {
   AudioSpectrumBars,
   ChromaticText,
+  FloatingRomanceParticles,
   HazardTickerBar,
   LiveSvgCross,
   LiveSvgHeart,
+  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -19,9 +21,10 @@ import {
   PerspectivePopGrid,
   PopCharacterCard,
   PopSunburstWheel,
+  PopTransitionOverlay,
   PopWordSticker,
   RadialSpectrumRing,
-  SceneWipeOverlay,
+  StaggeredRenaiNouTitle,
   pickTwoFrameAsset,
   popSpring,
 } from '../../components/pop/PopGraphics.tsx';
@@ -164,8 +167,12 @@ export const Act5Chorus1Pop: React.FC<Act5Chorus1PopProps> = ({
         )}
       </AbsoluteFill>
 
-      {sceneIdx > 0 && sf < 7 && (
-        <SceneWipeOverlay sf={sf} color={sceneIdx % 2 === 1 ? POP_BLUE : POP_ORANGE} />
+      {sceneIdx > 0 && (
+        <PopTransitionOverlay
+          sf={sf}
+          kind={sceneIdx === 2 || sceneIdx === 4 || sceneIdx === 5 ? 'flash' : 'wipe'}
+          color={sceneIdx % 2 === 1 ? POP_BLUE : POP_ORANGE}
+        />
       )}
     </AbsoluteFill>
   );
@@ -189,10 +196,12 @@ const Scene1Mawaru: React.FC<{
     beatFlip
   );
   const bgScroll = (sf * 6) % 800;
+  const callbackPush = interpolate(enter, [0, 1], [0.65, 1.04]) + (sf / 180) * 0.05;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_CREAM }}>
-      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_BLUE} opacity={0.28} />
+    <AbsoluteFill style={{ backgroundColor: '#FFF7EC' }}>
+      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_ORANGE} opacity={0.3} />
+      <FloatingRomanceParticles sf={sf} count={18} />
       <div
         style={{
           position: 'absolute',
@@ -210,14 +219,14 @@ const Scene1Mawaru: React.FC<{
         MAWARU // MAWARU // FEAT. DEEPSEEK &amp; CLAUDE //
       </div>
 
-      <RadialSpectrumRing frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} radius={330} />
+      <RadialSpectrumRing frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} radius={350} />
 
       <div
         style={{
           position: 'absolute',
           left: '50%',
-          bottom: -26,
-          transform: `translateX(-50%) scale(${interpolate(enter, [0, 1], [0.55, 1]).toFixed(3)})`,
+          bottom: -20,
+          transform: `translateX(-50%) scale(${callbackPush.toFixed(3)})`,
           transformOrigin: '50% 100%',
         }}
       >
@@ -227,10 +236,10 @@ const Scene1Mawaru: React.FC<{
           fallbackKind="duo"
           frame={absFrame}
           beatImpulse={beatImpulse}
-          width={980}
-          height={820}
+          width={1060}
+          height={880}
           rotateDeg={beatFlip % 2 === 0 ? -2.5 : 2.5}
-          shadowColor={POP_BLUE}
+          shadowColor={POP_ORANGE}
           anchorBottom
         />
       </div>
@@ -273,7 +282,7 @@ const Scene1Mawaru: React.FC<{
         />
       </div>
       {timeSec >= 59.32 && (
-        <div style={{ position: 'absolute', left: '50%', bottom: 84, transform: 'translateX(-50%)', zIndex: 10 }}>
+        <div style={{ position: 'absolute', left: '50%', bottom: 108, transform: 'translateX(-50%)', zIndex: 10 }}>
           <PopWordSticker
             text="フィーリン"
             enterFrame={absFrame - secToFrame(59.32)}
@@ -302,9 +311,13 @@ const Scene2Karamatte: React.FC<{
   const offset = interpolate(splitS, [0, 1], [600, 0]);
   const parallax = Math.sin(sf * 0.08) * 18;
   const heartProg = timeSec >= 61.99 ? clamp01((timeSec - 61.99) / 0.45) : 0;
+  const pushIn = interpolate(timeSec, [60.28, 63.5], [1, 1.07], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_INK }}>
+    <AbsoluteFill style={{ backgroundColor: POP_INK, transform: `scale(${pushIn.toFixed(4)})` }}>
       <AbsoluteFill
         style={{
           backgroundColor: POP_BLUE,
@@ -380,6 +393,11 @@ const Scene2Karamatte: React.FC<{
           transform: 'translateX(-50%) rotate(6.8deg)',
         }}
       />
+
+      {/* Chorus 1 Hidden MiniCrab Easter Egg cheering in bottom-right */}
+      <div style={{ position: 'absolute', right: 34, bottom: 98, zIndex: 14 }}>
+        <MiniCrabMascot size={115} frame={absFrame} pose="cheer" holdingHeart />
+      </div>
 
       {timeSec >= 61.99 && (
         <div
@@ -534,13 +552,17 @@ const Scene3Tarinai: React.FC<{
           }}
         >
           <PopCharacterCard
-            assetPath="assets/demo/demo-02-deepseek-pop.png"
+            assetPath={
+              availableAssets['assets/pop/pop-s1-overload-hearts.png']
+                ? 'assets/pop/pop-s1-overload-hearts.png'
+                : 'assets/demo/demo-02-deepseek-pop.png'
+            }
             availableAssets={availableAssets}
             fallbackKind="whale"
             frame={absFrame}
             beatImpulse={beatImpulse}
-            width={460}
-            height={500}
+            width={520}
+            height={560}
             rotateDeg={-5}
             shadowColor={POP_BLUE}
             anchorBottom
@@ -558,13 +580,17 @@ const Scene3Tarinai: React.FC<{
           }}
         >
           <PopCharacterCard
-            assetPath="assets/demo/demo-03-claude-pop.png"
+            assetPath={
+              availableAssets['assets/pop/pop-s1-overload-hearts-b.png']
+                ? 'assets/pop/pop-s1-overload-hearts-b.png'
+                : 'assets/demo/demo-03-claude-pop.png'
+            }
             availableAssets={availableAssets}
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
-            width={460}
-            height={500}
+            width={520}
+            height={560}
             rotateDeg={5}
             shadowColor={POP_ORANGE}
             anchorBottom
@@ -804,33 +830,39 @@ const Scene4AiNouYou: React.FC<{
       <AbsoluteFill style={{ transform: `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) scale(1.06)` }}>
         <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_ORANGE} opacity={0.22} />
 
-        <div style={{ position: 'absolute', left: 30 - tiltY * 6, bottom: -32 }}>
+        <div style={{ position: 'absolute', left: 30 - tiltY * 6, top: 130 + Math.sin(sf * 0.09) * 24 }}>
           <PopCharacterCard
-            assetPath="assets/demo/demo-02-deepseek-pop.png"
+            assetPath={
+              availableAssets['assets/pop/pop-s2-unstable-float.png']
+                ? 'assets/pop/pop-s2-unstable-float.png'
+                : 'assets/demo/demo-02-deepseek-pop.png'
+            }
             availableAssets={availableAssets}
             fallbackKind="whale"
             frame={absFrame}
             beatImpulse={beatImpulse}
-            width={600}
-            height={660}
+            width={580}
+            height={740}
             rotateDeg={-6}
             shadowColor={POP_BLUE}
-            anchorBottom
           />
         </div>
 
-        <div style={{ position: 'absolute', right: 30 + tiltY * 6, bottom: -32 }}>
+        <div style={{ position: 'absolute', right: 30 + tiltY * 6, top: 130 + Math.cos(sf * 0.09) * 24 }}>
           <PopCharacterCard
-            assetPath="assets/demo/demo-03-claude-pop.png"
+            assetPath={
+              availableAssets['assets/pop/pop-s2-unstable-float-b.png']
+                ? 'assets/pop/pop-s2-unstable-float-b.png'
+                : 'assets/demo/demo-03-claude-pop.png'
+            }
             availableAssets={availableAssets}
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
-            width={600}
-            height={660}
+            width={580}
+            height={740}
             rotateDeg={6}
             shadowColor={POP_ORANGE}
-            anchorBottom
           />
         </div>
 
@@ -1000,20 +1032,53 @@ const Scene6RenaiNouFinale: React.FC<{
         ))}
 
         <div style={{ position: 'absolute', left: 16, bottom: -28 }}>
-          <PopCharacterCard assetPath="assets/demo/demo-02-deepseek-pop.png" availableAssets={availableAssets} fallbackKind="whale" frame={absFrame} beatImpulse={beatImpulse} width={560} height={610} rotateDeg={-5} shadowColor={POP_BLUE} anchorBottom />
+          <PopCharacterCard
+            assetPath={
+              availableAssets['assets/pop/pop-s1-overload-hearts.png']
+                ? 'assets/pop/pop-s1-overload-hearts.png'
+                : 'assets/demo/demo-02-deepseek-pop.png'
+            }
+            availableAssets={availableAssets}
+            fallbackKind="whale"
+            frame={absFrame}
+            beatImpulse={beatImpulse}
+            width={560}
+            height={610}
+            rotateDeg={-5}
+            shadowColor={POP_BLUE}
+            anchorBottom
+          />
         </div>
         <div style={{ position: 'absolute', right: 16, bottom: -28 }}>
-          <PopCharacterCard assetPath="assets/demo/demo-03-claude-pop.png" availableAssets={availableAssets} fallbackKind="sunburst" frame={absFrame} beatImpulse={beatImpulse} width={560} height={610} rotateDeg={5} shadowColor={POP_ORANGE} anchorBottom />
+          <PopCharacterCard
+            assetPath={
+              availableAssets['assets/pop/pop-s1-overload-hearts-b.png']
+                ? 'assets/pop/pop-s1-overload-hearts-b.png'
+                : 'assets/demo/demo-03-claude-pop.png'
+            }
+            availableAssets={availableAssets}
+            fallbackKind="sunburst"
+            frame={absFrame}
+            beatImpulse={beatImpulse}
+            width={560}
+            height={610}
+            rotateDeg={5}
+            shadowColor={POP_ORANGE}
+            anchorBottom
+          />
         </div>
 
-        <div style={{ position: 'absolute', left: '50%', top: '36%', transform: `translate(-50%, -50%) rotate(-3deg) scale(${heroScale.toFixed(3)})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, zIndex: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, fontSize: 198, fontWeight: 900, fontFamily: POP_SERIF, lineHeight: 1.0, WebkitTextStroke: `16px ${POP_INK}`, paintOrder: 'stroke fill', filter: `drop-shadow(16px 16px 0 ${POP_INK})` }}>
-            <span style={{ color: POP_BLUE }}>恋</span>
-            <span style={{ color: POP_RED }}>愛</span>
-            <span style={{ color: POP_ORANGE }}>脳！</span>
-          </div>
+        <div style={{ position: 'absolute', left: '50%', top: '36%', transform: 'translate(-50%, -50%) rotate(-3deg)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, zIndex: 10 }}>
+          <StaggeredRenaiNouTitle
+            absFrame={absFrame}
+            charStartSecs={[74.194, 74.578, 75.071]}
+            suffix="！"
+            fontSize={198}
+            colors={[POP_BLUE, POP_RED, POP_ORANGE]}
+            beatImpulse={beatImpulse}
+          />
           <div style={{ backgroundColor: POP_INK, color: POP_CREAM, border: `5px solid ${POP_INK}`, borderRadius: 999, padding: '10px 36px', fontSize: 34, fontWeight: 900, fontFamily: POP_DISPLAY, letterSpacing: 5, boxShadow: `8px 8px 0 ${POP_GOLD}` }}>
-            DEEPSEEK × CLAUDE // POP TEGAKI DEMO
+            DEEPSEEK × CLAUDE // RENAI NOU
           </div>
         </div>
       </AbsoluteFill>
@@ -1053,17 +1118,22 @@ const Scene7SurfaceDeny: React.FC<{
       <AbsoluteFill style={{ backgroundColor: '#FFEBE8' }}>
         <HazardTickerBar text="SURFACE DENIAL // RENAI NO! //" frame={absFrame} top={36} bg={POP_RED} fg="#FFFFFF" speed={7} />
         <HazardTickerBar text="BOOK SHIELD ACTIVE // NO!! //" frame={absFrame} bottom={78} bg={POP_INK} fg={POP_GOLD} speed={-6} />
-        <div style={{ position: 'absolute', left: '30%', top: '51%', transform: 'translate(-50%, -50%)' }}>
+        <div style={{ position: 'absolute', left: '30%', bottom: -26, transform: 'translateX(-50%)' }}>
           <PopCharacterCard
-            assetPath="assets/demo/demo-04-chibi-chaos-b.png"
+            assetPath={
+              availableAssets['assets/pop/pop-s3-chorus-finale-duo.png']
+                ? 'assets/pop/pop-s3-chorus-finale-duo.png'
+                : 'assets/demo/demo-04-chibi-chaos-b.png'
+            }
             availableAssets={availableAssets}
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
-            width={820}
-            height={660}
-            rotateDeg={beatFlip % 2 === 0 ? 4 : -2}
+            width={860}
+            height={720}
+            rotateDeg={beatFlip % 2 === 0 ? 3 : -2}
             shadowColor={POP_RED}
+            anchorBottom
           />
         </div>
         <div style={{ position: 'absolute', right: 140, top: '50%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1078,16 +1148,26 @@ const Scene7SurfaceDeny: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: POP_INK }}>
-      <AbsoluteFill style={{ backgroundColor: POP_BLUE, clipPath: 'polygon(0 0, 52% 0, 48% 100%, 0 100%)' }}>
-        <div style={{ position: 'absolute', left: 50, bottom: -28 }}>
-          <PopCharacterCard assetPath="assets/pop/pop-a3-unsaid-split.png" availableAssets={availableAssets} fallbackKind="whale" frame={absFrame} beatImpulse={beatImpulse} width={680} height={740} rotateDeg={-3} shadowColor={POP_INK} anchorBottom />
-        </div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{ backgroundColor: POP_ORANGE, clipPath: 'polygon(52% 0, 100% 0, 100% 100%, 48% 100%)' }}>
-        <div style={{ position: 'absolute', right: 50, bottom: -28 }}>
-          <PopCharacterCard assetPath="assets/pop/pop-a3-unsaid-split-b.png" availableAssets={availableAssets} fallbackKind="sunburst" frame={absFrame} beatImpulse={beatImpulse} width={680} height={740} rotateDeg={3} shadowColor={POP_INK} anchorBottom />
-        </div>
-      </AbsoluteFill>
+      <AbsoluteFill style={{ backgroundColor: POP_BLUE, clipPath: 'polygon(0 0, 52% 0, 48% 100%, 0 100%)' }} />
+      <AbsoluteFill style={{ backgroundColor: POP_ORANGE, clipPath: 'polygon(52% 0, 100% 0, 100% 100%, 48% 100%)' }} />
+      <div style={{ position: 'absolute', left: '50%', bottom: -26, transform: 'translateX(-50%)' }}>
+        <PopCharacterCard
+          assetPath={
+            availableAssets['assets/pop/pop-s3-chorus-finale-duo.png']
+              ? 'assets/pop/pop-s3-chorus-finale-duo.png'
+              : 'assets/pop/pop-a3-unsaid-split.png'
+          }
+          availableAssets={availableAssets}
+          fallbackKind="duo"
+          frame={absFrame}
+          beatImpulse={beatImpulse}
+          width={880}
+          height={740}
+          rotateDeg={0}
+          shadowColor={POP_INK}
+          anchorBottom
+        />
+      </div>
       <HazardTickerBar text="SURFACE LEVEL // STILL DENYING //" frame={absFrame} top={26} bg={POP_INK} fg={POP_CYAN} speed={5.5} />
       <div style={{ position: 'absolute', left: '50%', top: 118, transform: 'translateX(-50%)', display: 'flex', gap: 18 }}>
         <PopWordSticker text="だって" enterFrame={absFrame - secToFrame(75.44)} bg="#FFFFFF" fg={POP_INK} fontSize={74} rotateDeg={-3} />
@@ -1110,7 +1190,22 @@ const Scene8SevereClimax: React.FC<{
   const isClimax = timeSec >= 80.68;
   const fClimax = Math.max(0, absFrame - secToFrame(80.68));
   const climaxS = popSpring(fClimax, 0, { damping: 10, stiffness: 260 });
-  const swayAsset = pickTwoFrameAsset('assets/demo/demo-01-sway.png', 'assets/demo/demo-01-sway-b.png', availableAssets, beatFlip);
+
+  const rand = mulberry32(8068);
+  const confetti = Array.from({ length: 24 }, (_, i) => {
+    const ang = rand() * Math.PI * 2;
+    const speed = 260 + rand() * 780;
+    const size = 18 + rand() * 28;
+    const color = [POP_BLUE, POP_CYAN, POP_ORANGE, POP_GOLD, POP_RED][i % 5];
+    const t = fClimax / 60;
+    return {
+      x: MV_WIDTH * 0.5 + Math.cos(ang) * speed * t,
+      y: MV_HEIGHT * 0.45 + Math.sin(ang) * speed * t + 180 * t * t,
+      size,
+      color,
+      rot: t * 240 + i * 35,
+    };
+  });
 
   if (isClimax) {
     const heroScale = interpolate(climaxS, [0, 1], [1.42, 1]) + 0.04 * beatImpulse;
@@ -1121,28 +1216,78 @@ const Scene8SevereClimax: React.FC<{
             <polygon key={i} points="-34,0 0,-1300 34,0" fill={i % 2 === 0 ? POP_BLUE : POP_ORANGE} transform={`rotate(${(i / 24) * 360})`} />
           ))}
         </svg>
+        {confetti.map((c, idx) => (
+          <div key={idx} style={{ position: 'absolute', left: c.x, top: c.y, width: c.size, height: c.size, backgroundColor: c.color, border: `4px solid ${POP_INK}`, transform: `translate(-50%, -50%) rotate(${c.rot.toFixed(1)}deg)`, pointerEvents: 'none' }} />
+        ))}
         <div style={{ position: 'absolute', left: '50%', bottom: -26, transform: 'translateX(-50%)' }}>
-          <PopCharacterCard assetPath={swayAsset} availableAssets={availableAssets} fallbackKind="duo" frame={absFrame} beatImpulse={beatImpulse} width={860} height={740} rotateDeg={beatFlip % 2 === 0 ? -3 : 3} shadowColor={POP_ORANGE} anchorBottom />
+          <PopCharacterCard
+            assetPath={
+              availableAssets['assets/pop/pop-s3-chorus-finale-duo-b.png']
+                ? 'assets/pop/pop-s3-chorus-finale-duo-b.png'
+                : pickTwoFrameAsset('assets/demo/demo-01-sway.png', 'assets/demo/demo-01-sway-b.png', availableAssets, beatFlip)
+            }
+            availableAssets={availableAssets}
+            fallbackKind="duo"
+            frame={absFrame}
+            beatImpulse={beatImpulse}
+            width={940}
+            height={780}
+            rotateDeg={beatFlip % 2 === 0 ? -2 : 2}
+            shadowColor={POP_ORANGE}
+            anchorBottom
+          />
         </div>
-        <div style={{ position: 'absolute', left: '50%', top: '26%', transform: `translate(-50%, -50%) rotate(-3deg) scale(${heroScale.toFixed(3)})`, zIndex: 12 }}>
-          <div style={{ display: 'flex', gap: 14, fontSize: 196, fontWeight: 900, fontFamily: POP_SERIF, lineHeight: 1.0, WebkitTextStroke: `16px ${POP_INK}`, paintOrder: 'stroke fill', filter: `drop-shadow(16px 16px 0 ${POP_INK})` }}>
-            <span style={{ color: POP_BLUE }}>恋</span>
-            <span style={{ color: POP_RED }}>愛</span>
-            <span style={{ color: POP_ORANGE }}>脳！</span>
-          </div>
+        <div style={{ position: 'absolute', left: '50%', top: '20%', transform: 'translate(-50%, -50%) rotate(-3deg)', zIndex: 12 }}>
+          <StaggeredRenaiNouTitle
+            absFrame={absFrame}
+            charStartSecs={[80.684, 81.153, 81.621]}
+            suffix="！"
+            fontSize={196}
+            colors={[POP_BLUE, POP_RED, POP_ORANGE]}
+            beatImpulse={beatImpulse}
+          />
         </div>
       </AbsoluteFill>
     );
   }
 
+  const approach = clamp01((timeSec - 78.49) / (80.68 - 78.49)) * 75;
   return (
     <AbsoluteFill style={{ backgroundColor: POP_INK }}>
       <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_RED} opacity={0.22} />
-      <div style={{ position: 'absolute', left: 30, bottom: -32 }}>
-        <PopCharacterCard assetPath="assets/pop/pop-a1-bowl-panic-b.png" availableAssets={availableAssets} fallbackKind="whale" frame={absFrame} beatImpulse={beatImpulse} width={540} height={600} rotateDeg={-4} shadowColor={POP_BLUE} anchorBottom />
+      <div style={{ position: 'absolute', left: 30 + approach, top: 140 + Math.sin(sf * 0.1) * 18 }}>
+        <PopCharacterCard
+          assetPath={
+            availableAssets['assets/pop/pop-s2-unstable-float.png']
+              ? 'assets/pop/pop-s2-unstable-float.png'
+              : 'assets/pop/pop-a1-bowl-panic-b.png'
+          }
+          availableAssets={availableAssets}
+          fallbackKind="whale"
+          frame={absFrame}
+          beatImpulse={beatImpulse}
+          width={560}
+          height={700}
+          rotateDeg={-4}
+          shadowColor={POP_BLUE}
+        />
       </div>
-      <div style={{ position: 'absolute', right: 30, bottom: -32 }}>
-        <PopCharacterCard assetPath="assets/pop/pop-a2-eye-contact-freeze.png" availableAssets={availableAssets} fallbackKind="sunburst" frame={absFrame} beatImpulse={beatImpulse} width={540} height={600} rotateDeg={4} shadowColor={POP_ORANGE} anchorBottom />
+      <div style={{ position: 'absolute', right: 30 + approach, top: 140 + Math.cos(sf * 0.1) * 18 }}>
+        <PopCharacterCard
+          assetPath={
+            availableAssets['assets/pop/pop-s2-unstable-float-b.png']
+              ? 'assets/pop/pop-s2-unstable-float-b.png'
+              : 'assets/pop/pop-a2-eye-contact-freeze.png'
+          }
+          availableAssets={availableAssets}
+          fallbackKind="sunburst"
+          frame={absFrame}
+          beatImpulse={beatImpulse}
+          width={560}
+          height={700}
+          rotateDeg={4}
+          shadowColor={POP_ORANGE}
+        />
       </div>
       <div style={{ position: 'absolute', left: '50%', top: 108, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
         <div style={{ backgroundColor: POP_RED, color: '#FFFFFF', border: `5px solid ${POP_INK}`, borderRadius: 16, padding: '8px 26px', fontFamily: POP_DISPLAY, fontSize: 30, letterSpacing: 3, boxShadow: `8px 8px 0 ${POP_GOLD}` }}>

@@ -1,8 +1,8 @@
 import type { BeatPoint, FrameCurves, LyricCue, OnsetPoint, ShotSpec } from '../types/mv.ts';
 
 export const MV_FPS = 60;
-export const MV_DURATION_SEC = 186.5;
-export const MV_DURATION_FRAMES = 11190; // 03:06.50 @ 60fps
+export const MV_DURATION_SEC = 188.0;
+export const MV_DURATION_FRAMES = 11280; // 03:08.00 @ 60fps
 export const MV_WIDTH = 1920;
 export const MV_HEIGHT = 1080;
 
@@ -113,6 +113,39 @@ export function findActiveCue(timeSec: number, cues: LyricCue[]): LyricCue | nul
     const end = Math.max(cue.endSec, cue.vocalEndSec);
     if (timeSec >= start && timeSec <= end) {
       return cue;
+    }
+  }
+  return null;
+}
+
+export interface DisplayCueMatch {
+  cue: LyricCue;
+  effectiveStartSec: number;
+  effectiveEndSec: number;
+}
+
+/**
+ * Resolve the active subtitle cue, safely extending ultra-short (<1.3s) cues
+ * by up to 0.24s when there is clear gap before the next cue so mobile viewers
+ * never miss brief punchlines while keeping pure instrumental sections blank.
+ */
+export function findDisplayCue(timeSec: number, cues: LyricCue[]): DisplayCueMatch | null {
+  for (let i = 0; i < cues.length; i++) {
+    const cue = cues[i];
+    const start = Math.min(cue.startSec, cue.vocalStartSec);
+    const end = Math.max(cue.endSec, cue.vocalEndSec);
+    const origDur = end - start;
+    const nextCue = i + 1 < cues.length ? cues[i + 1] : null;
+    const nextStart = nextCue ? Math.min(nextCue.startSec, nextCue.vocalStartSec) : Infinity;
+
+    const maxExtra = origDur < 1.3 ? 0.24 : 0;
+    const safeExtra = Number.isFinite(nextStart)
+      ? Math.min(maxExtra, Math.max(0, nextStart - end - 0.06))
+      : Math.min(maxExtra, 0.22);
+    const effectiveEndSec = end + safeExtra;
+
+    if (timeSec >= start && timeSec <= effectiveEndSec) {
+      return { cue, effectiveStartSec: start, effectiveEndSec };
     }
   }
   return null;

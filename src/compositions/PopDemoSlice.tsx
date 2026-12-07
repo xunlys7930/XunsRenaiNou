@@ -23,6 +23,9 @@ export const PopDemoSlice: React.FC<RenaiNouProps> = ({
   zhTranslations,
   showZhSubtitles = true,
   audioFile,
+  sfxAudioFile = null,
+  enableSfx = false,
+  sfxVolume = 0.28,
   availableAssets,
   sliceOffsetFrames = POP_DEMO_START_FRAME,
 }) => {
@@ -37,6 +40,9 @@ export const PopDemoSlice: React.FC<RenaiNouProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: POP_CREAM, overflow: 'hidden' }}>
       {audioFile && <Audio src={staticFile(audioFile)} startFrom={sliceOffsetFrames} />}
+      {enableSfx && sfxAudioFile && (
+        <Audio src={staticFile(sfxAudioFile)} startFrom={sliceOffsetFrames} volume={sfxVolume} />
+      )}
 
       <Act5Chorus1Pop
         absFrame={absFrame}

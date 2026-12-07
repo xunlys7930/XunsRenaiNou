@@ -14,11 +14,10 @@ import {
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
-  PopSunburstWheel,
-  PopWhaleEmblem,
+  PopTransitionOverlay,
   PopWordSticker,
   RadialSpectrumRing,
-  SceneWipeOverlay,
+  StaggeredRenaiNouTitle,
   pickTwoFrameAsset,
   popSpring,
 } from '../../components/pop/PopGraphics.tsx';
@@ -111,8 +110,12 @@ export const Act1IntroAndTitlePop: React.FC<ActProps> = ({
         />
       )}
 
-      {sceneIdx > 0 && sf < 7 && (
-        <SceneWipeOverlay sf={sf} color={sceneIdx % 2 === 1 ? POP_BLUE : POP_ORANGE} />
+      {sceneIdx > 0 && (
+        <PopTransitionOverlay
+          sf={sf}
+          kind={sceneIdx === 4 ? 'flash' : 'wipe'}
+          color={sceneIdx % 2 === 1 ? POP_BLUE : POP_ORANGE}
+        />
       )}
     </AbsoluteFill>
   );
@@ -128,43 +131,67 @@ const IntroSwayScene: React.FC<{
   frameCurves: FrameCurves | null;
   availableAssets: Record<string, boolean>;
 }> = ({ sf, absFrame, timeSec, beatImpulse, beatFlip, frameCurves, availableAssets }) => {
-  const enter = popSpring(sf, 0, { damping: 12, stiffness: 220 });
+  const enter = popSpring(sf, 0, { damping: 12, stiffness: 240 });
   const swayAsset = pickTwoFrameAsset(
     'assets/demo/demo-01-sway.png',
     'assets/demo/demo-01-sway-b.png',
     availableAssets,
     beatFlip
   );
-  const bgScroll = (sf * 5) % 800;
+  const bgScroll = (sf * 5) % 900;
+  const heroScale = interpolate(enter, [0, 1], [0.84, 1.04]) + sf * 0.00025;
 
   return (
     <AbsoluteFill style={{ backgroundColor: POP_CREAM }}>
-      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_BLUE} opacity={0.26} />
+      <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} accent={POP_BLUE} opacity={0.28} />
       <div
         style={{
           position: 'absolute',
-          left: -180,
-          top: 90,
+          left: -120,
+          top: 96,
           whiteSpace: 'nowrap',
-          fontSize: 210,
+          fontSize: 138,
           fontWeight: 900,
           fontFamily: POP_DISPLAY,
-          color: 'rgba(31, 111, 235, 0.08)',
-          transform: `rotate(-7deg) translateX(-${bgScroll}px)`,
+          color: 'rgba(31, 111, 235, 0.085)',
+          transform: `rotate(-5deg) translateX(-${bgScroll}px)`,
           pointerEvents: 'none',
         }}
       >
-        RENAINOU // DEEPSEEK × CLAUDE // POP TEGAKI //
+        RENAINOU // DEEPSEEK × CLAUDE // POP TEGAKI MV // RENAINOU // DEEPSEEK × CLAUDE // POP TEGAKI MV //
       </div>
 
-      <RadialSpectrumRing frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} radius={330} />
+      {/* Opening Hook Header so Frame 0 reads as an intentional poster */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: 30,
+          transform: 'translateX(-50%)',
+          backgroundColor: POP_INK,
+          color: POP_GOLD,
+          border: `4px solid ${POP_INK}`,
+          borderRadius: 999,
+          padding: '6px 26px',
+          boxShadow: `6px 6px 0 ${POP_BLUE}`,
+          fontFamily: POP_DISPLAY,
+          fontSize: 26,
+          letterSpacing: 3,
+          whiteSpace: 'nowrap',
+          zIndex: 8,
+        }}
+      >
+        RENAI NOU // 恋愛脳
+      </div>
+
+      <RadialSpectrumRing frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} radius={355} />
 
       <div
         style={{
           position: 'absolute',
           left: '50%',
-          bottom: -26,
-          transform: `translateX(-50%) scale(${interpolate(enter, [0, 1], [0.55, 1]).toFixed(3)})`,
+          bottom: -14,
+          transform: `translateX(-50%) scale(${heroScale.toFixed(3)})`,
           transformOrigin: '50% 100%',
         }}
       >
@@ -174,8 +201,8 @@ const IntroSwayScene: React.FC<{
           fallbackKind="duo"
           frame={absFrame}
           beatImpulse={beatImpulse}
-          width={980}
-          height={820}
+          width={1060}
+          height={880}
           rotateDeg={beatFlip % 2 === 0 ? -2.5 : 2.5}
           shadowColor={POP_BLUE}
           anchorBottom
@@ -220,13 +247,13 @@ const IntroSwayScene: React.FC<{
         />
       </div>
       {timeSec >= 2.35 && (
-        <div style={{ position: 'absolute', left: '50%', bottom: 84, transform: 'translateX(-50%)', zIndex: 10 }}>
+        <div style={{ position: 'absolute', left: '50%', bottom: 108, transform: 'translateX(-50%)', zIndex: 10 }}>
           <PopWordSticker
             text="フィーリン"
             enterFrame={absFrame - secToFrame(2.35)}
             bg={POP_GOLD}
             fg={POP_INK}
-            fontSize={102}
+            fontSize={100}
             rotateDeg={-1.5}
             fromY={110}
             fontFamily={POP_SERIF}
@@ -617,28 +644,30 @@ const IntroFloatChibiScene: React.FC<{
           fromY={40}
         />
       </div>
-      {timeSec >= 11.65 && (
+      {timeSec >= 12.081 && (
         <div
           style={{
             position: 'absolute',
             left: '50%',
             top: '56%',
-            transform: `translate(-50%, -50%) scale(${interpolate(
-              popSpring(absFrame - secToFrame(11.65), 0, { damping: 10, stiffness: 280 }),
-              [0, 1],
-              [1.35, 1]
-            ).toFixed(3)}) rotate(-4deg)`,
+            transform: 'translate(-50%, -50%) rotate(-4deg)',
             zIndex: 12,
           }}
         >
-          <ChromaticText text="恋愛脳" fontSize={180} splitPx={10} fontFamily={POP_SERIF} />
+          <StaggeredRenaiNouTitle
+            absFrame={absFrame}
+            charStartSecs={[12.081, 12.445, 12.81]}
+            fontSize={188}
+            colors={[POP_BLUE, POP_CYAN, POP_ORANGE]}
+            beatImpulse={beatImpulse}
+          />
         </div>
       )}
     </AbsoluteFill>
   );
 };
 
-/* 13.30s - 18.85s: Act 2 Title Card (Instrumental, zero lyrics) */
+/* 13.30s - 18.85s: Act 2 Title Card (Full slam-in reveal, zero slow stagger in instrumental) */
 const Act2TitleCardScene: React.FC<{
   sf: number;
   absFrame: number;
@@ -646,40 +675,98 @@ const Act2TitleCardScene: React.FC<{
   frameCurves: FrameCurves | null;
   availableAssets: Record<string, boolean>;
 }> = ({ sf, absFrame, beatImpulse, frameCurves, availableAssets }) => {
-  const s = popSpring(sf, 4, { damping: 11, stiffness: 220 });
-  const logoScale = interpolate(s, [0, 1], [1.4, 1]) + 0.03 * beatImpulse;
+  const slideIn = popSpring(sf, 0, { damping: 12, stiffness: 220 });
+  const charSlideX = interpolate(slideIn, [0, 1], [320, 0]);
+  const titleSlam = popSpring(sf, 0, { damping: 10, stiffness: 300 });
+  const titleScale = interpolate(titleSlam, [0, 1], [1.48, 1]) + 0.03 * beatImpulse;
+  const badgeSpring = popSpring(sf, 18, { damping: 13, stiffness: 240 });
+
+  const shakeInit = sf < 10 ? Math.sin(sf * 2.6) * (1 - sf / 10) * 8 : 0;
+  const flashInit = sf < 5 ? interpolate(sf, [0, 5], [0.76, 0], { extrapolateRight: 'clamp' }) : 0;
+  const endStretch = sf >= 303 ? interpolate(sf, [303, 333], [1, 1.07], { extrapolateRight: 'clamp' }) : 1;
+  const dotShift = (sf * 0.9) % 44;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: POP_CREAM }}>
+    <AbsoluteFill style={{ backgroundColor: POP_CREAM, transform: `scale(${endStretch.toFixed(4)})` }}>
       <AbsoluteFill
         style={{
           backgroundImage: `radial-gradient(${POP_BLUE} 5px, transparent 5px), radial-gradient(${POP_ORANGE} 5px, transparent 5px)`,
-          backgroundPosition: '0 0, 22px 22px',
+          backgroundPosition: `${dotShift.toFixed(1)}px ${dotShift.toFixed(1)}px, ${(22 + dotShift).toFixed(1)}px ${(22 + dotShift).toFixed(1)}px`,
           backgroundSize: '44px 44px',
-          opacity: 0.16,
+          opacity: 0.17,
         }}
       />
 
-      <div style={{ position: 'absolute', left: '50%', top: '42%', transform: 'translate(-50%, -50%)', opacity: 0.16 }}>
-        <PopSunburstWheel size={1100} rotationDeg={sf * 0.7} primary={POP_ORANGE} secondary={POP_GOLD} />
-      </div>
-      <div style={{ position: 'absolute', left: '50%', top: '42%', transform: 'translate(-50%, -50%)', opacity: 0.1 }}>
-        <PopWhaleEmblem size={640} tiltDeg={-12} />
+      <svg
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        viewBox="-960 -540 1920 1080"
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '42%',
+          opacity: 0.16,
+          transform: `translate(-50%, -50%) rotate(${(sf * 0.45).toFixed(1)}deg)`,
+          pointerEvents: 'none',
+        }}
+      >
+        {Array.from({ length: 24 }, (_, i) => (
+          <polygon
+            key={i}
+            points="-26,0 0,-1350 26,0"
+            fill={i % 2 === 0 ? POP_BLUE : POP_ORANGE}
+            transform={`rotate(${(i / 24) * 360})`}
+          />
+        ))}
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '42%',
+          width: 960,
+          height: 960,
+          transform: 'translate(-50%, -50%)',
+          opacity: 0.28,
+          pointerEvents: 'none',
+        }}
+      >
+        <RadialSpectrumRing frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} radius={340} />
       </div>
 
       {/* Bottom 60fps Audio Spectrum */}
-      <div style={{ position: 'absolute', left: 480, right: 480, bottom: 42, zIndex: 2 }}>
-        <AudioSpectrumBars frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} barCount={24} height={170} />
-      </div>
+      {sf >= 18 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 480,
+            right: 480,
+            bottom: 42,
+            zIndex: 2,
+            transform: `translateY(${interpolate(badgeSpring, [0, 1], [110, 0]).toFixed(1)}px)`,
+            opacity: badgeSpring,
+          }}
+        >
+          <AudioSpectrumBars frameCurves={frameCurves} frame={absFrame} beatImpulse={beatImpulse} barCount={24} height={170} />
+        </div>
+      )}
 
-      {/* Symmetrical flanking character cards */}
-      <div style={{ position: 'absolute', left: 20, bottom: -28 }}>
+      {/* Symmetrical flanking character cards sliding in from outer edges */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 20,
+          bottom: -28,
+          transform: `translateX(${(-charSlideX).toFixed(1)}px)`,
+        }}
+      >
         <PopCharacterCard
           assetPath="assets/demo/demo-02-deepseek-pop.png"
           availableAssets={availableAssets}
           fallbackKind="whale"
           frame={absFrame}
           beatImpulse={beatImpulse}
+          breathPhase={0}
           width={560}
           height={620}
           rotateDeg={-4}
@@ -687,13 +774,21 @@ const Act2TitleCardScene: React.FC<{
           anchorBottom
         />
       </div>
-      <div style={{ position: 'absolute', right: 20, bottom: -28 }}>
+      <div
+        style={{
+          position: 'absolute',
+          right: 20,
+          bottom: -28,
+          transform: `translateX(${charSlideX.toFixed(1)}px)`,
+        }}
+      >
         <PopCharacterCard
           assetPath="assets/demo/demo-03-claude-pop.png"
           availableAssets={availableAssets}
           fallbackKind="sunburst"
           frame={absFrame}
           beatImpulse={beatImpulse}
+          breathPhase={1.9}
           width={560}
           height={620}
           rotateDeg={4}
@@ -702,13 +797,13 @@ const Act2TitleCardScene: React.FC<{
         />
       </div>
 
-      {/* Hero Title Poster */}
+      {/* Hero Title Poster: Whole "恋愛脳" slams in immediately on cut */}
       <div
         style={{
           position: 'absolute',
           left: '50%',
           top: '37%',
-          transform: `translate(-50%, -50%) rotate(-2.5deg) scale(${logoScale.toFixed(3)})`,
+          transform: `translate(-50%, -50%) translate(${shakeInit.toFixed(1)}px, ${(shakeInit * 0.5).toFixed(1)}px) rotate(-2.5deg) scale(${titleScale.toFixed(3)})`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -733,23 +828,33 @@ const Act2TitleCardScene: React.FC<{
           <span style={{ color: POP_CYAN }}>愛</span>
           <span style={{ color: POP_ORANGE }}>脳</span>
         </div>
-        <div
-          style={{
-            backgroundColor: POP_INK,
-            color: POP_GOLD,
-            border: `5px solid ${POP_INK}`,
-            borderRadius: 999,
-            padding: '10px 38px',
-            fontSize: 32,
-            fontWeight: 900,
-            fontFamily: POP_DISPLAY,
-            letterSpacing: 4,
-            boxShadow: `8px 8px 0 ${POP_ORANGE}`,
-          }}
-        >
-          DEEPSEEK × CLAUDE // POP TEGAKI MV
-        </div>
+        {sf >= 18 && (
+          <div
+            style={{
+              backgroundColor: POP_INK,
+              color: POP_GOLD,
+              border: `5px solid ${POP_INK}`,
+              borderRadius: 999,
+              padding: '10px 38px',
+              fontSize: 32,
+              fontWeight: 900,
+              fontFamily: POP_DISPLAY,
+              letterSpacing: 4,
+              boxShadow: `8px 8px 0 ${POP_ORANGE}`,
+              transform: `translateY(${interpolate(badgeSpring, [0, 1], [36, 0]).toFixed(1)}px) scale(${interpolate(badgeSpring, [0, 1], [0.85, 1]).toFixed(3)})`,
+              opacity: badgeSpring,
+            }}
+          >
+            DEEPSEEK × CLAUDE // POP TEGAKI MV
+          </div>
+        )}
       </div>
+
+      {flashInit > 0 && (
+        <AbsoluteFill
+          style={{ backgroundColor: `rgba(255, 255, 255, ${flashInit.toFixed(3)})`, pointerEvents: 'none', zIndex: 20 }}
+        />
+      )}
     </AbsoluteFill>
   );
 };

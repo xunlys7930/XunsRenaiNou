@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   MV_FPS,
   findActiveCue,
+  findDisplayCue,
   frameToSec,
   getBeatImpulse,
   mulberry32,
@@ -94,4 +95,35 @@ test('ZhTranslationsSchema parses cleanly and findActiveCue returns null during 
   ];
   assert.equal(findActiveCue(1.5, cues)?.id, 'jp-001');
   assert.equal(findActiveCue(15.0, cues), null);
+});
+
+test('findDisplayCue safely extends short (<1.3s) cues without overlapping next cue or instrumental', () => {
+  const cues: LyricCue[] = [
+    {
+      id: 'jp-short',
+      role: 'response',
+      jp: '100点だから',
+      startSec: 10.0,
+      endSec: 10.78,
+      vocalStartSec: 10.0,
+      vocalEndSec: 10.78,
+      words: [{ text: '100点だから', startSec: 10.0, endSec: 10.78 }],
+    },
+    {
+      id: 'jp-next',
+      role: 'lead',
+      jp: '次の行',
+      startSec: 10.95,
+      endSec: 12.6,
+      vocalStartSec: 10.95,
+      vocalEndSec: 12.6,
+      words: [{ text: '次の行', startSec: 10.95, endSec: 12.6 }],
+    },
+  ];
+  // Safe extension should cover 10.85s (gap to 10.95s is 0.17s -> max +0.11s to 10.89s)
+  assert.equal(findDisplayCue(10.85, cues)?.cue.id, 'jp-short');
+  // Must yield cleanly before next cue starts at 10.95s
+  assert.equal(findDisplayCue(10.91, cues), null);
+  assert.equal(findDisplayCue(11.0, cues)?.cue.id, 'jp-next');
+  assert.equal(findDisplayCue(15.0, cues), null);
 });

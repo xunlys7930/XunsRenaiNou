@@ -1,0 +1,10 @@
+/public/audio/
+/public/assets/
+/materials/
+/out/
+/node_modules/
+/dist/
+/.cache/
+.env
+.env.*
+!.env.example

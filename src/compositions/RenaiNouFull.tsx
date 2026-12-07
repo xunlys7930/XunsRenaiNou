@@ -2,6 +2,7 @@ import type React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import { KineticLyrics } from '../components/KineticLyrics.tsx';
 import { ShotStage } from '../components/ShotStage.tsx';
+import { ZhSubtitleBar } from '../components/ZhSubtitleBar.tsx';
 import { ComicOverlays } from '../components/fx/ComicOverlays.tsx';
 import { ParticleCanvas } from '../components/fx/ParticleCanvas.tsx';
 import { ShaderStage } from '../components/fx/ShaderStage.tsx';
@@ -59,6 +60,8 @@ export const RenaiNouFull: React.FC<RenaiNouProps> = ({
   audioAnalysis,
   frameCurves,
   wordsTimeline,
+  zhTranslations,
+  showZhSubtitles = true,
   audioFile,
   availableAssets,
   sliceOffsetFrames = 0,
@@ -133,6 +136,13 @@ export const RenaiNouFull: React.FC<RenaiNouProps> = ({
       />
 
       <KineticLyrics timeSec={timeSec} cues={wordsTimeline.cues} beatImpulse={beatImpulse} />
+
+      <ZhSubtitleBar
+        timeSec={timeSec}
+        cues={wordsTimeline.cues}
+        zhTranslations={zhTranslations}
+        visible={showZhSubtitles}
+      />
     </AbsoluteFill>
   );
 };

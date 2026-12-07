@@ -1,5 +1,10 @@
 import type React from 'react';
 import { Composition, staticFile } from 'remotion';
+import {
+  POP_DEMO_DURATION,
+  POP_DEMO_START_FRAME,
+  PopDemoSlice,
+} from './compositions/PopDemoSlice.tsx';
 import { RenaiNouFull } from './compositions/RenaiNouFull.tsx';
 import {
   CLIMAX_SLICE_DURATION,
@@ -11,6 +16,7 @@ import {
   AudioAnalysisSchema,
   FrameCurvesSchema,
   WordsTimelineSchema,
+  ZhTranslationsSchema,
   type AudioAnalysis,
   type FrameCurves,
   type RenaiNouProps,
@@ -21,6 +27,7 @@ const LOCAL_AUDIO_PATH = 'audio/恋愛脳 - 七音阿卡莉（原唱完整版）
 const LOCAL_AUDIO_JSON = 'data/local/renainou.audio.json';
 const LOCAL_FRAMES_JSON = 'data/local/renainou.frames.60fps.json';
 const LOCAL_WORDS_JSON = 'data/local/renainou.ja.words.json';
+const LOCAL_ZH_JSON = 'data/local/renainou.zh.json';
 const EXAMPLE_JSON = 'data/timeline.example.json';
 
 async function assetExists(relPath: string): Promise<boolean> {
@@ -43,10 +50,11 @@ async function fetchJsonSafe(relPath: string): Promise<unknown | null> {
 }
 
 async function loadProjectData(): Promise<RenaiNouProps> {
-  const [rawAudio, rawFrames, rawWords, rawExample, hasAudio] = await Promise.all([
+  const [rawAudio, rawFrames, rawWords, rawZh, rawExample, hasAudio] = await Promise.all([
     fetchJsonSafe(LOCAL_AUDIO_JSON),
     fetchJsonSafe(LOCAL_FRAMES_JSON),
     fetchJsonSafe(LOCAL_WORDS_JSON),
+    fetchJsonSafe(LOCAL_ZH_JSON),
     fetchJsonSafe(EXAMPLE_JSON),
     assetExists(LOCAL_AUDIO_PATH),
   ]);
@@ -83,7 +91,19 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     ? parsedWords.data
     : { title: '恋愛脳', language: 'ja', cues: [] };
 
-  const uniquePaths = new Set<string>();
+  const parsedZh = ZhTranslationsSchema.safeParse(rawZh);
+  const zhTranslations: Record<string, string> = parsedZh.success
+    ? parsedZh.data.translations
+    : {};
+
+  const uniquePaths = new Set<string>([
+    'assets/demo/demo-01-sway.png',
+    'assets/demo/demo-01-sway-b.png',
+    'assets/demo/demo-02-deepseek-pop.png',
+    'assets/demo/demo-03-claude-pop.png',
+    'assets/demo/demo-04-chibi-chaos.png',
+    'assets/demo/demo-04-chibi-chaos-b.png',
+  ]);
   for (const shot of SHOT_MANIFEST) {
     uniquePaths.add(shot.assetPath);
     if (shot.framePaths) {
@@ -103,6 +123,8 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     audioAnalysis,
     frameCurves,
     wordsTimeline,
+    zhTranslations,
+    showZhSubtitles: true,
     audioFile: hasAudio ? LOCAL_AUDIO_PATH : null,
     availableAssets,
     sliceOffsetFrames: 0,
@@ -127,10 +149,21 @@ const DEFAULT_EMPTY_PROPS: RenaiNouProps = {
   },
   frameCurves: null,
   wordsTimeline: { title: '恋愛脳', language: 'ja', cues: [] },
+  zhTranslations: {},
+  showZhSubtitles: true,
   audioFile: null,
   availableAssets: {},
   sliceOffsetFrames: 0,
 };
+
+function mergeShowZhSubtitles(
+  loaded: RenaiNouProps,
+  inputProps: Record<string, unknown>
+): RenaiNouProps {
+  return typeof inputProps.showZhSubtitles === 'boolean'
+    ? { ...loaded, showZhSubtitles: inputProps.showZhSubtitles }
+    : loaded;
+}
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -143,10 +176,10 @@ export const RemotionRoot: React.FC = () => {
         width={MV_WIDTH}
         height={MV_HEIGHT}
         defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
-        calculateMetadata={async () => {
-          const props = await loadProjectData();
+        calculateMetadata={async ({ props }) => {
+          const loaded = await loadProjectData();
           return {
-            props: props as unknown as Record<string, unknown>,
+            props: mergeShowZhSubtitles(loaded, props) as unknown as Record<string, unknown>,
           };
         }}
       />
@@ -162,12 +195,34 @@ export const RemotionRoot: React.FC = () => {
           ...(DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>),
           sliceOffsetFrames: CLIMAX_SLICE_START_FRAME,
         }}
-        calculateMetadata={async () => {
-          const props = await loadProjectData();
+        calculateMetadata={async ({ props }) => {
+          const loaded = await loadProjectData();
           return {
             props: {
-              ...props,
+              ...mergeShowZhSubtitles(loaded, props),
               sliceOffsetFrames: CLIMAX_SLICE_START_FRAME,
+            } as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      <Composition
+        id="PopDemoSlice"
+        component={PopDemoSlice as unknown as React.ComponentType<Record<string, unknown>>}
+        durationInFrames={POP_DEMO_DURATION}
+        fps={MV_FPS}
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        defaultProps={{
+          ...(DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>),
+          sliceOffsetFrames: POP_DEMO_START_FRAME,
+        }}
+        calculateMetadata={async ({ props }) => {
+          const loaded = await loadProjectData();
+          return {
+            props: {
+              ...mergeShowZhSubtitles(loaded, props),
+              sliceOffsetFrames: POP_DEMO_START_FRAME,
             } as unknown as Record<string, unknown>,
           };
         }}

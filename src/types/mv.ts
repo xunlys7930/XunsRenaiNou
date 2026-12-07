@@ -162,6 +162,13 @@ export const WordsTimelineSchema = z.object({
   cues: z.array(LyricCueSchema),
 });
 
+export const ZhTranslationsSchema = z.object({
+  title: z.string(),
+  language: z.string().default('zh-CN'),
+  notes: z.string().optional(),
+  translations: z.record(z.string(), z.string()),
+});
+
 export type BeatPoint = z.infer<typeof BeatPointSchema>;
 export type OnsetPoint = z.infer<typeof OnsetPointSchema>;
 export type AudioAnalysis = z.infer<typeof AudioAnalysisSchema>;
@@ -200,6 +207,8 @@ export interface RenaiNouProps {
   audioAnalysis: AudioAnalysis;
   frameCurves: FrameCurves | null;
   wordsTimeline: WordsTimeline;
+  zhTranslations: Record<string, string>;
+  showZhSubtitles?: boolean;
   audioFile: string | null;
   availableAssets: Record<string, boolean>;
   sliceOffsetFrames?: number;

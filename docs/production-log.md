@@ -41,3 +41,18 @@
   * **择优升级 3 镜**：`jp-003` 替换为 `萌趣三联画：饭碗、书本与双姝.png`（日芒边框与表情更佳）、`jp-002` 替换为 `蓝鲸女仆的暖光书房邂逅.png`（桌角鲸鱼饭碗与书架鲸鱼摆件细节更完整）、`jp-001-b` 替换为 `克劳德风格太阳纹金色书签吊坠.png`（金扣与底部橘色菱形吊坠更精致，已用 `#FAF4F0` 同色补边至 `2304×1296`）；
   * **淘汰/留旧 2 镜**：保留原版 `jp-001-a`（原生 `16:9` 水花漩涡更完整，未用 `海浪闪耀的鲸尾徽章.png`）与原版 `jp-001-c`（新版 `阳光图书馆的鲸尾少女与学者.png` 左肩露肩违背长袖女仆装设定）；
   * **保留现版 `jp-004` 整组**：`阳光图书馆的书本拦额戏.png` 虽修复了精装书厚度与书脊透视，但为保持 `jp-004-lineart.png` → `jp-004.png` → `jp-004.mp4` 三者的 1:1 严格对齐、且将最后 1 次 Gemini Omni 稀缺额度留给高潮破界镜头 `jp-045`，本轮暂不单换静态图或重刷 `jp-004.mp4`。
+
+---
+
+## 4. Pop-Tegaki 标杆 Demo 定型里程碑（`2026-12-07 16:40`）
+
+* **用户拍板**：`PopDemoSlice`（`00:57.30–01:15.47`，6 幕波普动态图形 + 纯平涂抠底角色 + 底部中文字幕条）通过完整视觉验收，正式作为后续全片统一画风与工程基准（`ok，就按照这个风格来了`）。
+* **已入库波普角色资产（`public/assets/demo/`，4 张原画 → 6 张紧致透明 PNG）**：
+  * `demo-01-sway.png` & `demo-01-sway-b.png`（`877×889`，`--cutout-bg --tight --seal-bottom` 2×1 双人卡拍摇摆，经品红底 QA 验证围裙/裙摆零渗漏）；
+  * `demo-02-deepseek-pop.png`（`1138×1223`，`--cutout-bg --tight --seal-bottom` DeepSeek 指点挑眉立绘）；
+  * `demo-03-claude-pop.png`（`1216×1238`，`--cutout-bg --tight --seal-bottom` Claude 竖书遮面锐利眼神立绘）；
+  * `demo-04-chibi-chaos.png` & `demo-04-chibi-chaos-b.png`（`849×708`，`--cutout-bg --tight` 2×1 Q 版扑抱 & 竖书拦截含小螃蟹）。
+* **工程与字幕基线落地**：
+  * **Scene 3 修正与 Scene 4 留白**：移除空心黑洞圆环，实装全中心轻芒射线 + 网点 + `LIMIT: チョウド/テキド → OVERLOAD 999%!!` 分段能量条与角位双人探头；上移 `不安定していたい` 字块彻底避让立绘；
+  * **方案 A 中文字幕管线**：新增全曲 64 句翻译 `materials/lyrics/renainou.zh.json`、`ZhSubtitleBar.tsx`（含 `showZhSubtitles` 开关与 9/9 单测），由 `scripts/sync_public_data.py` 同步运行时数据并自动导出 `renainou.zh.srt` 与 `renainou.bilingual.srt`；
+  * **全片规划路线**：见 [pop-mv-roadmap.md](file:///d:/project/Art/RenaiNou/docs/pop-mv-roadmap.md)（9 幕分镜重组架构 + 精简 16 组波普角色池 + 随时可复制的 Batch A 扩展提示词）。

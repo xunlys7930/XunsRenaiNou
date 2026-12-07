@@ -12,6 +12,7 @@
     "check:assets": ".\\.cache\\audio-venv\\Scripts\\python.exe scripts/prepare_assets.py --check",
     "render:preview": "remotion render RenaiNouFull out/renainou-preview.mp4 --scale=0.5",
     "render:climax": "remotion render ClimaxSlice out/renainou-climax-preview.mp4 --scale=0.5",
+    "render:demo": "remotion render PopDemoSlice out/renainou-pop-demo.mp4 --scale=0.5",
     "still:title": "remotion still RenaiNouFull out/still-title.png --frame=850",
     "still:climax": "remotion still RenaiNouFull out/still-climax.png --frame=9017"
   },

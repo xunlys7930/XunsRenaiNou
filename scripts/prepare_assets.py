@@ -5,12 +5,15 @@ Subcommands:
   --check
       Inspect public/assets/shots/ and public/assets/video/ against SHOT_MANIFEST
       in src/lib/storyboard.ts and report readiness.
-  --normalize-image SRC DST [--overscan] [--pad-bg HEX] [--cutout-bg]
+  --normalize-image SRC DST [--overscan] [--pad-bg HEX] [--cutout-bg] [--tight] [--seal-bottom]
       Resize & cover (or pad with --pad-bg) an AI-generated illustration to
       1920x1080 (or 2304x1296 when --overscan is set for camera motion safety).
       With --cutout-bg, flood-fill border-connected pure white pixels to
       transparent RGBA while preserving enclosed white clothes/eyes.
-  --slice-sprite SRC COLS ROWS OUT_PREFIX [--overscan] [--cutout-bg]
+      With --cutout-bg --tight, preserve native foreground resolution, crop
+      tightly to alpha bounds with uniform padding, and optionally seal bottom
+      row (--seal-bottom) for waist-up cutouts.
+  --slice-sprite SRC COLS ROWS OUT_PREFIX [--overscan] [--cutout-bg] [--tight] [--seal-bottom]
       Slice an AI-generated COLS x ROWS sprite sheet into aligned individual
       frames (<OUT_PREFIX>.png, -b.png, -c.png, ...), uniformly scaled and
       bottom-center anchored so sprite loops play without jitter.
@@ -45,7 +48,7 @@ def resolve_ffmpeg() -> str:
         return "ffmpeg"
 
 
-def cutout_white_background(rgb: "np.ndarray") -> "np.ndarray":
+def cutout_white_background(rgb: "np.ndarray", seal_bottom: bool = False) -> "np.ndarray":
     import numpy as np
     from scipy import ndimage
 
@@ -54,15 +57,30 @@ def cutout_white_background(rgb: "np.ndarray") -> "np.ndarray":
     max_rgb = rgb_u8.max(axis=2)
     chroma = max_rgb - min_rgb
 
+    fg_seed = (min_rgb < 234) | (chroma > 20)
+    if seal_bottom:
+        row_cnt = fg_seed.sum(axis=1)
+        fg_rows = np.where(row_cnt > 0)[0]
+        if fg_rows.size > 0:
+            last_row = int(fg_rows.max())
+            peak_bot = int(row_cnt[max(0, last_row - 24) : last_row + 1].max())
+            dense_rows = np.where(row_cnt[: last_row + 1] >= peak_bot * 0.5)[0]
+            cut_row = int(dense_rows.max()) if dense_rows.size > 0 else last_row
+            rgb_u8 = rgb_u8[: cut_row + 1]
+            min_rgb = min_rgb[: cut_row + 1]
+            max_rgb = max_rgb[: cut_row + 1]
+            chroma = chroma[: cut_row + 1]
+
     # Detect border-connected near-white background; 4-connectivity prevents leaking
     # through diagonal pixels of thin dark ink outlines into white aprons/eyes.
     bg_cand = (min_rgb >= 234) & (chroma <= 20)
     labels, _ = ndimage.label(bg_cand)
 
     border_labels = set(np.unique(labels[0, :]))
-    border_labels.update(np.unique(labels[-1, :]))
     border_labels.update(np.unique(labels[:, 0]))
     border_labels.update(np.unique(labels[:, -1]))
+    if not seal_bottom:
+        border_labels.update(np.unique(labels[-1, :]))
     border_labels.discard(0)
 
     ext_bg = np.isin(labels, list(border_labels)) if border_labels else np.zeros_like(bg_cand)
@@ -94,55 +112,110 @@ def cutout_white_background(rgb: "np.ndarray") -> "np.ndarray":
     return rgba
 
 
+def _decode_rgb_raw(ffmpeg: str, src: Path, vf: str | None, out_w: int, out_h: int) -> "np.ndarray":
+    import numpy as np
+
+    cmd = [ffmpeg, "-y", "-i", str(src)]
+    if vf:
+        cmd.extend(["-vf", vf])
+    cmd.extend(["-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+    raw_proc = subprocess.run(cmd, capture_output=True)
+    if raw_proc.returncode != 0:
+        raise RuntimeError(f"Image decode failed:\n{raw_proc.stderr.decode('utf-8', errors='replace')}")
+    return np.frombuffer(raw_proc.stdout, dtype=np.uint8).reshape((out_h, out_w, 3))
+
+
+def _encode_rgba_png(ffmpeg: str, rgba: "np.ndarray", dst: Path) -> None:
+    h, w = rgba.shape[:2]
+    enc_proc = subprocess.run(
+        [ffmpeg, "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-i", "-", "-frames:v", "1", str(dst)],
+        input=rgba.tobytes(),
+        capture_output=True,
+    )
+    if enc_proc.returncode != 0:
+        raise RuntimeError(f"RGBA PNG encode failed:\n{enc_proc.stderr.decode('utf-8', errors='replace')}")
+
+
+def _pad_tight_rgba(rgba: "np.ndarray", pad_x: int = 18, pad_top: int = 18, pad_bot: int = 18) -> "np.ndarray":
+    import numpy as np
+
+    ys, xs = np.where(rgba[..., 3] > 20)
+    if ys.size == 0:
+        crop = rgba
+    else:
+        crop = np.ascontiguousarray(rgba[int(ys.min()) : int(ys.max()) + 1, int(xs.min()) : int(xs.max()) + 1])
+    ch, cw = crop.shape[:2]
+    canvas = np.zeros((ch + pad_top + pad_bot, cw + 2 * pad_x, 4), dtype=np.uint8)
+    canvas[pad_top : pad_top + ch, pad_x : pad_x + cw] = crop
+    return canvas
+
+
+def _find_grid_splits(fg_counts: "np.ndarray", total_len: int, count: int) -> list[int]:
+    splits = [0]
+    win = max(1, int(round(total_len * 0.08)))
+    for i in range(1, count):
+        nominal = round(i * total_len / count)
+        lo = max(splits[-1] + 1, nominal - win)
+        hi = min(total_len - (count - i), nominal + win)
+        best_start = -1
+        best_len = 0
+        run_start = -1
+        for pos in range(lo, hi + 1):
+            if int(fg_counts[pos]) == 0:
+                if run_start < 0:
+                    run_start = pos
+            elif run_start >= 0:
+                run_len = pos - run_start
+                if run_len > best_len:
+                    best_len = run_len
+                    best_start = run_start
+                run_start = -1
+        if run_start >= 0:
+            run_len = hi + 1 - run_start
+            if run_len > best_len:
+                best_len = run_len
+                best_start = run_start
+        if best_len > 0:
+            splits.append(best_start + best_len // 2)
+        else:
+            sub = fg_counts[lo : hi + 1]
+            splits.append(lo + int(sub.argmin()))
+    splits.append(total_len)
+    return splits
+
+
 def normalize_image(
     src: Path,
     dst: Path,
     overscan: bool,
     pad_bg: str | None = None,
     cutout_bg: bool = False,
+    tight: bool = False,
+    seal_bottom: bool = False,
 ) -> None:
     if not src.exists():
         raise FileNotFoundError(f"Source image not found: {src}")
     dst.parent.mkdir(parents=True, exist_ok=True)
-    width, height = (2304, 1296) if overscan else (1920, 1080)
     ffmpeg = resolve_ffmpeg()
 
-    if cutout_bg:
-        import numpy as np
+    if cutout_bg and tight:
+        src_w, src_h = probe_image_size(ffmpeg, src)
+        rgb = _decode_rgb_raw(ffmpeg, src, None, src_w, src_h)
+        rgba = cutout_white_background(rgb, seal_bottom=seal_bottom)
+        padded = _pad_tight_rgba(rgba, pad_x=18, pad_top=18, pad_bot=0 if seal_bottom else 18)
+        _encode_rgba_png(ffmpeg, padded, dst)
+        print(f"Normalized tight cutout -> {dst} ({padded.shape[1]}x{padded.shape[0]}, seal_bottom={seal_bottom})")
+        return
 
+    width, height = (2304, 1296) if overscan else (1920, 1080)
+    if cutout_bg:
         vf = (
             f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
             f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=#FFFFFF"
         )
-        raw_proc = subprocess.run(
-            [ffmpeg, "-y", "-i", str(src), "-vf", vf, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-            capture_output=True,
-        )
-        if raw_proc.returncode != 0:
-            raise RuntimeError(f"Image decode failed:\n{raw_proc.stderr.decode('utf-8', errors='replace')}")
-        rgb = np.frombuffer(raw_proc.stdout, dtype=np.uint8).reshape((height, width, 3))
-        rgba = cutout_white_background(rgb)
-        enc_proc = subprocess.run(
-            [
-                ffmpeg,
-                "-y",
-                "-f",
-                "rawvideo",
-                "-pix_fmt",
-                "rgba",
-                "-s",
-                f"{width}x{height}",
-                "-i",
-                "-",
-                "-frames:v",
-                "1",
-                str(dst),
-            ],
-            input=rgba.tobytes(),
-            capture_output=True,
-        )
-        if enc_proc.returncode != 0:
-            raise RuntimeError(f"RGBA PNG encode failed:\n{enc_proc.stderr.decode('utf-8', errors='replace')}")
+        rgb = _decode_rgb_raw(ffmpeg, src, vf, width, height)
+        rgba = cutout_white_background(rgb, seal_bottom=seal_bottom)
+        _encode_rgba_png(ffmpeg, rgba, dst)
         print(f"Normalized image -> {dst} ({width}x{height}, cutout-bg RGBA)")
         return
 
@@ -187,6 +260,8 @@ def slice_sprite(
     out_prefix: Path,
     overscan: bool,
     cutout_bg: bool = False,
+    tight: bool = False,
+    seal_bottom: bool = False,
 ) -> None:
     import numpy as np
 
@@ -197,26 +272,25 @@ def slice_sprite(
 
     ffmpeg = resolve_ffmpeg()
     src_w, src_h = probe_image_size(ffmpeg, src)
-    raw_proc = subprocess.run(
-        [ffmpeg, "-y", "-i", str(src), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-        capture_output=True,
-    )
-    if raw_proc.returncode != 0:
-        raise RuntimeError(f"Sprite decode failed:\n{raw_proc.stderr.decode('utf-8', errors='replace')}")
+    sheet = _decode_rgb_raw(ffmpeg, src, None, src_w, src_h)
 
-    sheet = np.frombuffer(raw_proc.stdout, dtype=np.uint8).reshape((src_h, src_w, 3))
-    cell_w = src_w // cols
-    cell_h = src_h // rows
-    pad_x = max(1, int(cell_w * 0.02))
-    pad_y = max(1, int(cell_h * 0.02))
+    fg_sheet = sheet.min(axis=2) < 235
+    x_splits = _find_grid_splits(fg_sheet.sum(axis=0), src_w, cols)
+    y_splits = _find_grid_splits(fg_sheet.sum(axis=1), src_h, rows)
 
     cells: list[tuple["np.ndarray", tuple[int, int, int, int]]] = []
     for r in range(rows):
         for c in range(cols):
-            raw_cell = sheet[r * cell_h : (r + 1) * cell_h, c * cell_w : (c + 1) * cell_w]
-            sub = raw_cell[pad_y : cell_h - pad_y, pad_x : cell_w - pad_x]
+            raw_cell = sheet[y_splits[r] : y_splits[r + 1], x_splits[c] : x_splits[c + 1]]
+            if tight:
+                sub = raw_cell
+            else:
+                pad_x = max(1, int(raw_cell.shape[1] * 0.02))
+                pad_y = max(1, int(raw_cell.shape[0] * 0.02))
+                sub = raw_cell[pad_y : raw_cell.shape[0] - pad_y, pad_x : raw_cell.shape[1] - pad_x]
+
             if cutout_bg:
-                rgba = cutout_white_background(sub)
+                rgba = cutout_white_background(sub, seal_bottom=seal_bottom)
                 fg = rgba[..., 3] > 20
             else:
                 rgba = np.zeros((sub.shape[0], sub.shape[1], 4), dtype=np.uint8)
@@ -226,10 +300,33 @@ def slice_sprite(
 
             ys, xs = np.where(fg)
             if ys.size == 0:
-                bbox = (0, 0, sub.shape[1], sub.shape[0])
+                bbox = (0, 0, rgba.shape[1], rgba.shape[0])
             else:
                 bbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
             cells.append((rgba, bbox))
+
+    out_prefix.parent.mkdir(parents=True, exist_ok=True)
+    if cutout_bg and tight:
+        pad_x, pad_top = 18, 18
+        pad_bot = 0 if seal_bottom else 18
+        max_fg_w = max(b[2] - b[0] for _, b in cells)
+        max_fg_h = max(b[3] - b[1] for _, b in cells)
+        canvas_w = max_fg_w + 2 * pad_x
+        canvas_h = max_fg_h + pad_top + pad_bot
+        for idx, (cell_rgba, (x0, y0, x1, y1)) in enumerate(cells):
+            crop = np.ascontiguousarray(cell_rgba[y0:y1, x0:x1])
+            ch, cw = crop.shape[:2]
+            canvas = np.zeros((canvas_h, canvas_w, 4), dtype=np.uint8)
+            dx = (canvas_w - cw) // 2
+            dy = canvas_h - pad_bot - ch
+            canvas[dy : dy + ch, dx : dx + cw] = crop
+            suffix = "" if idx == 0 else f"-{chr(ord('a') + idx)}"
+            dst = out_prefix.parent / f"{out_prefix.name}{suffix}.png"
+            _encode_rgba_png(ffmpeg, canvas, dst)
+            print(
+                f"Sliced tight sprite {idx + 1}/{len(cells)} -> {dst} ({canvas_w}x{canvas_h}, seal_bottom={seal_bottom})"
+            )
+        return
 
     target_w, target_h = (2304, 1296) if overscan else (1920, 1080)
     max_fg_w = max(b[2] - b[0] for _, b in cells)
@@ -238,7 +335,6 @@ def slice_sprite(
     anchor_y = int(round((target_h + max_fg_h * scale) * 0.5))
     center_x = target_w // 2
 
-    out_prefix.parent.mkdir(parents=True, exist_ok=True)
     for idx, (cell_rgba, (x0, y0, x1, y1)) in enumerate(cells):
         crop = np.ascontiguousarray(cell_rgba[y0:y1, x0:x1])
         ch, cw = crop.shape[:2]
@@ -285,27 +381,7 @@ def slice_sprite(
 
         suffix = "" if idx == 0 else f"-{chr(ord('a') + idx)}"
         dst = out_prefix.parent / f"{out_prefix.name}{suffix}.png"
-        enc_proc = subprocess.run(
-            [
-                ffmpeg,
-                "-y",
-                "-f",
-                "rawvideo",
-                "-pix_fmt",
-                "rgba",
-                "-s",
-                f"{target_w}x{target_h}",
-                "-i",
-                "-",
-                "-frames:v",
-                "1",
-                str(dst),
-            ],
-            input=canvas.tobytes(),
-            capture_output=True,
-        )
-        if enc_proc.returncode != 0:
-            raise RuntimeError(f"Sprite cell PNG encode failed:\n{enc_proc.stderr.decode('utf-8', errors='replace')}")
+        _encode_rgba_png(ffmpeg, canvas, dst)
         print(f"Sliced sprite cell {idx + 1}/{len(cells)} -> {dst} ({target_w}x{target_h}, anchor=({center_x},{anchor_y}))")
 
 
@@ -376,6 +452,8 @@ def main() -> None:
     parser.add_argument("--overscan", action="store_true", help="Use 2304x1296 (1.2x overscan) target size")
     parser.add_argument("--pad-bg", type=str, default=None, help="Pad to target aspect instead of cropping using hex color")
     parser.add_argument("--cutout-bg", action="store_true", help="Flood-fill border-connected white background to RGBA transparency")
+    parser.add_argument("--tight", action="store_true", help="With --cutout-bg, crop tightly to foreground bounds at native resolution")
+    parser.add_argument("--seal-bottom", action="store_true", help="With --cutout-bg, avoid seeding flood-fill from bottom row so open white skirts stay opaque")
     parser.add_argument(
         "--slice-sprite",
         nargs=4,
@@ -392,6 +470,8 @@ def main() -> None:
             args.overscan,
             args.pad_bg,
             args.cutout_bg,
+            args.tight,
+            args.seal_bottom,
         )
     if args.slice_sprite:
         slice_sprite(
@@ -401,6 +481,8 @@ def main() -> None:
             Path(args.slice_sprite[3]),
             args.overscan,
             args.cutout_bg,
+            args.tight,
+            args.seal_bottom,
         )
     if args.transcode_omni:
         transcode_omni(Path(args.transcode_omni[0]), Path(args.transcode_omni[1]))

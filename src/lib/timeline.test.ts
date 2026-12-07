@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   MV_FPS,
+  findActiveCue,
   frameToSec,
   getBeatImpulse,
   mulberry32,
   sampleFrameBand,
   secToFrame,
 } from './timeline.ts';
-import type { BeatPoint, FrameCurves } from '../types/mv.ts';
+import {
+  ZhTranslationsSchema,
+  type BeatPoint,
+  type FrameCurves,
+  type LyricCue,
+} from '../types/mv.ts';
 
 test('secToFrame and frameToSec roundtrip cleanly at 60fps', () => {
   assert.equal(secToFrame(1.5, MV_FPS), 90);
@@ -62,4 +68,30 @@ test('sampleFrameBand clamps safely and falls back when null', () => {
   assert.equal(sampleFrameBand(mock, 0, 'bass'), 0);
   assert.equal(sampleFrameBand(mock, 1, 'bass'), 0.7);
   assert.equal(sampleFrameBand(mock, 99, 'rms'), 1);
+});
+
+test('ZhTranslationsSchema parses cleanly and findActiveCue returns null during instrumental gap', () => {
+  const parsed = ZhTranslationsSchema.parse({
+    title: '恋爱脑',
+    language: 'zh-CN',
+    translations: {
+      'jp-001': '转啊转着 属于两人的悸动',
+    },
+  });
+  assert.equal(parsed.translations['jp-001'], '转啊转着 属于两人的悸动');
+
+  const cues: LyricCue[] = [
+    {
+      id: 'jp-001',
+      role: 'lead',
+      jp: 'まわるまわる',
+      startSec: 0.4,
+      endSec: 3.31,
+      vocalStartSec: 0.4,
+      vocalEndSec: 3.31,
+      words: [{ text: 'まわるまわる', startSec: 0.4, endSec: 3.31 }],
+    },
+  ];
+  assert.equal(findActiveCue(1.5, cues)?.id, 'jp-001');
+  assert.equal(findActiveCue(15.0, cues), null);
 });

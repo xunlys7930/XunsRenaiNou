@@ -1,0 +1,4579 @@
+{
+  "schemaVersion": 1,
+  "durationSec": 192.32,
+  "fps": 60,
+  "bpm": 156.61,
+  "downbeatPhase": 0,
+  "counts": {
+    "beats": 479,
+    "downbeats": 120,
+    "onsets": 991,
+    "strongOnsets": 500,
+    "kickOnsets": 1007,
+    "snareOnsets": 935
+  },
+  "beats": [
+    {
+      "index": 0,
+      "timeSec": 0.453,
+      "bar": 1,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.408
+    },
+    {
+      "index": 1,
+      "timeSec": 0.836,
+      "bar": 1,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.042
+    },
+    {
+      "index": 2,
+      "timeSec": 1.231,
+      "bar": 1,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.091
+    },
+    {
+      "index": 3,
+      "timeSec": 1.625,
+      "bar": 1,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.096
+    },
+    {
+      "index": 4,
+      "timeSec": 1.997,
+      "bar": 2,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.468
+    },
+    {
+      "index": 5,
+      "timeSec": 2.392,
+      "bar": 2,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.161
+    },
+    {
+      "index": 6,
+      "timeSec": 2.786,
+      "bar": 2,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.095
+    },
+    {
+      "index": 7,
+      "timeSec": 3.193,
+      "bar": 2,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.174
+    },
+    {
+      "index": 8,
+      "timeSec": 3.541,
+      "bar": 3,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.221
+    },
+    {
+      "index": 9,
+      "timeSec": 3.913,
+      "bar": 3,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.23
+    },
+    {
+      "index": 10,
+      "timeSec": 4.296,
+      "bar": 3,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.1
+    },
+    {
+      "index": 11,
+      "timeSec": 4.69,
+      "bar": 3,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.301
+    },
+    {
+      "index": 12,
+      "timeSec": 5.074,
+      "bar": 4,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.334
+    },
+    {
+      "index": 13,
+      "timeSec": 5.457,
+      "bar": 4,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.125
+    },
+    {
+      "index": 14,
+      "timeSec": 5.84,
+      "bar": 4,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.072
+    },
+    {
+      "index": 15,
+      "timeSec": 6.235,
+      "bar": 4,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.175
+    },
+    {
+      "index": 16,
+      "timeSec": 6.618,
+      "bar": 5,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.62
+    },
+    {
+      "index": 17,
+      "timeSec": 7.001,
+      "bar": 5,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.175
+    },
+    {
+      "index": 18,
+      "timeSec": 7.384,
+      "bar": 5,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.291
+    },
+    {
+      "index": 19,
+      "timeSec": 7.755,
+      "bar": 5,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.294
+    },
+    {
+      "index": 20,
+      "timeSec": 8.15,
+      "bar": 6,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.38
+    },
+    {
+      "index": 21,
+      "timeSec": 8.545,
+      "bar": 6,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.407
+    },
+    {
+      "index": 22,
+      "timeSec": 8.928,
+      "bar": 6,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.336
+    },
+    {
+      "index": 23,
+      "timeSec": 9.311,
+      "bar": 6,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.556
+    },
+    {
+      "index": 24,
+      "timeSec": 9.694,
+      "bar": 7,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.412
+    },
+    {
+      "index": 25,
+      "timeSec": 10.077,
+      "bar": 7,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.197
+    },
+    {
+      "index": 26,
+      "timeSec": 10.461,
+      "bar": 7,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.205
+    },
+    {
+      "index": 27,
+      "timeSec": 10.844,
+      "bar": 7,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.355
+    },
+    {
+      "index": 28,
+      "timeSec": 11.227,
+      "bar": 8,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.328
+    },
+    {
+      "index": 29,
+      "timeSec": 11.61,
+      "bar": 8,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.395
+    },
+    {
+      "index": 30,
+      "timeSec": 12.005,
+      "bar": 8,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.441
+    },
+    {
+      "index": 31,
+      "timeSec": 12.376,
+      "bar": 8,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.369
+    },
+    {
+      "index": 32,
+      "timeSec": 12.771,
+      "bar": 9,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.239
+    },
+    {
+      "index": 33,
+      "timeSec": 13.154,
+      "bar": 9,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.28
+    },
+    {
+      "index": 34,
+      "timeSec": 13.537,
+      "bar": 9,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.325
+    },
+    {
+      "index": 35,
+      "timeSec": 13.92,
+      "bar": 9,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.432
+    },
+    {
+      "index": 36,
+      "timeSec": 14.303,
+      "bar": 10,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.267
+    },
+    {
+      "index": 37,
+      "timeSec": 14.687,
+      "bar": 10,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.369
+    },
+    {
+      "index": 38,
+      "timeSec": 15.081,
+      "bar": 10,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.358
+    },
+    {
+      "index": 39,
+      "timeSec": 15.464,
+      "bar": 10,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.688
+    },
+    {
+      "index": 40,
+      "timeSec": 15.848,
+      "bar": 11,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.437
+    },
+    {
+      "index": 41,
+      "timeSec": 16.231,
+      "bar": 11,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.688
+    },
+    {
+      "index": 42,
+      "timeSec": 16.614,
+      "bar": 11,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.35
+    },
+    {
+      "index": 43,
+      "timeSec": 16.997,
+      "bar": 11,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.498
+    },
+    {
+      "index": 44,
+      "timeSec": 17.38,
+      "bar": 12,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.25
+    },
+    {
+      "index": 45,
+      "timeSec": 17.775,
+      "bar": 12,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.504
+    },
+    {
+      "index": 46,
+      "timeSec": 18.158,
+      "bar": 12,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.333
+    },
+    {
+      "index": 47,
+      "timeSec": 18.541,
+      "bar": 12,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.211
+    },
+    {
+      "index": 48,
+      "timeSec": 18.924,
+      "bar": 13,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.207
+    },
+    {
+      "index": 49,
+      "timeSec": 19.307,
+      "bar": 13,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.369
+    },
+    {
+      "index": 50,
+      "timeSec": 19.691,
+      "bar": 13,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.292
+    },
+    {
+      "index": 51,
+      "timeSec": 20.074,
+      "bar": 13,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.547
+    },
+    {
+      "index": 52,
+      "timeSec": 20.457,
+      "bar": 14,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.36
+    },
+    {
+      "index": 53,
+      "timeSec": 20.852,
+      "bar": 14,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.498
+    },
+    {
+      "index": 54,
+      "timeSec": 21.223,
+      "bar": 14,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.592
+    },
+    {
+      "index": 55,
+      "timeSec": 21.618,
+      "bar": 14,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.773
+    },
+    {
+      "index": 56,
+      "timeSec": 22.001,
+      "bar": 15,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.685
+    },
+    {
+      "index": 57,
+      "timeSec": 22.384,
+      "bar": 15,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.667
+    },
+    {
+      "index": 58,
+      "timeSec": 22.767,
+      "bar": 15,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.306
+    },
+    {
+      "index": 59,
+      "timeSec": 23.15,
+      "bar": 15,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.756
+    },
+    {
+      "index": 60,
+      "timeSec": 23.545,
+      "bar": 16,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.509
+    },
+    {
+      "index": 61,
+      "timeSec": 23.928,
+      "bar": 16,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.65
+    },
+    {
+      "index": 62,
+      "timeSec": 24.311,
+      "bar": 16,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.485
+    },
+    {
+      "index": 63,
+      "timeSec": 24.694,
+      "bar": 16,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.79
+    },
+    {
+      "index": 64,
+      "timeSec": 25.078,
+      "bar": 17,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.146
+    },
+    {
+      "index": 65,
+      "timeSec": 25.461,
+      "bar": 17,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.546
+    },
+    {
+      "index": 66,
+      "timeSec": 25.832,
+      "bar": 17,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.188
+    },
+    {
+      "index": 67,
+      "timeSec": 26.227,
+      "bar": 17,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.781
+    },
+    {
+      "index": 68,
+      "timeSec": 26.61,
+      "bar": 18,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.346
+    },
+    {
+      "index": 69,
+      "timeSec": 27.005,
+      "bar": 18,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.589
+    },
+    {
+      "index": 70,
+      "timeSec": 27.388,
+      "bar": 18,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.552
+    },
+    {
+      "index": 71,
+      "timeSec": 27.771,
+      "bar": 18,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.78
+    },
+    {
+      "index": 72,
+      "timeSec": 28.154,
+      "bar": 19,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.661
+    },
+    {
+      "index": 73,
+      "timeSec": 28.537,
+      "bar": 19,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.701
+    },
+    {
+      "index": 74,
+      "timeSec": 28.909,
+      "bar": 19,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.347
+    },
+    {
+      "index": 75,
+      "timeSec": 29.304,
+      "bar": 19,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.537
+    },
+    {
+      "index": 76,
+      "timeSec": 29.698,
+      "bar": 20,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.392
+    },
+    {
+      "index": 77,
+      "timeSec": 30.081,
+      "bar": 20,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.419
+    },
+    {
+      "index": 78,
+      "timeSec": 30.453,
+      "bar": 20,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.22
+    },
+    {
+      "index": 79,
+      "timeSec": 30.848,
+      "bar": 20,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.421
+    },
+    {
+      "index": 80,
+      "timeSec": 31.231,
+      "bar": 21,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.405
+    },
+    {
+      "index": 81,
+      "timeSec": 31.614,
+      "bar": 21,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.319
+    },
+    {
+      "index": 82,
+      "timeSec": 31.997,
+      "bar": 21,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.402
+    },
+    {
+      "index": 83,
+      "timeSec": 32.38,
+      "bar": 21,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.522
+    },
+    {
+      "index": 84,
+      "timeSec": 32.775,
+      "bar": 22,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.49
+    },
+    {
+      "index": 85,
+      "timeSec": 33.158,
+      "bar": 22,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.532
+    },
+    {
+      "index": 86,
+      "timeSec": 33.541,
+      "bar": 22,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.36
+    },
+    {
+      "index": 87,
+      "timeSec": 33.924,
+      "bar": 22,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.644
+    },
+    {
+      "index": 88,
+      "timeSec": 34.307,
+      "bar": 23,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.574
+    },
+    {
+      "index": 89,
+      "timeSec": 34.691,
+      "bar": 23,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.35
+    },
+    {
+      "index": 90,
+      "timeSec": 35.074,
+      "bar": 23,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.274
+    },
+    {
+      "index": 91,
+      "timeSec": 35.457,
+      "bar": 23,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.431
+    },
+    {
+      "index": 92,
+      "timeSec": 35.852,
+      "bar": 24,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.363
+    },
+    {
+      "index": 93,
+      "timeSec": 36.235,
+      "bar": 24,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.612
+    },
+    {
+      "index": 94,
+      "timeSec": 36.618,
+      "bar": 24,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.462
+    },
+    {
+      "index": 95,
+      "timeSec": 37.001,
+      "bar": 24,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.689
+    },
+    {
+      "index": 96,
+      "timeSec": 37.384,
+      "bar": 25,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.181
+    },
+    {
+      "index": 97,
+      "timeSec": 37.767,
+      "bar": 25,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.442
+    },
+    {
+      "index": 98,
+      "timeSec": 38.162,
+      "bar": 25,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.368
+    },
+    {
+      "index": 99,
+      "timeSec": 38.545,
+      "bar": 25,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.314
+    },
+    {
+      "index": 100,
+      "timeSec": 38.928,
+      "bar": 26,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.435
+    },
+    {
+      "index": 101,
+      "timeSec": 39.311,
+      "bar": 26,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.563
+    },
+    {
+      "index": 102,
+      "timeSec": 39.695,
+      "bar": 26,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.441
+    },
+    {
+      "index": 103,
+      "timeSec": 40.078,
+      "bar": 26,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.57
+    },
+    {
+      "index": 104,
+      "timeSec": 40.461,
+      "bar": 27,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.379
+    },
+    {
+      "index": 105,
+      "timeSec": 40.844,
+      "bar": 27,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.771
+    },
+    {
+      "index": 106,
+      "timeSec": 41.239,
+      "bar": 27,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.345
+    },
+    {
+      "index": 107,
+      "timeSec": 41.61,
+      "bar": 27,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.332
+    },
+    {
+      "index": 108,
+      "timeSec": 41.993,
+      "bar": 28,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.4
+    },
+    {
+      "index": 109,
+      "timeSec": 42.388,
+      "bar": 28,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.341
+    },
+    {
+      "index": 110,
+      "timeSec": 42.76,
+      "bar": 28,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 1.0
+    },
+    {
+      "index": 111,
+      "timeSec": 43.154,
+      "bar": 28,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.665
+    },
+    {
+      "index": 112,
+      "timeSec": 43.537,
+      "bar": 29,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.334
+    },
+    {
+      "index": 113,
+      "timeSec": 43.921,
+      "bar": 29,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.268
+    },
+    {
+      "index": 114,
+      "timeSec": 44.304,
+      "bar": 29,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.175
+    },
+    {
+      "index": 115,
+      "timeSec": 44.687,
+      "bar": 29,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.52
+    },
+    {
+      "index": 116,
+      "timeSec": 45.082,
+      "bar": 30,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.405
+    },
+    {
+      "index": 117,
+      "timeSec": 45.465,
+      "bar": 30,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.598
+    },
+    {
+      "index": 118,
+      "timeSec": 45.848,
+      "bar": 30,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.307
+    },
+    {
+      "index": 119,
+      "timeSec": 46.219,
+      "bar": 30,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.327
+    },
+    {
+      "index": 120,
+      "timeSec": 46.602,
+      "bar": 31,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.404
+    },
+    {
+      "index": 121,
+      "timeSec": 46.974,
+      "bar": 31,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.27
+    },
+    {
+      "index": 122,
+      "timeSec": 47.357,
+      "bar": 31,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.323
+    },
+    {
+      "index": 123,
+      "timeSec": 47.763,
+      "bar": 31,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.387
+    },
+    {
+      "index": 124,
+      "timeSec": 48.147,
+      "bar": 32,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.241
+    },
+    {
+      "index": 125,
+      "timeSec": 48.541,
+      "bar": 32,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.494
+    },
+    {
+      "index": 126,
+      "timeSec": 48.924,
+      "bar": 32,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.306
+    },
+    {
+      "index": 127,
+      "timeSec": 49.308,
+      "bar": 32,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.486
+    },
+    {
+      "index": 128,
+      "timeSec": 49.691,
+      "bar": 33,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.246
+    },
+    {
+      "index": 129,
+      "timeSec": 50.074,
+      "bar": 33,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.265
+    },
+    {
+      "index": 130,
+      "timeSec": 50.457,
+      "bar": 33,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.195
+    },
+    {
+      "index": 131,
+      "timeSec": 50.84,
+      "bar": 33,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.52
+    },
+    {
+      "index": 132,
+      "timeSec": 51.235,
+      "bar": 34,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.4
+    },
+    {
+      "index": 133,
+      "timeSec": 51.618,
+      "bar": 34,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.55
+    },
+    {
+      "index": 134,
+      "timeSec": 52.001,
+      "bar": 34,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.374
+    },
+    {
+      "index": 135,
+      "timeSec": 52.384,
+      "bar": 34,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.609
+    },
+    {
+      "index": 136,
+      "timeSec": 52.767,
+      "bar": 35,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.325
+    },
+    {
+      "index": 137,
+      "timeSec": 53.15,
+      "bar": 35,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.293
+    },
+    {
+      "index": 138,
+      "timeSec": 53.534,
+      "bar": 35,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.375
+    },
+    {
+      "index": 139,
+      "timeSec": 53.928,
+      "bar": 35,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.475
+    },
+    {
+      "index": 140,
+      "timeSec": 54.311,
+      "bar": 36,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.488
+    },
+    {
+      "index": 141,
+      "timeSec": 54.695,
+      "bar": 36,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.266
+    },
+    {
+      "index": 142,
+      "timeSec": 55.078,
+      "bar": 36,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.424
+    },
+    {
+      "index": 143,
+      "timeSec": 55.461,
+      "bar": 36,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.415
+    },
+    {
+      "index": 144,
+      "timeSec": 55.844,
+      "bar": 37,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.351
+    },
+    {
+      "index": 145,
+      "timeSec": 56.227,
+      "bar": 37,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.107
+    },
+    {
+      "index": 146,
+      "timeSec": 56.622,
+      "bar": 37,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.019
+    },
+    {
+      "index": 147,
+      "timeSec": 57.005,
+      "bar": 37,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.69
+    },
+    {
+      "index": 148,
+      "timeSec": 57.388,
+      "bar": 38,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.444
+    },
+    {
+      "index": 149,
+      "timeSec": 57.771,
+      "bar": 38,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.31
+    },
+    {
+      "index": 150,
+      "timeSec": 58.154,
+      "bar": 38,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.184
+    },
+    {
+      "index": 151,
+      "timeSec": 58.538,
+      "bar": 38,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.289
+    },
+    {
+      "index": 152,
+      "timeSec": 58.921,
+      "bar": 39,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.374
+    },
+    {
+      "index": 153,
+      "timeSec": 59.315,
+      "bar": 39,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.294
+    },
+    {
+      "index": 154,
+      "timeSec": 59.699,
+      "bar": 39,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.175
+    },
+    {
+      "index": 155,
+      "timeSec": 60.082,
+      "bar": 39,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.363
+    },
+    {
+      "index": 156,
+      "timeSec": 60.465,
+      "bar": 40,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.325
+    },
+    {
+      "index": 157,
+      "timeSec": 60.848,
+      "bar": 40,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.365
+    },
+    {
+      "index": 158,
+      "timeSec": 61.219,
+      "bar": 40,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.176
+    },
+    {
+      "index": 159,
+      "timeSec": 61.614,
+      "bar": 40,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.387
+    },
+    {
+      "index": 160,
+      "timeSec": 61.997,
+      "bar": 41,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.25
+    },
+    {
+      "index": 161,
+      "timeSec": 62.38,
+      "bar": 41,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.322
+    },
+    {
+      "index": 162,
+      "timeSec": 62.775,
+      "bar": 41,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.317
+    },
+    {
+      "index": 163,
+      "timeSec": 63.158,
+      "bar": 41,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.364
+    },
+    {
+      "index": 164,
+      "timeSec": 63.53,
+      "bar": 42,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.219
+    },
+    {
+      "index": 165,
+      "timeSec": 63.925,
+      "bar": 42,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.31
+    },
+    {
+      "index": 166,
+      "timeSec": 64.308,
+      "bar": 42,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.247
+    },
+    {
+      "index": 167,
+      "timeSec": 64.691,
+      "bar": 42,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.441
+    },
+    {
+      "index": 168,
+      "timeSec": 65.074,
+      "bar": 43,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.333
+    },
+    {
+      "index": 169,
+      "timeSec": 65.469,
+      "bar": 43,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.391
+    },
+    {
+      "index": 170,
+      "timeSec": 65.852,
+      "bar": 43,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.247
+    },
+    {
+      "index": 171,
+      "timeSec": 66.235,
+      "bar": 43,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.447
+    },
+    {
+      "index": 172,
+      "timeSec": 66.618,
+      "bar": 44,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.352
+    },
+    {
+      "index": 173,
+      "timeSec": 67.001,
+      "bar": 44,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.475
+    },
+    {
+      "index": 174,
+      "timeSec": 67.384,
+      "bar": 44,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.372
+    },
+    {
+      "index": 175,
+      "timeSec": 67.767,
+      "bar": 44,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.483
+    },
+    {
+      "index": 176,
+      "timeSec": 68.151,
+      "bar": 45,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.317
+    },
+    {
+      "index": 177,
+      "timeSec": 68.545,
+      "bar": 45,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.459
+    },
+    {
+      "index": 178,
+      "timeSec": 68.928,
+      "bar": 45,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.447
+    },
+    {
+      "index": 179,
+      "timeSec": 69.312,
+      "bar": 45,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.495
+    },
+    {
+      "index": 180,
+      "timeSec": 69.695,
+      "bar": 46,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.448
+    },
+    {
+      "index": 181,
+      "timeSec": 70.078,
+      "bar": 46,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.391
+    },
+    {
+      "index": 182,
+      "timeSec": 70.461,
+      "bar": 46,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.402
+    },
+    {
+      "index": 183,
+      "timeSec": 70.844,
+      "bar": 46,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.447
+    },
+    {
+      "index": 184,
+      "timeSec": 71.227,
+      "bar": 47,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.38
+    },
+    {
+      "index": 185,
+      "timeSec": 71.61,
+      "bar": 47,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.363
+    },
+    {
+      "index": 186,
+      "timeSec": 71.993,
+      "bar": 47,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.248
+    },
+    {
+      "index": 187,
+      "timeSec": 72.388,
+      "bar": 47,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.476
+    },
+    {
+      "index": 188,
+      "timeSec": 72.771,
+      "bar": 48,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.38
+    },
+    {
+      "index": 189,
+      "timeSec": 73.154,
+      "bar": 48,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.634
+    },
+    {
+      "index": 190,
+      "timeSec": 73.538,
+      "bar": 48,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.321
+    },
+    {
+      "index": 191,
+      "timeSec": 73.921,
+      "bar": 48,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.427
+    },
+    {
+      "index": 192,
+      "timeSec": 74.315,
+      "bar": 49,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.352
+    },
+    {
+      "index": 193,
+      "timeSec": 74.687,
+      "bar": 49,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.402
+    },
+    {
+      "index": 194,
+      "timeSec": 75.07,
+      "bar": 49,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.218
+    },
+    {
+      "index": 195,
+      "timeSec": 75.465,
+      "bar": 49,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.503
+    },
+    {
+      "index": 196,
+      "timeSec": 75.848,
+      "bar": 50,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.373
+    },
+    {
+      "index": 197,
+      "timeSec": 76.231,
+      "bar": 50,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.507
+    },
+    {
+      "index": 198,
+      "timeSec": 76.614,
+      "bar": 50,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.191
+    },
+    {
+      "index": 199,
+      "timeSec": 76.997,
+      "bar": 50,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.514
+    },
+    {
+      "index": 200,
+      "timeSec": 77.392,
+      "bar": 51,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.301
+    },
+    {
+      "index": 201,
+      "timeSec": 77.775,
+      "bar": 51,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.316
+    },
+    {
+      "index": 202,
+      "timeSec": 78.158,
+      "bar": 51,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.222
+    },
+    {
+      "index": 203,
+      "timeSec": 78.541,
+      "bar": 51,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.47
+    },
+    {
+      "index": 204,
+      "timeSec": 78.925,
+      "bar": 52,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.136
+    },
+    {
+      "index": 205,
+      "timeSec": 79.308,
+      "bar": 52,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.429
+    },
+    {
+      "index": 206,
+      "timeSec": 79.691,
+      "bar": 52,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.24
+    },
+    {
+      "index": 207,
+      "timeSec": 80.074,
+      "bar": 52,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.362
+    },
+    {
+      "index": 208,
+      "timeSec": 80.469,
+      "bar": 53,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.247
+    },
+    {
+      "index": 209,
+      "timeSec": 80.852,
+      "bar": 53,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.264
+    },
+    {
+      "index": 210,
+      "timeSec": 81.235,
+      "bar": 53,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.325
+    },
+    {
+      "index": 211,
+      "timeSec": 81.618,
+      "bar": 53,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.468
+    },
+    {
+      "index": 212,
+      "timeSec": 82.001,
+      "bar": 54,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.206
+    },
+    {
+      "index": 213,
+      "timeSec": 82.384,
+      "bar": 54,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.306
+    },
+    {
+      "index": 214,
+      "timeSec": 82.768,
+      "bar": 54,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.267
+    },
+    {
+      "index": 215,
+      "timeSec": 83.151,
+      "bar": 54,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.375
+    },
+    {
+      "index": 216,
+      "timeSec": 83.534,
+      "bar": 55,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.25
+    },
+    {
+      "index": 217,
+      "timeSec": 83.929,
+      "bar": 55,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.478
+    },
+    {
+      "index": 218,
+      "timeSec": 84.312,
+      "bar": 55,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.363
+    },
+    {
+      "index": 219,
+      "timeSec": 84.695,
+      "bar": 55,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.684
+    },
+    {
+      "index": 220,
+      "timeSec": 85.078,
+      "bar": 56,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.4
+    },
+    {
+      "index": 221,
+      "timeSec": 85.461,
+      "bar": 56,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.583
+    },
+    {
+      "index": 222,
+      "timeSec": 85.844,
+      "bar": 56,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.33
+    },
+    {
+      "index": 223,
+      "timeSec": 86.227,
+      "bar": 56,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.514
+    },
+    {
+      "index": 224,
+      "timeSec": 86.61,
+      "bar": 57,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.239
+    },
+    {
+      "index": 225,
+      "timeSec": 87.005,
+      "bar": 57,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.485
+    },
+    {
+      "index": 226,
+      "timeSec": 87.388,
+      "bar": 57,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.455
+    },
+    {
+      "index": 227,
+      "timeSec": 87.771,
+      "bar": 57,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.631
+    },
+    {
+      "index": 228,
+      "timeSec": 88.155,
+      "bar": 58,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.324
+    },
+    {
+      "index": 229,
+      "timeSec": 88.538,
+      "bar": 58,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.281
+    },
+    {
+      "index": 230,
+      "timeSec": 88.921,
+      "bar": 58,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.206
+    },
+    {
+      "index": 231,
+      "timeSec": 89.304,
+      "bar": 58,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.337
+    },
+    {
+      "index": 232,
+      "timeSec": 89.699,
+      "bar": 59,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.291
+    },
+    {
+      "index": 233,
+      "timeSec": 90.082,
+      "bar": 59,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.406
+    },
+    {
+      "index": 234,
+      "timeSec": 90.465,
+      "bar": 59,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.216
+    },
+    {
+      "index": 235,
+      "timeSec": 90.848,
+      "bar": 59,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.49
+    },
+    {
+      "index": 236,
+      "timeSec": 91.231,
+      "bar": 60,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.25
+    },
+    {
+      "index": 237,
+      "timeSec": 91.614,
+      "bar": 60,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.369
+    },
+    {
+      "index": 238,
+      "timeSec": 91.997,
+      "bar": 60,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.308
+    },
+    {
+      "index": 239,
+      "timeSec": 92.381,
+      "bar": 60,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.363
+    },
+    {
+      "index": 240,
+      "timeSec": 92.764,
+      "bar": 61,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.051
+    },
+    {
+      "index": 241,
+      "timeSec": 93.147,
+      "bar": 61,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.206
+    },
+    {
+      "index": 242,
+      "timeSec": 93.542,
+      "bar": 61,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.525
+    },
+    {
+      "index": 243,
+      "timeSec": 93.925,
+      "bar": 61,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.651
+    },
+    {
+      "index": 244,
+      "timeSec": 94.308,
+      "bar": 62,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.955
+    },
+    {
+      "index": 245,
+      "timeSec": 94.691,
+      "bar": 62,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.243
+    },
+    {
+      "index": 246,
+      "timeSec": 95.074,
+      "bar": 62,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.999
+    },
+    {
+      "index": 247,
+      "timeSec": 95.457,
+      "bar": 62,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.231
+    },
+    {
+      "index": 248,
+      "timeSec": 95.84,
+      "bar": 63,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.445
+    },
+    {
+      "index": 249,
+      "timeSec": 96.223,
+      "bar": 63,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.153
+    },
+    {
+      "index": 250,
+      "timeSec": 96.618,
+      "bar": 63,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.931
+    },
+    {
+      "index": 251,
+      "timeSec": 97.001,
+      "bar": 63,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.209
+    },
+    {
+      "index": 252,
+      "timeSec": 97.384,
+      "bar": 64,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.995
+    },
+    {
+      "index": 253,
+      "timeSec": 97.768,
+      "bar": 64,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.875
+    },
+    {
+      "index": 254,
+      "timeSec": 98.151,
+      "bar": 64,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.768
+    },
+    {
+      "index": 255,
+      "timeSec": 98.534,
+      "bar": 64,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.642
+    },
+    {
+      "index": 256,
+      "timeSec": 98.917,
+      "bar": 65,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.87
+    },
+    {
+      "index": 257,
+      "timeSec": 99.3,
+      "bar": 65,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.423
+    },
+    {
+      "index": 258,
+      "timeSec": 99.695,
+      "bar": 65,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.554
+    },
+    {
+      "index": 259,
+      "timeSec": 100.078,
+      "bar": 65,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.347
+    },
+    {
+      "index": 260,
+      "timeSec": 100.461,
+      "bar": 66,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 1.0
+    },
+    {
+      "index": 261,
+      "timeSec": 100.844,
+      "bar": 66,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.605
+    },
+    {
+      "index": 262,
+      "timeSec": 101.227,
+      "bar": 66,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 1.0
+    },
+    {
+      "index": 263,
+      "timeSec": 101.611,
+      "bar": 66,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 1.0
+    },
+    {
+      "index": 264,
+      "timeSec": 101.994,
+      "bar": 67,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.7
+    },
+    {
+      "index": 265,
+      "timeSec": 102.388,
+      "bar": 67,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.602
+    },
+    {
+      "index": 266,
+      "timeSec": 102.772,
+      "bar": 67,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.689
+    },
+    {
+      "index": 267,
+      "timeSec": 103.155,
+      "bar": 67,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.509
+    },
+    {
+      "index": 268,
+      "timeSec": 103.538,
+      "bar": 68,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.6
+    },
+    {
+      "index": 269,
+      "timeSec": 103.921,
+      "bar": 68,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.404
+    },
+    {
+      "index": 270,
+      "timeSec": 104.304,
+      "bar": 68,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.885
+    },
+    {
+      "index": 271,
+      "timeSec": 104.687,
+      "bar": 68,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.526
+    },
+    {
+      "index": 272,
+      "timeSec": 105.07,
+      "bar": 69,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.781
+    },
+    {
+      "index": 273,
+      "timeSec": 105.453,
+      "bar": 69,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.451
+    },
+    {
+      "index": 274,
+      "timeSec": 105.848,
+      "bar": 69,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.842
+    },
+    {
+      "index": 275,
+      "timeSec": 106.231,
+      "bar": 69,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.542
+    },
+    {
+      "index": 276,
+      "timeSec": 106.614,
+      "bar": 70,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.915
+    },
+    {
+      "index": 277,
+      "timeSec": 106.998,
+      "bar": 70,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.507
+    },
+    {
+      "index": 278,
+      "timeSec": 107.381,
+      "bar": 70,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.777
+    },
+    {
+      "index": 279,
+      "timeSec": 107.775,
+      "bar": 70,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.296
+    },
+    {
+      "index": 280,
+      "timeSec": 108.147,
+      "bar": 71,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.518
+    },
+    {
+      "index": 281,
+      "timeSec": 108.542,
+      "bar": 71,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.662
+    },
+    {
+      "index": 282,
+      "timeSec": 108.925,
+      "bar": 71,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.827
+    },
+    {
+      "index": 283,
+      "timeSec": 109.308,
+      "bar": 71,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.2
+    },
+    {
+      "index": 284,
+      "timeSec": 109.691,
+      "bar": 72,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.805
+    },
+    {
+      "index": 285,
+      "timeSec": 110.074,
+      "bar": 72,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.919
+    },
+    {
+      "index": 286,
+      "timeSec": 110.457,
+      "bar": 72,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.985
+    },
+    {
+      "index": 287,
+      "timeSec": 110.852,
+      "bar": 72,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.427
+    },
+    {
+      "index": 288,
+      "timeSec": 111.235,
+      "bar": 73,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.435
+    },
+    {
+      "index": 289,
+      "timeSec": 111.607,
+      "bar": 73,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.262
+    },
+    {
+      "index": 290,
+      "timeSec": 112.001,
+      "bar": 73,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.759
+    },
+    {
+      "index": 291,
+      "timeSec": 112.385,
+      "bar": 73,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.213
+    },
+    {
+      "index": 292,
+      "timeSec": 112.768,
+      "bar": 74,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.373
+    },
+    {
+      "index": 293,
+      "timeSec": 113.151,
+      "bar": 74,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.358
+    },
+    {
+      "index": 294,
+      "timeSec": 113.534,
+      "bar": 74,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.558
+    },
+    {
+      "index": 295,
+      "timeSec": 113.929,
+      "bar": 74,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.36
+    },
+    {
+      "index": 296,
+      "timeSec": 114.312,
+      "bar": 75,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.54
+    },
+    {
+      "index": 297,
+      "timeSec": 114.695,
+      "bar": 75,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.564
+    },
+    {
+      "index": 298,
+      "timeSec": 115.078,
+      "bar": 75,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.799
+    },
+    {
+      "index": 299,
+      "timeSec": 115.461,
+      "bar": 75,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.25
+    },
+    {
+      "index": 300,
+      "timeSec": 115.844,
+      "bar": 76,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.656
+    },
+    {
+      "index": 301,
+      "timeSec": 116.227,
+      "bar": 76,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 1.0
+    },
+    {
+      "index": 302,
+      "timeSec": 116.611,
+      "bar": 76,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.898
+    },
+    {
+      "index": 303,
+      "timeSec": 117.005,
+      "bar": 76,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.491
+    },
+    {
+      "index": 304,
+      "timeSec": 117.388,
+      "bar": 77,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.591
+    },
+    {
+      "index": 305,
+      "timeSec": 117.772,
+      "bar": 77,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.603
+    },
+    {
+      "index": 306,
+      "timeSec": 118.155,
+      "bar": 77,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.888
+    },
+    {
+      "index": 307,
+      "timeSec": 118.526,
+      "bar": 77,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.479
+    },
+    {
+      "index": 308,
+      "timeSec": 118.921,
+      "bar": 78,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.795
+    },
+    {
+      "index": 309,
+      "timeSec": 119.304,
+      "bar": 78,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.452
+    },
+    {
+      "index": 310,
+      "timeSec": 119.687,
+      "bar": 78,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.659
+    },
+    {
+      "index": 311,
+      "timeSec": 120.082,
+      "bar": 78,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.559
+    },
+    {
+      "index": 312,
+      "timeSec": 120.465,
+      "bar": 79,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.612
+    },
+    {
+      "index": 313,
+      "timeSec": 120.848,
+      "bar": 79,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.566
+    },
+    {
+      "index": 314,
+      "timeSec": 121.231,
+      "bar": 79,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.824
+    },
+    {
+      "index": 315,
+      "timeSec": 121.615,
+      "bar": 79,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.665
+    },
+    {
+      "index": 316,
+      "timeSec": 121.998,
+      "bar": 80,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.693
+    },
+    {
+      "index": 317,
+      "timeSec": 122.381,
+      "bar": 80,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.533
+    },
+    {
+      "index": 318,
+      "timeSec": 122.764,
+      "bar": 80,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.657
+    },
+    {
+      "index": 319,
+      "timeSec": 123.147,
+      "bar": 80,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.666
+    },
+    {
+      "index": 320,
+      "timeSec": 123.53,
+      "bar": 81,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.762
+    },
+    {
+      "index": 321,
+      "timeSec": 123.925,
+      "bar": 81,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.503
+    },
+    {
+      "index": 322,
+      "timeSec": 124.308,
+      "bar": 81,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.721
+    },
+    {
+      "index": 323,
+      "timeSec": 124.691,
+      "bar": 81,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.394
+    },
+    {
+      "index": 324,
+      "timeSec": 125.074,
+      "bar": 82,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.411
+    },
+    {
+      "index": 325,
+      "timeSec": 125.457,
+      "bar": 82,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.429
+    },
+    {
+      "index": 326,
+      "timeSec": 125.841,
+      "bar": 82,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.533
+    },
+    {
+      "index": 327,
+      "timeSec": 126.235,
+      "bar": 82,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.631
+    },
+    {
+      "index": 328,
+      "timeSec": 126.618,
+      "bar": 83,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.596
+    },
+    {
+      "index": 329,
+      "timeSec": 127.002,
+      "bar": 83,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.574
+    },
+    {
+      "index": 330,
+      "timeSec": 127.385,
+      "bar": 83,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.742
+    },
+    {
+      "index": 331,
+      "timeSec": 127.768,
+      "bar": 83,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.775
+    },
+    {
+      "index": 332,
+      "timeSec": 128.151,
+      "bar": 84,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.685
+    },
+    {
+      "index": 333,
+      "timeSec": 128.534,
+      "bar": 84,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.612
+    },
+    {
+      "index": 334,
+      "timeSec": 128.929,
+      "bar": 84,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.426
+    },
+    {
+      "index": 335,
+      "timeSec": 129.312,
+      "bar": 84,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.602
+    },
+    {
+      "index": 336,
+      "timeSec": 129.695,
+      "bar": 85,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.515
+    },
+    {
+      "index": 337,
+      "timeSec": 130.078,
+      "bar": 85,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.446
+    },
+    {
+      "index": 338,
+      "timeSec": 130.461,
+      "bar": 85,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.319
+    },
+    {
+      "index": 339,
+      "timeSec": 130.844,
+      "bar": 85,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.251
+    },
+    {
+      "index": 340,
+      "timeSec": 131.228,
+      "bar": 86,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.292
+    },
+    {
+      "index": 341,
+      "timeSec": 131.611,
+      "bar": 86,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.261
+    },
+    {
+      "index": 342,
+      "timeSec": 131.994,
+      "bar": 86,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.054
+    },
+    {
+      "index": 343,
+      "timeSec": 132.389,
+      "bar": 86,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.713
+    },
+    {
+      "index": 344,
+      "timeSec": 132.737,
+      "bar": 87,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.502
+    },
+    {
+      "index": 345,
+      "timeSec": 133.155,
+      "bar": 87,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.08
+    },
+    {
+      "index": 346,
+      "timeSec": 133.55,
+      "bar": 87,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.067
+    },
+    {
+      "index": 347,
+      "timeSec": 133.933,
+      "bar": 87,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.196
+    },
+    {
+      "index": 348,
+      "timeSec": 134.304,
+      "bar": 88,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.524
+    },
+    {
+      "index": 349,
+      "timeSec": 134.699,
+      "bar": 88,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.139
+    },
+    {
+      "index": 350,
+      "timeSec": 135.105,
+      "bar": 88,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.088
+    },
+    {
+      "index": 351,
+      "timeSec": 135.523,
+      "bar": 88,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.37
+    },
+    {
+      "index": 352,
+      "timeSec": 135.848,
+      "bar": 89,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.468
+    },
+    {
+      "index": 353,
+      "timeSec": 136.231,
+      "bar": 89,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.128
+    },
+    {
+      "index": 354,
+      "timeSec": 136.603,
+      "bar": 89,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.15
+    },
+    {
+      "index": 355,
+      "timeSec": 136.986,
+      "bar": 89,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.465
+    },
+    {
+      "index": 356,
+      "timeSec": 137.369,
+      "bar": 90,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.223
+    },
+    {
+      "index": 357,
+      "timeSec": 137.764,
+      "bar": 90,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.133
+    },
+    {
+      "index": 358,
+      "timeSec": 138.159,
+      "bar": 90,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.067
+    },
+    {
+      "index": 359,
+      "timeSec": 138.553,
+      "bar": 90,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.272
+    },
+    {
+      "index": 360,
+      "timeSec": 138.925,
+      "bar": 91,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.705
+    },
+    {
+      "index": 361,
+      "timeSec": 139.308,
+      "bar": 91,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.441
+    },
+    {
+      "index": 362,
+      "timeSec": 139.691,
+      "bar": 91,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.305
+    },
+    {
+      "index": 363,
+      "timeSec": 140.074,
+      "bar": 91,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.774
+    },
+    {
+      "index": 364,
+      "timeSec": 140.458,
+      "bar": 92,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.542
+    },
+    {
+      "index": 365,
+      "timeSec": 140.841,
+      "bar": 92,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.403
+    },
+    {
+      "index": 366,
+      "timeSec": 141.224,
+      "bar": 92,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.454
+    },
+    {
+      "index": 367,
+      "timeSec": 141.619,
+      "bar": 92,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.739
+    },
+    {
+      "index": 368,
+      "timeSec": 142.002,
+      "bar": 93,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.646
+    },
+    {
+      "index": 369,
+      "timeSec": 142.385,
+      "bar": 93,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.481
+    },
+    {
+      "index": 370,
+      "timeSec": 142.768,
+      "bar": 93,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.496
+    },
+    {
+      "index": 371,
+      "timeSec": 143.151,
+      "bar": 93,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.698
+    },
+    {
+      "index": 372,
+      "timeSec": 143.534,
+      "bar": 94,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.398
+    },
+    {
+      "index": 373,
+      "timeSec": 143.917,
+      "bar": 94,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.497
+    },
+    {
+      "index": 374,
+      "timeSec": 144.312,
+      "bar": 94,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.71
+    },
+    {
+      "index": 375,
+      "timeSec": 144.695,
+      "bar": 94,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.532
+    },
+    {
+      "index": 376,
+      "timeSec": 145.067,
+      "bar": 95,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.189
+    },
+    {
+      "index": 377,
+      "timeSec": 145.461,
+      "bar": 95,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.328
+    },
+    {
+      "index": 378,
+      "timeSec": 145.845,
+      "bar": 95,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.194
+    },
+    {
+      "index": 379,
+      "timeSec": 146.228,
+      "bar": 95,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.383
+    },
+    {
+      "index": 380,
+      "timeSec": 146.611,
+      "bar": 96,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.396
+    },
+    {
+      "index": 381,
+      "timeSec": 147.006,
+      "bar": 96,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.331
+    },
+    {
+      "index": 382,
+      "timeSec": 147.389,
+      "bar": 96,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.278
+    },
+    {
+      "index": 383,
+      "timeSec": 147.772,
+      "bar": 96,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.399
+    },
+    {
+      "index": 384,
+      "timeSec": 148.155,
+      "bar": 97,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.251
+    },
+    {
+      "index": 385,
+      "timeSec": 148.538,
+      "bar": 97,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.382
+    },
+    {
+      "index": 386,
+      "timeSec": 148.921,
+      "bar": 97,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.247
+    },
+    {
+      "index": 387,
+      "timeSec": 149.304,
+      "bar": 97,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.267
+    },
+    {
+      "index": 388,
+      "timeSec": 149.687,
+      "bar": 98,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.2
+    },
+    {
+      "index": 389,
+      "timeSec": 150.082,
+      "bar": 98,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.385
+    },
+    {
+      "index": 390,
+      "timeSec": 150.465,
+      "bar": 98,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.308
+    },
+    {
+      "index": 391,
+      "timeSec": 150.848,
+      "bar": 98,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.364
+    },
+    {
+      "index": 392,
+      "timeSec": 151.22,
+      "bar": 99,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.394
+    },
+    {
+      "index": 393,
+      "timeSec": 151.615,
+      "bar": 99,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.36
+    },
+    {
+      "index": 394,
+      "timeSec": 151.998,
+      "bar": 99,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.264
+    },
+    {
+      "index": 395,
+      "timeSec": 152.393,
+      "bar": 99,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.393
+    },
+    {
+      "index": 396,
+      "timeSec": 152.776,
+      "bar": 100,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.3
+    },
+    {
+      "index": 397,
+      "timeSec": 153.159,
+      "bar": 100,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.444
+    },
+    {
+      "index": 398,
+      "timeSec": 153.542,
+      "bar": 100,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.292
+    },
+    {
+      "index": 399,
+      "timeSec": 153.925,
+      "bar": 100,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.451
+    },
+    {
+      "index": 400,
+      "timeSec": 154.308,
+      "bar": 101,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.321
+    },
+    {
+      "index": 401,
+      "timeSec": 154.691,
+      "bar": 101,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.509
+    },
+    {
+      "index": 402,
+      "timeSec": 155.074,
+      "bar": 101,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.342
+    },
+    {
+      "index": 403,
+      "timeSec": 155.458,
+      "bar": 101,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.392
+    },
+    {
+      "index": 404,
+      "timeSec": 155.841,
+      "bar": 102,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.204
+    },
+    {
+      "index": 405,
+      "timeSec": 156.235,
+      "bar": 102,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.416
+    },
+    {
+      "index": 406,
+      "timeSec": 156.619,
+      "bar": 102,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.424
+    },
+    {
+      "index": 407,
+      "timeSec": 157.002,
+      "bar": 102,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.329
+    },
+    {
+      "index": 408,
+      "timeSec": 157.385,
+      "bar": 103,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.209
+    },
+    {
+      "index": 409,
+      "timeSec": 157.768,
+      "bar": 103,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.438
+    },
+    {
+      "index": 410,
+      "timeSec": 158.163,
+      "bar": 103,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.652
+    },
+    {
+      "index": 411,
+      "timeSec": 158.546,
+      "bar": 103,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.846
+    },
+    {
+      "index": 412,
+      "timeSec": 158.917,
+      "bar": 104,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.441
+    },
+    {
+      "index": 413,
+      "timeSec": 159.3,
+      "bar": 104,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.399
+    },
+    {
+      "index": 414,
+      "timeSec": 159.684,
+      "bar": 104,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.617
+    },
+    {
+      "index": 415,
+      "timeSec": 160.078,
+      "bar": 104,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.321
+    },
+    {
+      "index": 416,
+      "timeSec": 160.461,
+      "bar": 105,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.248
+    },
+    {
+      "index": 417,
+      "timeSec": 160.845,
+      "bar": 105,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.352
+    },
+    {
+      "index": 418,
+      "timeSec": 161.228,
+      "bar": 105,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.39
+    },
+    {
+      "index": 419,
+      "timeSec": 161.611,
+      "bar": 105,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.431
+    },
+    {
+      "index": 420,
+      "timeSec": 162.006,
+      "bar": 106,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.426
+    },
+    {
+      "index": 421,
+      "timeSec": 162.389,
+      "bar": 106,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.422
+    },
+    {
+      "index": 422,
+      "timeSec": 162.76,
+      "bar": 106,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.206
+    },
+    {
+      "index": 423,
+      "timeSec": 163.155,
+      "bar": 106,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.481
+    },
+    {
+      "index": 424,
+      "timeSec": 163.538,
+      "bar": 107,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.339
+    },
+    {
+      "index": 425,
+      "timeSec": 163.921,
+      "bar": 107,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.603
+    },
+    {
+      "index": 426,
+      "timeSec": 164.304,
+      "bar": 107,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.337
+    },
+    {
+      "index": 427,
+      "timeSec": 164.688,
+      "bar": 107,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.465
+    },
+    {
+      "index": 428,
+      "timeSec": 165.082,
+      "bar": 108,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.362
+    },
+    {
+      "index": 429,
+      "timeSec": 165.465,
+      "bar": 108,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.429
+    },
+    {
+      "index": 430,
+      "timeSec": 165.849,
+      "bar": 108,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.211
+    },
+    {
+      "index": 431,
+      "timeSec": 166.232,
+      "bar": 108,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.388
+    },
+    {
+      "index": 432,
+      "timeSec": 166.615,
+      "bar": 109,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.351
+    },
+    {
+      "index": 433,
+      "timeSec": 166.998,
+      "bar": 109,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.457
+    },
+    {
+      "index": 434,
+      "timeSec": 167.381,
+      "bar": 109,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.202
+    },
+    {
+      "index": 435,
+      "timeSec": 167.764,
+      "bar": 109,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.445
+    },
+    {
+      "index": 436,
+      "timeSec": 168.159,
+      "bar": 110,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.335
+    },
+    {
+      "index": 437,
+      "timeSec": 168.542,
+      "bar": 110,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.339
+    },
+    {
+      "index": 438,
+      "timeSec": 168.925,
+      "bar": 110,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.141
+    },
+    {
+      "index": 439,
+      "timeSec": 169.308,
+      "bar": 110,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.356
+    },
+    {
+      "index": 440,
+      "timeSec": 169.691,
+      "bar": 111,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.194
+    },
+    {
+      "index": 441,
+      "timeSec": 170.075,
+      "bar": 111,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.413
+    },
+    {
+      "index": 442,
+      "timeSec": 170.458,
+      "bar": 111,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.223
+    },
+    {
+      "index": 443,
+      "timeSec": 170.852,
+      "bar": 111,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.349
+    },
+    {
+      "index": 444,
+      "timeSec": 171.236,
+      "bar": 112,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.266
+    },
+    {
+      "index": 445,
+      "timeSec": 171.619,
+      "bar": 112,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.27
+    },
+    {
+      "index": 446,
+      "timeSec": 172.002,
+      "bar": 112,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.291
+    },
+    {
+      "index": 447,
+      "timeSec": 172.385,
+      "bar": 112,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.437
+    },
+    {
+      "index": 448,
+      "timeSec": 172.768,
+      "bar": 113,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.313
+    },
+    {
+      "index": 449,
+      "timeSec": 173.151,
+      "bar": 113,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.311
+    },
+    {
+      "index": 450,
+      "timeSec": 173.534,
+      "bar": 113,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.297
+    },
+    {
+      "index": 451,
+      "timeSec": 173.929,
+      "bar": 113,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.512
+    },
+    {
+      "index": 452,
+      "timeSec": 174.312,
+      "bar": 114,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.351
+    },
+    {
+      "index": 453,
+      "timeSec": 174.695,
+      "bar": 114,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.473
+    },
+    {
+      "index": 454,
+      "timeSec": 175.078,
+      "bar": 114,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.352
+    },
+    {
+      "index": 455,
+      "timeSec": 175.462,
+      "bar": 114,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.619
+    },
+    {
+      "index": 456,
+      "timeSec": 175.845,
+      "bar": 115,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.352
+    },
+    {
+      "index": 457,
+      "timeSec": 176.228,
+      "bar": 115,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.548
+    },
+    {
+      "index": 458,
+      "timeSec": 176.611,
+      "bar": 115,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.31
+    },
+    {
+      "index": 459,
+      "timeSec": 177.006,
+      "bar": 115,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.446
+    },
+    {
+      "index": 460,
+      "timeSec": 177.389,
+      "bar": 116,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.322
+    },
+    {
+      "index": 461,
+      "timeSec": 177.772,
+      "bar": 116,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.539
+    },
+    {
+      "index": 462,
+      "timeSec": 178.155,
+      "bar": 116,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.394
+    },
+    {
+      "index": 463,
+      "timeSec": 178.538,
+      "bar": 116,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.632
+    },
+    {
+      "index": 464,
+      "timeSec": 178.921,
+      "bar": 117,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.301
+    },
+    {
+      "index": 465,
+      "timeSec": 179.304,
+      "bar": 117,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.288
+    },
+    {
+      "index": 466,
+      "timeSec": 179.688,
+      "bar": 117,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.317
+    },
+    {
+      "index": 467,
+      "timeSec": 180.082,
+      "bar": 117,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.514
+    },
+    {
+      "index": 468,
+      "timeSec": 180.465,
+      "bar": 118,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.375
+    },
+    {
+      "index": 469,
+      "timeSec": 180.849,
+      "bar": 118,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.522
+    },
+    {
+      "index": 470,
+      "timeSec": 181.232,
+      "bar": 118,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.313
+    },
+    {
+      "index": 471,
+      "timeSec": 181.615,
+      "bar": 118,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.632
+    },
+    {
+      "index": 472,
+      "timeSec": 181.998,
+      "bar": 119,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.33
+    },
+    {
+      "index": 473,
+      "timeSec": 182.381,
+      "bar": 119,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.569
+    },
+    {
+      "index": 474,
+      "timeSec": 182.764,
+      "bar": 119,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.399
+    },
+    {
+      "index": 475,
+      "timeSec": 183.159,
+      "bar": 119,
+      "beatInBar": 4,
+      "isDownbeat": false,
+      "strength": 0.396
+    },
+    {
+      "index": 476,
+      "timeSec": 183.531,
+      "bar": 120,
+      "beatInBar": 1,
+      "isDownbeat": true,
+      "strength": 0.045
+    },
+    {
+      "index": 477,
+      "timeSec": 183.925,
+      "bar": 120,
+      "beatInBar": 2,
+      "isDownbeat": false,
+      "strength": 0.486
+    },
+    {
+      "index": 478,
+      "timeSec": 184.308,
+      "bar": 120,
+      "beatInBar": 3,
+      "isDownbeat": false,
+      "strength": 0.485
+    }
+  ],
+  "downbeatsSec": [
+    0.453,
+    1.997,
+    3.541,
+    5.074,
+    6.618,
+    8.15,
+    9.694,
+    11.227,
+    12.771,
+    14.303,
+    15.848,
+    17.38,
+    18.924,
+    20.457,
+    22.001,
+    23.545,
+    25.078,
+    26.61,
+    28.154,
+    29.698,
+    31.231,
+    32.775,
+    34.307,
+    35.852,
+    37.384,
+    38.928,
+    40.461,
+    41.993,
+    43.537,
+    45.082,
+    46.602,
+    48.147,
+    49.691,
+    51.235,
+    52.767,
+    54.311,
+    55.844,
+    57.388,
+    58.921,
+    60.465,
+    61.997,
+    63.53,
+    65.074,
+    66.618,
+    68.151,
+    69.695,
+    71.227,
+    72.771,
+    74.315,
+    75.848,
+    77.392,
+    78.925,
+    80.469,
+    82.001,
+    83.534,
+    85.078,
+    86.61,
+    88.155,
+    89.699,
+    91.231,
+    92.764,
+    94.308,
+    95.84,
+    97.384,
+    98.917,
+    100.461,
+    101.994,
+    103.538,
+    105.07,
+    106.614,
+    108.147,
+    109.691,
+    111.235,
+    112.768,
+    114.312,
+    115.844,
+    117.388,
+    118.921,
+    120.465,
+    121.998,
+    123.53,
+    125.074,
+    126.618,
+    128.151,
+    129.695,
+    131.228,
+    132.737,
+    134.304,
+    135.848,
+    137.369,
+    138.925,
+    140.458,
+    142.002,
+    143.534,
+    145.067,
+    146.611,
+    148.155,
+    149.687,
+    151.22,
+    152.776,
+    154.308,
+    155.841,
+    157.385,
+    158.917,
+    160.461,
+    162.006,
+    163.538,
+    165.082,
+    166.615,
+    168.159,
+    169.691,
+    171.236,
+    172.768,
+    174.312,
+    175.845,
+    177.389,
+    178.921,
+    180.465,
+    181.998,
+    183.531
+  ],
+  "strongOnsetsSec": [
+    0.43,
+    1.985,
+    3.344,
+    3.727,
+    4.69,
+    4.865,
+    5.074,
+    7.384,
+    7.546,
+    7.744,
+    8.15,
+    8.336,
+    8.533,
+    9.079,
+    9.3,
+    10.844,
+    11.029,
+    11.424,
+    11.61,
+    11.807,
+    11.993,
+    13.154,
+    13.735,
+    13.92,
+    14.118,
+    14.687,
+    15.267,
+    15.453,
+    15.65,
+    15.836,
+    16.219,
+    16.997,
+    17.566,
+    17.763,
+    17.949,
+    19.307,
+    20.062,
+    20.236,
+    20.457,
+    20.84,
+    21.014,
+    21.409,
+    21.606,
+    22.303,
+    22.372,
+    22.767,
+    22.953,
+    23.15,
+    23.348,
+    23.533,
+    23.731,
+    23.917,
+    24.114,
+    24.485,
+    24.683,
+    24.985,
+    25.461,
+    25.646,
+    25.821,
+    26.03,
+    26.215,
+    27.376,
+    27.759,
+    27.957,
+    28.537,
+    28.723,
+    29.106,
+    29.687,
+    29.884,
+    30.65,
+    31.045,
+    31.219,
+    31.614,
+    31.8,
+    31.997,
+    32.194,
+    32.578,
+    32.763,
+    33.146,
+    33.309,
+    33.541,
+    33.715,
+    33.913,
+    34.296,
+    34.691,
+    35.074,
+    35.271,
+    35.852,
+    36.223,
+    36.618,
+    36.989,
+    37.198,
+    37.767,
+    37.953,
+    38.15,
+    38.348,
+    38.534,
+    38.731,
+    38.917,
+    39.3,
+    39.892,
+    40.461,
+    40.844,
+    41.041,
+    41.413,
+    41.61,
+    42.376,
+    42.76,
+    43.131,
+    43.352,
+    43.445,
+    43.537,
+    44.501,
+    44.675,
+    44.884,
+    45.267,
+    45.453,
+    46.034,
+    46.208,
+    46.8,
+    47.183,
+    47.345,
+    47.752,
+    47.961,
+    48.924,
+    49.308,
+    49.505,
+    50.062,
+    50.271,
+    50.828,
+    51.037,
+    51.223,
+    51.606,
+    52.175,
+    52.373,
+    53.15,
+    53.348,
+    53.534,
+    53.917,
+    54.114,
+    54.3,
+    54.497,
+    54.695,
+    54.88,
+    55.461,
+    55.658,
+    56.784,
+    56.993,
+    57.295,
+    57.771,
+    58.538,
+    58.921,
+    59.118,
+    59.884,
+    60.267,
+    61.614,
+    61.8,
+    62.195,
+    62.949,
+    63.356,
+    63.518,
+    63.925,
+    64.11,
+    64.493,
+    65.074,
+    65.26,
+    65.457,
+    65.654,
+    66.003,
+    66.804,
+    67.756,
+    67.965,
+    68.151,
+    68.534,
+    68.731,
+    68.917,
+    69.312,
+    69.695,
+    70.264,
+    70.658,
+    71.227,
+    71.61,
+    72.377,
+    72.771,
+    73.143,
+    73.34,
+    73.538,
+    73.723,
+    74.304,
+    75.267,
+    75.453,
+    75.848,
+    76.812,
+    77.195,
+    77.38,
+    77.578,
+    79.494,
+    80.074,
+    80.26,
+    80.643,
+    81.038,
+    81.607,
+    82.384,
+    82.768,
+    82.965,
+    83.151,
+    83.917,
+    84.114,
+    84.683,
+    84.881,
+    86.03,
+    86.227,
+    86.994,
+    87.191,
+    87.76,
+    87.969,
+    88.062,
+    88.155,
+    89.118,
+    89.304,
+    90.07,
+    90.268,
+    90.651,
+    90.848,
+    91.034,
+    92.183,
+    92.381,
+    92.578,
+    92.961,
+    93.344,
+    93.53,
+    93.913,
+    94.11,
+    94.296,
+    94.877,
+    95.062,
+    95.364,
+    95.643,
+    95.829,
+    96.038,
+    96.409,
+    96.607,
+    96.897,
+    97.164,
+    97.373,
+    97.756,
+    97.93,
+    98.151,
+    98.348,
+    98.441,
+    98.534,
+    98.708,
+    99.103,
+    99.3,
+    99.486,
+    99.683,
+    100.078,
+    100.252,
+    100.45,
+    101.03,
+    101.216,
+    101.599,
+    101.796,
+    101.994,
+    102.191,
+    102.377,
+    102.574,
+    102.772,
+    102.957,
+    103.143,
+    103.248,
+    103.34,
+    103.538,
+    104.107,
+    104.49,
+    104.594,
+    105.059,
+    105.256,
+    105.349,
+    105.442,
+    105.837,
+    106.104,
+    106.185,
+    106.359,
+    106.475,
+    106.603,
+    106.812,
+    106.998,
+    107.183,
+    107.578,
+    107.648,
+    107.775,
+    107.95,
+    108.135,
+    108.344,
+    108.437,
+    108.53,
+    108.913,
+    109.111,
+    109.203,
+    109.494,
+    109.784,
+    109.888,
+    109.97,
+    110.063,
+    110.26,
+    110.446,
+    110.562,
+    110.643,
+    110.724,
+    110.84,
+    111.026,
+    111.224,
+    111.421,
+    111.514,
+    111.607,
+    111.792,
+    111.99,
+    112.28,
+    112.582,
+    112.768,
+    113.151,
+    113.348,
+    113.429,
+    113.534,
+    114.114,
+    114.3,
+    114.498,
+    114.683,
+    114.881,
+    114.974,
+    115.066,
+    115.252,
+    115.647,
+    115.833,
+    116.03,
+    116.413,
+    116.611,
+    116.808,
+    116.994,
+    117.377,
+    117.574,
+    117.76,
+    118.143,
+    118.34,
+    118.526,
+    119.118,
+    119.304,
+    119.501,
+    120.07,
+    120.268,
+    120.454,
+    120.837,
+    121.022,
+    121.22,
+    121.603,
+    121.8,
+    121.974,
+    122.183,
+    122.369,
+    122.567,
+    122.752,
+    122.961,
+    123.031,
+    123.135,
+    123.333,
+    123.519,
+    123.716,
+    123.925,
+    124.296,
+    124.691,
+    125.841,
+    126.038,
+    126.108,
+    126.224,
+    126.607,
+    126.793,
+    127.187,
+    127.373,
+    127.954,
+    128.139,
+    128.522,
+    128.917,
+    129.115,
+    129.3,
+    129.881,
+    130.461,
+    131.042,
+    132.18,
+    132.377,
+    132.725,
+    134.293,
+    135.651,
+    136.046,
+    136.417,
+    136.986,
+    137.172,
+    137.95,
+    138.321,
+    138.751,
+    139.482,
+    140.074,
+    140.249,
+    140.446,
+    140.829,
+    141.398,
+    141.607,
+    141.804,
+    141.99,
+    142.571,
+    142.768,
+    142.954,
+    143.337,
+    143.72,
+    144.3,
+    144.498,
+    144.695,
+    145.461,
+    146.216,
+    146.808,
+    147.389,
+    147.772,
+    148.341,
+    148.526,
+    148.724,
+    149.119,
+    150.071,
+    150.651,
+    150.848,
+    151.22,
+    151.615,
+    151.777,
+    151.998,
+    152.184,
+    152.381,
+    152.578,
+    152.764,
+    153.147,
+    153.716,
+    153.925,
+    155.074,
+    157.187,
+    157.768,
+    158.534,
+    158.894,
+    159.672,
+    159.881,
+    160.078,
+    160.369,
+    161.216,
+    161.425,
+    161.611,
+    161.808,
+    162.191,
+    162.377,
+    163.143,
+    163.538,
+    163.724,
+    164.107,
+    164.49,
+    164.688,
+    167.195,
+    167.578,
+    167.764,
+    167.962,
+    169.889,
+    170.075,
+    170.26,
+    171.236,
+    171.804,
+    172.768,
+    173.151,
+    173.534,
+    173.917,
+    174.115,
+    174.498,
+    174.684,
+    174.869,
+    175.264,
+    175.647,
+    175.845,
+    176.228,
+    176.994,
+    177.76,
+    177.958,
+    178.341,
+    178.736,
+    178.921,
+    179.688,
+    180.071,
+    180.651,
+    181.034,
+    181.418,
+    181.801,
+    181.998,
+    182.381,
+    182.962,
+    183.345,
+    184.111,
+    184.692
+  ],
+  "sections": [
+    {
+      "index": 0,
+      "startSec": 0.4,
+      "endSec": 13.22,
+      "avgEnergy": 0.603,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 1,
+      "startSec": 13.22,
+      "endSec": 18.85,
+      "avgEnergy": 0.625,
+      "peakEnergy": 1.0,
+      "kind": "instrumental"
+    },
+    {
+      "index": 2,
+      "startSec": 18.85,
+      "endSec": 34.265,
+      "avgEnergy": 0.667,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 3,
+      "startSec": 34.265,
+      "endSec": 49.745,
+      "avgEnergy": 0.657,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 4,
+      "startSec": 49.745,
+      "endSec": 63.495,
+      "avgEnergy": 0.692,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 5,
+      "startSec": 63.495,
+      "endSec": 82.0,
+      "avgEnergy": 0.7,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 6,
+      "startSec": 82.0,
+      "endSec": 94.63,
+      "avgEnergy": 0.623,
+      "peakEnergy": 1.0,
+      "kind": "instrumental"
+    },
+    {
+      "index": 7,
+      "startSec": 94.63,
+      "endSec": 109.675,
+      "avgEnergy": 0.384,
+      "peakEnergy": 0.828,
+      "kind": "vocal-mid"
+    },
+    {
+      "index": 8,
+      "startSec": 109.675,
+      "endSec": 124.645,
+      "avgEnergy": 0.557,
+      "peakEnergy": 0.982,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 9,
+      "startSec": 124.645,
+      "endSec": 138.665,
+      "avgEnergy": 0.593,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 10,
+      "startSec": 138.665,
+      "endSec": 153.695,
+      "avgEnergy": 0.687,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 11,
+      "startSec": 153.695,
+      "endSec": 172.81,
+      "avgEnergy": 0.678,
+      "peakEnergy": 1.0,
+      "kind": "vocal-high"
+    },
+    {
+      "index": 12,
+      "startSec": 172.81,
+      "endSec": 192.32,
+      "avgEnergy": 0.378,
+      "peakEnergy": 1.0,
+      "kind": "instrumental"
+    }
+  ]
+}

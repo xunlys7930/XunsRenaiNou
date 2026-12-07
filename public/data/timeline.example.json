@@ -1,0 +1,74 @@
+{
+  "audio": {
+    "file": "example-placeholder",
+    "durationSec": 186.5,
+    "sampleRate": 44100,
+    "fps": 60,
+    "detectedBpm": 156.61,
+    "bpm": 156.61,
+    "downbeatPhase": 0,
+    "beats": [
+      { "index": 0, "timeSec": 0.453, "bar": 1, "beatInBar": 1, "isDownbeat": true, "strength": 0.41 },
+      { "index": 1, "timeSec": 0.836, "bar": 1, "beatInBar": 2, "isDownbeat": false, "strength": 0.12 },
+      { "index": 2, "timeSec": 1.231, "bar": 1, "beatInBar": 3, "isDownbeat": false, "strength": 0.18 },
+      { "index": 3, "timeSec": 1.625, "bar": 1, "beatInBar": 4, "isDownbeat": false, "strength": 0.15 },
+      { "index": 4, "timeSec": 1.997, "bar": 2, "beatInBar": 1, "isDownbeat": true, "strength": 0.47 }
+    ],
+    "downbeatsSec": [0.453, 1.997],
+    "onsets": [
+      { "timeSec": 0.55, "strength": 0.6 },
+      { "timeSec": 1.16, "strength": 0.55 },
+      { "timeSec": 1.63, "strength": 0.7 }
+    ],
+    "strongOnsetsSec": [0.55, 1.16, 1.63],
+    "kickOnsets": [{ "timeSec": 0.453, "strength": 0.5 }],
+    "snareOnsets": [{ "timeSec": 1.231, "strength": 0.45 }],
+    "sections": [
+      { "index": 0, "startSec": 0, "endSec": 13.3, "avgEnergy": 0.6, "peakEnergy": 1.0, "kind": "vocal-high" },
+      { "index": 1, "startSec": 13.3, "endSec": 18.87, "avgEnergy": 0.62, "peakEnergy": 1.0, "kind": "instrumental" }
+    ]
+  },
+  "words": {
+    "title": "Sample MV Animatic",
+    "language": "ja",
+    "method": "public-example-fallback",
+    "cues": [
+      {
+        "id": "demo-001",
+        "role": "lead",
+        "jp": "示例歌词占位符（请同步本地 materials/ 后预览原曲）",
+        "startSec": 0.55,
+        "endSec": 3.16,
+        "vocalStartSec": 0.55,
+        "vocalEndSec": 3.16,
+        "words": [
+          { "text": "示例歌词占位符", "startSec": 0.55, "endSec": 1.85, "source": "demo", "confidence": 1.0 },
+          { "text": "（请同步本地 materials/ 后预览原曲）", "startSec": 1.85, "endSec": 3.16, "source": "demo", "confidence": 1.0 }
+        ],
+        "chars": []
+      },
+      {
+        "id": "demo-002",
+        "role": "call",
+        "jp": "Call 占位行",
+        "startSec": 69.61,
+        "endSec": 71.34,
+        "vocalStartSec": 69.61,
+        "vocalEndSec": 71.34,
+        "words": [{ "text": "Call 占位行", "startSec": 69.61, "endSec": 71.34, "source": "demo", "confidence": 1.0 }],
+        "chars": []
+      },
+      {
+        "id": "demo-003",
+        "role": "response",
+        "jp": "(Response 占位行)",
+        "startSec": 71.36,
+        "endSec": 72.49,
+        "vocalStartSec": 71.36,
+        "vocalEndSec": 72.49,
+        "words": [{ "text": "(Response 占位行)", "startSec": 71.36, "endSec": 72.49, "source": "demo", "confidence": 1.0 }],
+        "chars": []
+      }
+    ]
+  }
+}

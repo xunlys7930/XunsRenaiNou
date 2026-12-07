@@ -1,10 +1,27 @@
+# Local media & derived caches
 /public/audio/
 /public/assets/
+/public/data/local/
+/public/fonts/
+/public/lyrics/
 /materials/
 /out/
 /node_modules/
 /dist/
 /.cache/
+/.remotion/
+*.tsbuildinfo
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & OS junk
 .env
 .env.*
 !.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini

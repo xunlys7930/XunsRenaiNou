@@ -1,0 +1,31 @@
+{
+  "name": "renainou-mv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《恋愛脳 / DeepSeek × Claude》手书与代码增强型 MV 工程（Remotion 60fps + WebGL/Canvas + Python）",
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/lib/timeline.test.ts src/lib/storyboard.test.ts",
+    "sync:data": ".\\.cache\\audio-venv\\Scripts\\python.exe scripts/sync_public_data.py",
+    "check:assets": ".\\.cache\\audio-venv\\Scripts\\python.exe scripts/prepare_assets.py --check",
+    "render:preview": "remotion render RenaiNouFull out/renainou-preview.mp4 --scale=0.5",
+    "render:climax": "remotion render ClimaxSlice out/renainou-climax-preview.mp4 --scale=0.5",
+    "still:title": "remotion still RenaiNouFull out/still-title.png --frame=850",
+    "still:climax": "remotion still RenaiNouFull out/still-climax.png --frame=9017"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.440",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.440",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

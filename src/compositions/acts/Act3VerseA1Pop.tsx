@@ -3,7 +3,6 @@ import { AbsoluteFill, interpolate } from 'remotion';
 import {
   HazardTickerBar,
   LiveSvgHeart,
-  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -12,9 +11,11 @@ import {
   POP_INK,
   POP_ORANGE,
   POP_RED,
+  POP_SANS,
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
+  PopImpactSfxBadge,
   PopTransitionOverlay,
   PopWordSticker,
   pickTwoFrameAsset,
@@ -155,7 +156,7 @@ const DiagnosisBowlScene: React.FC<{
             letterSpacing: 2,
           }}
         >
-          <span>CLINICAL MEMO // CASE #005</span>
+          <span>CLINICAL MEMO // CASE #156</span>
           <span style={{ color: isBusted ? POP_RED : POP_CYAN }}>
             {isBusted ? 'ABNORMAL!!' : 'CRITICAL'}
           </span>
@@ -169,6 +170,43 @@ const DiagnosisBowlScene: React.FC<{
           </div>
           <div style={{ color: isBusted ? POP_RED : POP_ORANGE }}>
             COMPOSURE: {isBusted ? 'PANIC // 装作平常失败！' : 'PEEKING...'}
+          </div>
+        </div>
+        <div
+          style={{
+            marginTop: 14,
+            paddingTop: 12,
+            borderTop: `3px dashed rgba(20, 23, 36, 0.2)`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 14,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: POP_SANS,
+              fontSize: 20,
+              fontWeight: 900,
+              color: isBusted ? POP_RED : POP_INK,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            BATTERY 3% ／ 恋愛脳 97%
+          </span>
+          <div
+            style={{
+              flex: 1,
+              height: 14,
+              borderRadius: 999,
+              border: `3px solid ${POP_INK}`,
+              overflow: 'hidden',
+              display: 'flex',
+              backgroundColor: '#EAE4D7',
+            }}
+          >
+            <div style={{ width: '8%', backgroundColor: POP_BLUE }} />
+            <div style={{ width: '92%', backgroundColor: isBusted ? POP_RED : POP_ORANGE }} />
           </div>
         </div>
       </div>
@@ -310,10 +348,27 @@ const BlankAddressScene: React.FC<{
         <LiveSvgHeart progress={heartProg} size={150} color={POP_BLUE} />
         <div>
           <div style={{ fontFamily: POP_DISPLAY, fontSize: 28, color: POP_ORANGE, letterSpacing: 2 }}>
-            ADDRESS FIELD // UNDEFINED
+            ADDRESS FIELD // LOT #156
           </div>
           <div style={{ fontSize: 48, fontWeight: 900, color: POP_INK, marginTop: 6 }}>
             TO: [ BLANK ]
+          </div>
+          <div
+            style={{
+              marginTop: 8,
+              display: 'inline-block',
+              backgroundColor: '#FFE8EE',
+              color: POP_RED,
+              border: `3px solid ${POP_INK}`,
+              borderRadius: 10,
+              padding: '3px 12px',
+              fontFamily: POP_SANS,
+              fontSize: 20,
+              fontWeight: 900,
+              letterSpacing: 0.5,
+            }}
+          >
+            ERROR 404: 冷静が見つかりません
           </div>
         </div>
       </div>
@@ -343,12 +398,7 @@ const BlankAddressScene: React.FC<{
         />
       </div>
 
-      {/* Corner MiniCrab Easter Egg peeking at 99% */}
-      {!isResponse && sf > 18 && (
-        <div style={{ position: 'absolute', right: 34, bottom: 96, zIndex: 12 }}>
-          <MiniCrabMascot size={115} frame={absFrame} pose="sign" signText="99%" />
-        </div>
-      )}
+      {/* Corner MiniCrab removed: moved into 4-act main storyline */}
 
       <div
         style={{
@@ -433,6 +483,7 @@ const EyeContactTrapScene: React.FC<{
             beatImpulse={beatImpulse}
             motionMode={isPattern ? 'pop' : 'shock'}
             shockFrames={sf}
+            smearFrame={absFrame - secToFrame(32.75)}
             breathPhase={0}
             cropScale={isPattern ? 1.24 : 1}
             cropOrigin="50% 26%"
@@ -521,6 +572,14 @@ const EyeContactTrapScene: React.FC<{
               fontSize={72}
               rotateDeg={4}
               fromX={180}
+            />
+          </div>
+          <div style={{ position: 'absolute', left: 460, top: 220, zIndex: 14 }}>
+            <PopImpactSfxBadge
+              text="ドン!!"
+              enterFrame={absFrame - secToFrame(32.75)}
+              durationFrames={78}
+              rotateDeg={-10}
             />
           </div>
           <div style={{ position: 'absolute', left: '50%', bottom: 165, transform: 'translateX(-50%)', zIndex: 10 }}>

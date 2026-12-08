@@ -505,6 +505,7 @@ export const PopCharacterCard: React.FC<{
   motionMode?: PopMotionMode;
   breathPhase?: number;
   shockFrames?: number;
+  smearFrame?: number;
   cropScale?: number;
   cropOrigin?: string;
 }> = ({
@@ -523,6 +524,7 @@ export const PopCharacterCard: React.FC<{
   motionMode = 'pop',
   breathPhase = 0,
   shockFrames = -1,
+  smearFrame = -1,
   cropScale = 1,
   cropOrigin = '50% 50%',
 }) => {
@@ -536,6 +538,7 @@ export const PopCharacterCard: React.FC<{
   let hopY = 0;
   let stepRot = rotateDeg;
   let shockX = 0;
+  let skewDeg = 0;
 
   if (isTender) {
     const breath = Math.sin(frame * 0.042 + breathPhase);
@@ -566,6 +569,25 @@ export const PopCharacterCard: React.FC<{
     }
   }
 
+  if (smearFrame === 0) {
+    sqX *= 1.15;
+    sqY *= 0.91;
+    stepRot += 5.5;
+    shockX += 10;
+    skewDeg = -6;
+  } else if (smearFrame === 1) {
+    sqX *= 1.09;
+    sqY *= 0.94;
+    stepRot -= 4;
+    shockX -= 8;
+    skewDeg = 4;
+  } else if (smearFrame === 2) {
+    sqX *= 1.03;
+    sqY *= 0.98;
+    stepRot += 2;
+    skewDeg = -2;
+  }
+
   if (hasPng && assetPath) {
     // Crisp white sticker border + hard comic block shadow via layered drop-shadows
     const stickerFilter = [
@@ -576,6 +598,7 @@ export const PopCharacterCard: React.FC<{
       `drop-shadow(12px 12px 0 ${shadowColor})`,
     ].join(' ');
     const useCrop = Math.abs(cropScale - 1) > 0.005;
+    const skewStr = skewDeg !== 0 ? ` skewX(${skewDeg.toFixed(1)}deg)` : '';
 
     return (
       <div
@@ -584,7 +607,7 @@ export const PopCharacterCard: React.FC<{
           width,
           height,
           transformOrigin: anchorBottom ? '50% 100%' : '50% 50%',
-          transform: `translate(${shockX.toFixed(2)}px, ${hopY.toFixed(2)}px) rotate(${stepRot.toFixed(2)}deg) scale(${sqX.toFixed(4)}, ${sqY.toFixed(4)})`,
+          transform: `translate(${shockX.toFixed(2)}px, ${hopY.toFixed(2)}px) rotate(${stepRot.toFixed(2)}deg)${skewStr} scale(${sqX.toFixed(4)}, ${sqY.toFixed(4)})`,
           filter: stickerFilter,
           display: 'flex',
           alignItems: anchorBottom ? 'flex-end' : 'center',
@@ -806,13 +829,66 @@ export const PopTransitionOverlay: React.FC<{
   );
 };
 
+export const PopImpactSfxBadge: React.FC<{
+  text?: string;
+  enterFrame: number;
+  durationFrames?: number;
+  fontSize?: number;
+  color?: string;
+  rotateDeg?: number;
+}> = ({
+  text = 'ドン!!',
+  enterFrame,
+  durationFrames = 48,
+  fontSize = 86,
+  color = POP_GOLD,
+  rotateDeg = -8,
+}) => {
+  if (enterFrame < 0 || enterFrame >= durationFrames) return null;
+  const s = popSpring(enterFrame, 0, { damping: 9, stiffness: 360, mass: 0.5 });
+  const sc = interpolate(s, [0, 1], [1.5, 1]);
+  const fadeStart = Math.max(0, durationFrames - 8);
+  const opacity =
+    enterFrame >= fadeStart
+      ? interpolate(enterFrame, [fadeStart, durationFrames], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1;
+
+  return (
+    <div
+      style={{
+        display: 'inline-block',
+        fontFamily: POP_SANS,
+        fontSize,
+        fontWeight: 900,
+        color,
+        WebkitTextStroke: `10px ${POP_INK}`,
+        paintOrder: 'stroke fill',
+        filter: `drop-shadow(8px 8px 0 ${POP_INK})`,
+        transform: `rotate(${rotateDeg}deg) scale(${sc.toFixed(3)})`,
+        opacity,
+        whiteSpace: 'nowrap',
+        pointerEvents: 'none',
+        userSelect: 'none',
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
 export const MiniCrabMascot: React.FC<{
   size?: number;
   frame: number;
-  pose?: 'peek' | 'steal' | 'cheer' | 'sign';
+  pose?: 'peek' | 'steal' | 'cheer' | 'sign' | 'freeze';
   signText?: string;
   holdingHeart?: boolean;
   flipX?: boolean;
+  enterFrame?: number;
+  sweat?: boolean;
+  alertMark?: boolean;
 }> = ({
   size = 120,
   frame,
@@ -820,10 +896,28 @@ export const MiniCrabMascot: React.FC<{
   signText,
   holdingHeart = false,
   flipX = false,
+  enterFrame,
+  sweat = false,
+  alertMark = false,
 }) => {
-  const bob = Math.sin(frame * 0.22) * 4;
-  const clawAngle = Math.sin(frame * 0.28) * (pose === 'cheer' ? 16 : 9);
-  const tilt = pose === 'steal' ? Math.sin(frame * 0.35) * 6 : Math.sin(frame * 0.14) * 3;
+  if (enterFrame !== undefined && enterFrame < 0) return null;
+  const enterSc =
+    enterFrame !== undefined
+      ? interpolate(
+          popSpring(enterFrame, 0, { damping: 9, stiffness: 320, mass: 0.55 }),
+          [0, 1],
+          [0, 1]
+        )
+      : 1;
+
+  const isFreeze = pose === 'freeze';
+  const bob = isFreeze ? 0 : Math.sin(frame * 0.22) * 4;
+  const clawAngle = isFreeze ? 0 : Math.sin(frame * 0.28) * (pose === 'cheer' ? 16 : 9);
+  const tilt = isFreeze
+    ? 0
+    : pose === 'steal'
+      ? Math.sin(frame * 0.35) * 6
+      : Math.sin(frame * 0.14) * 3;
 
   return (
     <div
@@ -831,7 +925,8 @@ export const MiniCrabMascot: React.FC<{
         position: 'relative',
         width: size,
         height: size,
-        transform: `translateY(${bob.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scaleX(${flipX ? -1 : 1})`,
+        transform: `translateY(${bob.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scaleX(${flipX ? -1 : 1}) scale(${enterSc.toFixed(3)})`,
+        transformOrigin: '50% 80%',
         pointerEvents: 'none',
       }}
     >
@@ -840,16 +935,16 @@ export const MiniCrabMascot: React.FC<{
           style={{
             position: 'absolute',
             left: '50%',
-            top: -Math.round(size * 0.26),
+            top: -Math.round(size * 0.28),
             transform: `translateX(-50%) scaleX(${flipX ? -1 : 1}) rotate(-4deg)`,
             backgroundColor: '#FFFFFF',
             color: POP_INK,
             border: `4px solid ${POP_INK}`,
             borderRadius: 10,
-            padding: '2px 10px',
+            padding: '2px 12px',
             boxShadow: `4px 4px 0 ${POP_INK}`,
-            fontFamily: POP_DISPLAY,
-            fontSize: Math.max(18, Math.round(size * 0.2)),
+            fontFamily: POP_SANS,
+            fontSize: Math.max(22, Math.round(size * 0.21)),
             fontWeight: 900,
             whiteSpace: 'nowrap',
             zIndex: 3,
@@ -859,6 +954,42 @@ export const MiniCrabMascot: React.FC<{
         </div>
       )}
       <svg width={size} height={size} viewBox="0 0 120 120" style={{ overflow: 'visible' }}>
+        {alertMark && (
+          <g transform={`scale(${flipX ? -1 : 1}, 1)`} style={{ transformOrigin: '60px 10px' }}>
+            <text
+              x="60"
+              y="18"
+              textAnchor="middle"
+              fontFamily={POP_SANS}
+              fontSize="30"
+              fontWeight="900"
+              fill={POP_RED}
+              stroke={POP_INK}
+              strokeWidth="6"
+              paintOrder="stroke fill"
+            >
+              !
+            </text>
+          </g>
+        )}
+        {sweat && (
+          <g>
+            <path
+              d="M96 18 C101 25 103 31 99 34 C95 37 91 33 92 27 Z"
+              fill={POP_CYAN}
+              stroke={POP_INK}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M107 28 C111 33 113 38 110 40 C107 42 103 39 104 34 Z"
+              fill={POP_CYAN}
+              stroke={POP_INK}
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
         {/* Left & Right Claws */}
         <g transform={`translate(24, 46) rotate(${(-clawAngle).toFixed(1)})`}>
           <circle cx="-10" cy="-12" r="13" fill={POP_ORANGE} stroke={POP_INK} strokeWidth="5" />
@@ -1053,3 +1184,384 @@ export const PopPaperGrainOverlay: React.FC<{ frame: number }> = ({ frame }) => 
     }}
   />
 );
+
+export const PunTranslateCard: React.FC<{
+  variant: 'bar' | 'card' | 'loop';
+  timeSec: number;
+  absFrame: number;
+}> = ({ variant, timeSec, absFrame }) => {
+  if (variant === 'bar') {
+    const step = timeSec >= 68.93 ? 2 : timeSec >= 68.66 ? 1 : 0;
+    const isStamped = timeSec >= 69.22;
+    const stampS = isStamped
+      ? popSpring(absFrame - secToFrame(69.22), 0, { damping: 10, stiffness: 320, mass: 0.5 })
+      : 0;
+
+    return (
+      <div
+        style={{
+          width: 780,
+          backgroundColor: '#FFFFFF',
+          border: `5px solid ${POP_INK}`,
+          borderRadius: 18,
+          boxShadow: `10px 10px 0 ${POP_INK}`,
+          overflow: 'hidden',
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: POP_BLUE,
+            color: '#FFFFFF',
+            padding: '5px 16px',
+            borderBottom: `4px solid ${POP_INK}`,
+            fontFamily: POP_DISPLAY,
+            fontSize: 18,
+            letterSpacing: 2,
+          }}
+        >
+          <span>QUICK TRANSLATE // 逐字</span>
+          <span style={{ color: POP_GOLD }}>JP → EN</span>
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '10px 18px',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div
+              style={{
+                padding: '4px 12px',
+                borderRadius: 10,
+                border: `3px solid ${POP_INK}`,
+                backgroundColor: step >= 0 ? '#E8F1FF' : '#F4F4F6',
+                fontFamily: POP_SANS,
+                fontSize: 22,
+                fontWeight: 900,
+                color: POP_INK,
+              }}
+            >
+              アイ → <span style={{ color: POP_BLUE }}>I</span>
+            </div>
+            <div
+              style={{
+                padding: '4px 14px',
+                borderRadius: 10,
+                border: `3px solid ${POP_INK}`,
+                backgroundColor: step >= 1 ? '#FFE9EE' : '#F4F4F6',
+                opacity: step >= 1 ? 1 : 0.35,
+                fontFamily: POP_SANS,
+                fontSize: 24,
+                fontWeight: 900,
+                color: POP_INK,
+                transform: step === 1 ? 'scale(1.06)' : undefined,
+              }}
+            >
+              脳 → <span style={{ color: POP_RED, fontSize: 28 }}>know</span>
+            </div>
+            <div
+              style={{
+                padding: '4px 12px',
+                borderRadius: 10,
+                border: `3px solid ${POP_INK}`,
+                backgroundColor: step >= 2 ? '#FFF4D6' : '#F4F4F6',
+                opacity: step >= 2 ? 1 : 0.35,
+                fontFamily: POP_SANS,
+                fontSize: 22,
+                fontWeight: 900,
+                color: POP_INK,
+              }}
+            >
+              ユー → <span style={{ color: POP_ORANGE }}>you</span>
+            </div>
+          </div>
+          {isStamped && (
+            <div
+              style={{
+                backgroundColor: POP_RED,
+                color: '#FFFFFF',
+                border: `4px solid ${POP_INK}`,
+                borderRadius: 12,
+                padding: '4px 14px',
+                fontFamily: POP_SANS,
+                fontSize: 24,
+                fontWeight: 900,
+                transform: `rotate(-4deg) scale(${interpolate(stampS, [0, 1], [1.45, 1]).toFixed(3)})`,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              我懂你。
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'card') {
+    const enterS = popSpring(absFrame - secToFrame(143.2), 0, { damping: 12, stiffness: 280 });
+    const flipProgress = clamp01((timeSec - 144.35) / 0.12);
+    const scaleX =
+      timeSec < 144.35
+        ? 1
+        : flipProgress < 0.5
+          ? interpolate(flipProgress, [0, 0.5], [1, 0.05])
+          : interpolate(flipProgress, [0.5, 1], [0.05, 1]);
+    const isBack = timeSec >= 144.35 && flipProgress >= 0.5;
+    const qBounce =
+      timeSec >= 144.05
+        ? interpolate(
+            popSpring(absFrame - secToFrame(144.05), 0, { damping: 8, stiffness: 360, mass: 0.45 }),
+            [0, 1],
+            [1.45, 1]
+          )
+        : 0;
+
+    return (
+      <div
+        style={{
+          width: 680,
+          backgroundColor: isBack ? POP_RED : '#FFFFFF',
+          border: `5px solid ${POP_INK}`,
+          borderRadius: 20,
+          boxShadow: `10px 10px 0 ${POP_INK}`,
+          overflow: 'hidden',
+          transform: `scale(${interpolate(enterS, [0, 1], [0.86, 1]).toFixed(3)}) scaleX(${scaleX.toFixed(3)})`,
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: isBack ? POP_INK : POP_BLUE,
+            color: '#FFFFFF',
+            padding: '6px 18px',
+            borderBottom: `4px solid ${POP_INK}`,
+            fontFamily: POP_DISPLAY,
+            fontSize: 20,
+            letterSpacing: 2,
+          }}
+        >
+          <span>{isBack ? 'QUICK TRANSLATE // 反问' : 'QUICK TRANSLATE // 逐字'}</span>
+          <span style={{ color: POP_GOLD }}>{isBack ? 'YOU KNOW ME?' : 'JP → EN'}</span>
+        </div>
+
+        {!isBack ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 18,
+              padding: '16px 20px',
+            }}
+          >
+            <div
+              style={{
+                padding: '6px 14px',
+                borderRadius: 12,
+                border: `4px solid ${POP_INK}`,
+                backgroundColor: '#E8F1FF',
+                fontFamily: POP_SANS,
+                fontSize: 26,
+                fontWeight: 900,
+                color: POP_INK,
+              }}
+            >
+              ユー → <span style={{ color: POP_BLUE }}>you</span>
+            </div>
+            {timeSec >= 143.66 && (
+              <div
+                style={{
+                  padding: '6px 16px',
+                  borderRadius: 12,
+                  border: `4px solid ${POP_INK}`,
+                  backgroundColor: '#FFE8EE',
+                  fontFamily: POP_SANS,
+                  fontSize: 28,
+                  fontWeight: 900,
+                  color: POP_INK,
+                }}
+              >
+                悩 → <span style={{ color: POP_RED, fontSize: 36 }}>know</span>
+              </div>
+            )}
+            {timeSec >= 144.05 && (
+              <div
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: 12,
+                  border: `4px solid ${POP_INK}`,
+                  backgroundColor: '#FFF5D6',
+                  fontFamily: POP_SANS,
+                  fontSize: 26,
+                  fontWeight: 900,
+                  color: POP_INK,
+                  transform: `scale(${qBounce.toFixed(3)})`,
+                }}
+              >
+                ミー？ → <span style={{ color: POP_ORANGE }}>me?</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 20,
+              padding: '14px 24px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: POP_SERIF,
+                fontSize: 52,
+                fontWeight: 900,
+                color: '#FFFFFF',
+                WebkitTextStroke: `4px ${POP_INK}`,
+                paintOrder: 'stroke fill',
+              }}
+            >
+              你懂我？
+            </span>
+            <span
+              style={{
+                backgroundColor: POP_GOLD,
+                color: POP_INK,
+                border: `4px solid ${POP_INK}`,
+                borderRadius: 12,
+                padding: '4px 14px',
+                fontFamily: POP_DISPLAY,
+                fontSize: 22,
+                letterSpacing: 1.5,
+                transform: 'rotate(-3deg)',
+              }}
+            >
+              CLAUDE REVERSAL!
+            </span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // variant === 'loop' (K3 @ 155.88s - 156.98s)
+  const flipP = clamp01((timeSec - 156.53) / 0.085);
+  const scaleX =
+    timeSec < 156.53
+      ? 1
+      : flipP < 0.5
+        ? interpolate(flipP, [0, 0.5], [1, 0.05])
+        : interpolate(flipP, [0.5, 1], [0.05, 1]);
+  const isBack = timeSec >= 156.53 && flipP >= 0.5;
+  const activeWord = timeSec >= 156.48 ? 2 : timeSec >= 156.24 ? 1 : 0;
+
+  return (
+    <div
+      style={{
+        width: 740,
+        backgroundColor: isBack ? POP_GOLD : '#FFFFFF',
+        border: `5px solid ${POP_INK}`,
+        borderRadius: 18,
+        boxShadow: `10px 10px 0 ${POP_INK}`,
+        overflow: 'hidden',
+        transform: `scaleX(${scaleX.toFixed(3)})`,
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          backgroundColor: isBack ? POP_INK : POP_BLUE,
+          color: '#FFFFFF',
+          padding: '5px 16px',
+          borderBottom: `4px solid ${POP_INK}`,
+          fontFamily: POP_DISPLAY,
+          fontSize: 18,
+          letterSpacing: 2,
+        }}
+      >
+        <span>{isBack ? 'CALLBACK // 呼应回环' : 'QUICK TRANSLATE // 逐字'}</span>
+        <span style={{ color: POP_GOLD }}>{isBack ? '∞ LOOP' : 'JP → EN'}</span>
+      </div>
+
+      {!isBack ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 24,
+            padding: '12px 20px',
+          }}
+        >
+          {(['I', 'know', 'you'] as const).map((w, idx) => (
+            <span
+              key={w}
+              style={{
+                padding: '4px 16px',
+                borderRadius: 10,
+                border: `3px solid ${POP_INK}`,
+                backgroundColor:
+                  activeWord >= idx ? (idx === 1 ? '#FFE8EE' : '#E8F1FF') : '#F4F4F6',
+                color: activeWord >= idx ? (idx === 1 ? POP_RED : POP_BLUE) : '#9AA0B2',
+                fontFamily: POP_DISPLAY,
+                fontSize: idx === 1 ? 32 : 28,
+                letterSpacing: 1.5,
+              }}
+            >
+              {w}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 20,
+            padding: '10px 20px',
+          }}
+        >
+          <span
+            style={{
+              backgroundColor: POP_INK,
+              color: POP_GOLD,
+              borderRadius: 10,
+              padding: '4px 16px',
+              fontFamily: POP_DISPLAY,
+              fontSize: 30,
+              letterSpacing: 2,
+            }}
+          >
+            you &amp; me ♥
+          </span>
+          <span
+            style={{
+              fontFamily: POP_SANS,
+              fontSize: 28,
+              fontWeight: 900,
+              color: POP_INK,
+            }}
+          >
+            我懂你，你也懂我。
+          </span>
+        </div>
+      )}
+    </div>
+  );
+};

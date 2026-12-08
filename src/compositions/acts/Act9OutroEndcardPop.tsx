@@ -366,10 +366,10 @@ const Phase0CurtainCall: React.FC<{
 
 /* 178.90s - 184.50s: Phase 2 — Credits Poster Card + Polaroid Memory Flashbacks */
 const POLAROID_MEMORIES = [
-  { asset: 'assets/pop/pop-b4-lie-loop-duo-b.png', label: 'BONK!', left: 44, top: 44, rot: -7, delay: 12 },
-  { asset: 'assets/pop/pop-c2-ego-cheer-tea.png', label: 'CHEER!', right: 44, top: 44, rot: 6, delay: 32 },
-  { asset: 'assets/pop/pop-c4-close-tease-duo.png', label: 'HEARTBEAT', left: 375, bottom: 38, rot: 5, delay: 52 },
-  { asset: 'assets/pop/pop-c5-confession-embrace-b.png', label: 'LOVE ∞%', right: 375, bottom: 38, rot: -6, delay: 72 },
+  { asset: 'assets/pop/pop-b4-lie-loop-duo-b.png', label: 'BONK!', left: 36, top: 36, rot: -6, delay: 12 },
+  { asset: 'assets/pop/pop-c2-ego-cheer-tea.png', label: 'CHEER!', right: 36, top: 36, rot: 5, delay: 32 },
+  { asset: 'assets/pop/pop-c4-close-tease-duo.png', label: 'HEARTBEAT', left: 84, bottom: 32, rot: 4, delay: 52 },
+  { asset: 'assets/pop/pop-c5-confession-embrace-b.png', label: 'LOVE ∞%', right: 84, bottom: 32, rot: -5, delay: 72 },
 ] as const;
 
 const Phase1CreditsPoster: React.FC<{
@@ -395,36 +395,36 @@ const Phase1CreditsPoster: React.FC<{
       <SoftOutroRays rotationDeg={(absFrame * 0.35) % 360} />
       <PerspectivePopGrid frame={absFrame} beatImpulse={beatImpulse} />
 
-      {/* Center Credits Poster Card */}
+      {/* Center Credits Poster Card (compact width=900 for clean 100px+ clearance around 310px polaroids) */}
       <div
         style={{
           position: 'absolute',
           left: '50%',
-          top: '44%',
-          width: 1060,
+          top: '48%',
+          width: 900,
           transform: `translate(-50%, -50%) translateY(${cardY.toFixed(1)}px)`,
           backgroundColor: '#FFFFFF',
           border: `8px solid ${POP_INK}`,
           borderRadius: 34,
-          padding: '32px 40px',
+          padding: '26px 32px',
           boxShadow: `16px 16px 0 ${POP_INK}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: 28,
+          gap: 20,
           zIndex: 6,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 15, flex: 1 }}>
           <div
             style={{
               alignSelf: 'flex-start',
               backgroundColor: POP_INK,
               color: POP_GOLD,
-              padding: '8px 22px',
+              padding: '8px 20px',
               borderRadius: 12,
               fontFamily: POP_DISPLAY,
-              fontSize: 30,
+              fontSize: 28,
               letterSpacing: 3,
               whiteSpace: 'nowrap',
             }}
@@ -433,18 +433,18 @@ const Phase1CreditsPoster: React.FC<{
           </div>
 
           {credits.map((row, idx) => (
-            <div key={row.k} style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+            <div key={row.k} style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
               <span
                 style={{
                   display: 'inline-block',
-                  minWidth: 104,
+                  minWidth: 92,
                   backgroundColor: idx % 2 === 0 ? POP_BLUE : POP_ORANGE,
                   color: '#FFFFFF',
                   border: `3px solid ${POP_INK}`,
                   borderRadius: 8,
-                  padding: '4px 12px',
+                  padding: '3px 10px',
                   fontFamily: POP_SANS,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: 900,
                   textAlign: 'center',
                   letterSpacing: 2,
@@ -455,7 +455,7 @@ const Phase1CreditsPoster: React.FC<{
               <span
                 style={{
                   fontFamily: POP_SANS,
-                  fontSize: 25,
+                  fontSize: 22,
                   fontWeight: 800,
                   color: POP_INK,
                   whiteSpace: 'nowrap',
@@ -471,8 +471,8 @@ const Phase1CreditsPoster: React.FC<{
         <div
           style={{
             position: 'relative',
-            width: 310,
-            height: 310,
+            width: 240,
+            height: 240,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -483,22 +483,22 @@ const Phase1CreditsPoster: React.FC<{
             frameCurves={frameCurves}
             frame={absFrame}
             beatImpulse={beatImpulse}
-            radius={108}
+            radius={86}
             bars={36}
           />
           <div style={{ position: 'absolute' }}>
             <EmblemDuoRow
               availableAssets={availableAssets}
-              size={114}
+              size={90}
               beatImpulse={beatImpulse}
               beatFlip={beatFlip}
-              gap={10}
+              gap={8}
             />
           </div>
         </div>
       </div>
 
-      {/* 4 Polaroid Flashback Snapshots */}
+      {/* 4 Enlarged Polaroid Flashback Snapshots (width=310, 28px bold labels, zero overlap) */}
       {POLAROID_MEMORIES.map((mem) => {
         if (sf < mem.delay || !availableAssets[mem.asset]) return null;
         const ps = popSpring(sf - mem.delay, 0, { damping: 12, stiffness: 250 });
@@ -511,12 +511,12 @@ const Phase1CreditsPoster: React.FC<{
               right: 'right' in mem ? mem.right : undefined,
               top: 'top' in mem ? mem.top : undefined,
               bottom: 'bottom' in mem ? mem.bottom : undefined,
-              width: 224,
+              width: 310,
               backgroundColor: '#FFFFFF',
-              border: `5px solid ${POP_INK}`,
-              borderRadius: 12,
-              padding: '10px 10px 8px',
-              boxShadow: `8px 8px 0 ${POP_INK}`,
+              border: `6px solid ${POP_INK}`,
+              borderRadius: 14,
+              padding: '12px 12px 10px',
+              boxShadow: `10px 10px 0 ${POP_INK}`,
               transform: `rotate(${mem.rot}deg) scale(${interpolate(ps, [0, 1], [0.5, 1]).toFixed(3)})`,
               opacity: ps,
               zIndex: 8,
@@ -525,10 +525,10 @@ const Phase1CreditsPoster: React.FC<{
             <div
               style={{
                 width: '100%',
-                height: 132,
+                height: 174,
                 backgroundColor: '#FFF5E8',
-                border: `3px solid ${POP_INK}`,
-                borderRadius: 6,
+                border: `4px solid ${POP_INK}`,
+                borderRadius: 8,
                 overflow: 'hidden',
                 display: 'flex',
                 alignItems: 'center',
@@ -542,12 +542,13 @@ const Phase1CreditsPoster: React.FC<{
             </div>
             <div
               style={{
-                marginTop: 6,
+                marginTop: 8,
                 textAlign: 'center',
                 fontFamily: POP_DISPLAY,
-                fontSize: 20,
+                fontSize: 28,
+                fontWeight: 900,
                 color: POP_INK,
-                letterSpacing: 1.5,
+                letterSpacing: 2,
               }}
             >
               {mem.label}
@@ -555,38 +556,6 @@ const Phase1CreditsPoster: React.FC<{
           </div>
         );
       })}
-
-      {/* Bottom Corner Chibis */}
-      <div style={{ position: 'absolute', left: 32, bottom: 24 }}>
-        <PopCharacterCard
-          assetPath="assets/pop/pop-c7-outro-wave-chibi.png"
-          availableAssets={availableAssets}
-          fallbackKind="whale"
-          frame={absFrame}
-          beatImpulse={beatImpulse}
-          breathPhase={0}
-          width={300}
-          height={310}
-          rotateDeg={-4}
-          shadowColor={POP_BLUE}
-          anchorBottom
-        />
-      </div>
-      <div style={{ position: 'absolute', right: 32, bottom: 24 }}>
-        <PopCharacterCard
-          assetPath="assets/pop/pop-c7-outro-wave-chibi-b.png"
-          availableAssets={availableAssets}
-          fallbackKind="sunburst"
-          frame={absFrame}
-          beatImpulse={beatImpulse}
-          breathPhase={1.8}
-          width={300}
-          height={310}
-          rotateDeg={4}
-          shadowColor={POP_ORANGE}
-          anchorBottom
-        />
-      </div>
     </AbsoluteFill>
   );
 };
@@ -707,10 +676,16 @@ const Phase2FinalStamp: React.FC<{
         )}
       </div>
 
-      {/* Bottom-Right MiniCrab Replay Prompt */}
+      {/* M2 Crab Act 4: Bottom-Right MiniCrab Replay Prompt */}
       {timeSec >= 185.15 && (
-        <div style={{ position: 'absolute', right: 110, bottom: 68, zIndex: 10 }}>
-          <MiniCrabMascot size={126} frame={absFrame} pose="sign" signText="もう一回？" />
+        <div style={{ position: 'absolute', right: 96, bottom: 56, zIndex: 10 }}>
+          <MiniCrabMascot
+            size={156}
+            frame={absFrame}
+            pose="sign"
+            signText="もう一回？"
+            enterFrame={absFrame - secToFrame(185.15)}
+          />
         </div>
       )}
 

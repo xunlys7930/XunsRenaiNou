@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate } from 'remotion';
 import {
   ChromaticText,
   LiveSvgHeart,
+  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -240,11 +241,18 @@ const Chibi123WeightScene: React.FC<{
   const isWeightPhase = timeSec >= 46.17;
   const activeCount = timeSec >= 44.28 ? 3 : timeSec >= 43.88 ? 2 : 1;
   const pushScale = isWeightPhase
-    ? interpolate(timeSec, [46.17, 49.75], [1.03, 1.09], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    ? interpolate(timeSec, [46.17, 49.75], [1.04, 1.12], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
     : interpolate(timeSec, [43.48, 46.17], [1, 1.04], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: isWeightPhase ? '#FFF4E6' : POP_CREAM }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: isWeightPhase ? '#FFF4E6' : POP_CREAM,
+        backgroundImage: isWeightPhase
+          ? 'repeating-linear-gradient(-26deg, #FFF4E6 0 42px, #FFE8CE 42px 84px)'
+          : undefined,
+      }}
+    >
       <PerspectivePopGrid
         frame={absFrame}
         beatImpulse={beatImpulse}
@@ -252,14 +260,15 @@ const Chibi123WeightScene: React.FC<{
         opacity={0.24}
       />
 
-      {/* Full-body Chibi Swapping at 46.17s */}
+      {/* Full-body Chibi Swapping at 46.17s -> Mirrored Left Close-up Camera */}
       <div
         style={{
           position: 'absolute',
-          right: 80,
-          top: 145,
+          left: isWeightPhase ? 48 : undefined,
+          right: isWeightPhase ? undefined : 80,
+          top: isWeightPhase ? 120 : 145,
           transform: `scale(${pushScale.toFixed(3)})`,
-          transformOrigin: '60% 60%',
+          transformOrigin: isWeightPhase ? '42% 45%' : '60% 60%',
         }}
       >
         <PopCharacterCard
@@ -269,9 +278,11 @@ const Chibi123WeightScene: React.FC<{
           frame={absFrame}
           beatImpulse={beatImpulse}
           breathPhase={isWeightPhase ? 1.5 : 0}
+          cropScale={isWeightPhase ? 1.12 : 1}
+          cropOrigin="50% 35%"
           width={760}
           height={760}
-          rotateDeg={isWeightPhase ? 3 : -3}
+          rotateDeg={isWeightPhase ? -3 : -3}
           shadowColor={isWeightPhase ? POP_ORANGE : POP_BLUE}
         />
       </div>
@@ -335,11 +346,11 @@ const Chibi123WeightScene: React.FC<{
         <div
           style={{
             position: 'absolute',
-            left: 92,
-            top: 160,
+            right: 84,
+            top: 168,
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'flex-start',
+            alignItems: 'flex-end',
             gap: 26,
           }}
         >
@@ -461,6 +472,24 @@ const UnsaidSplitScene: React.FC<{
           transform: 'translateX(-50%) rotate(2.2deg)',
         }}
       />
+
+      {/* M2 Crab Act 1: peeking beside Claude's book at 50.4s */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 1020,
+          bottom: 165,
+          zIndex: 14,
+          filter: 'drop-shadow(0 0 5px #FAF4E8) drop-shadow(0 0 2px #FAF4E8)',
+        }}
+      >
+        <MiniCrabMascot
+          size={135}
+          frame={absFrame}
+          pose="peek"
+          enterFrame={absFrame - secToFrame(50.4)}
+        />
+      </div>
 
       <div style={{ position: 'absolute', left: 88, top: 82 }}>
         <PopWordSticker

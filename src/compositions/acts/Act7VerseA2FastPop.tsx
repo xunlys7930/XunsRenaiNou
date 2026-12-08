@@ -5,7 +5,6 @@ import {
   HazardTickerBar,
   LiveSvgCross,
   LiveSvgHeart,
-  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -271,6 +270,32 @@ const Scene1DoubleGame: React.FC<{
             </>
           )}
         </div>
+      </div>
+
+      {/* M4 Comedy UI Capsule: stuck at 99.9% until 99.2s overflow */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: 120,
+          transform: 'translateX(-50%)',
+          backgroundColor: timeSec >= 99.2 ? POP_RED : '#FFFFFF',
+          color: timeSec >= 99.2 ? '#FFFFFF' : POP_INK,
+          border: `4px solid ${POP_INK}`,
+          borderRadius: 999,
+          padding: '5px 20px',
+          boxShadow: `6px 6px 0 ${POP_INK}`,
+          fontFamily: POP_SANS,
+          fontSize: 20,
+          fontWeight: 900,
+          letterSpacing: 1,
+          whiteSpace: 'nowrap',
+          zIndex: 10,
+        }}
+      >
+        {timeSec >= 99.2
+          ? '156% OVERFLOW!! // もう手遅れ'
+          : 'LOADING 99.9% (あと少しで好きになる)'}
       </div>
 
       {/* Phrase 1 Stickers (94.63s - 97.56s) */}
@@ -645,9 +670,7 @@ const Scene3MineClaim: React.FC<{
             anchorBottom
           />
         </div>
-        <div style={{ position: 'absolute', left: 36, bottom: 98, zIndex: 14 }}>
-          <MiniCrabMascot size={115} frame={absFrame} pose="sign" signText="顔真っ赤!" />
-        </div>
+        {/* Scatter MiniCrab removed: crab now follows 4-act main storyline */}
         <div
           style={{
             position: 'absolute',

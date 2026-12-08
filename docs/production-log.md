@@ -104,7 +104,14 @@
 * **全片完成度**：Batch B（4 组）、Batch S（3 组）、Batch C（7 组 + 蓝鲸 × 小螃蟹双徽章，含 `pop-c4` 与 `pop-c6-b` 双人比心手部返工定稿）全部通过品红底 QA 入库；**Acts 1–9（`00:00.0–03:06.5`）** 已全片贯通接入 `RenaiNouFull`。
 * **观众审片与全片精修**：整合三方观众审片建议（见 [audience-review-2026-12-07.md](./audience-review-2026-12-07.md) 与 Studio 实机评审），落地 `PopCharacterCard` 四档情绪动效（`pop / tender / shock / float`）、三层视差、多风格转场（`wipe / iris-heart / flash / fade`）、`34px` 中文字幕与短句安全延寿（`findDisplayCue`）、全片「恋愛脳」真唱同步逐字弹出、木牌实测 `-15.2°` 倾角对齐与小螃蟹爬行彩蛋、片尾拍立得回忆杀与 `FIN.` 彩蛋延时缓白。
 * **新增交付物**：高对比专属封面 `RenaiNouCover`（`src/compositions/RenaiNouCover.tsx`）与可选 `-18 dBFS` 轻拟音轨离线生成脚本 `scripts/generate_pop_sfx.py`（默认 `enableSfx: false`）。
-* **当前待办与已知事项**：
+* **该轮快照的待办**：
   1. 为 `<Composition>` 绑定轻量 Zod `schema`（暴露 `enableSfx`、`sfxVolume`、`showZhSubtitles`），消除 Remotion Studio 右侧 Props 面板的不可编辑提示；
   2. 确认封面 `RenaiNouCover` 保持拥抱图还是切换为手部已修好的新版双人比心图 `pop-c6-finale-call-response-b.png`；
   3. 审片定稿后使用 Windows 本机 Chrome 导出 1080p60 正式成片。
+
+## 7. 封面定稿与 1440p60 正式输出（2026-12-08）
+
+- **观众反馈精修**：标题拆为三拍，主歌拟声词延时，螃蟹彩蛋调整位置与最大缩放下的安全边距，桥段补充谐音翻牌与双人机位变化。1977 附近抽查进入和退场，3060 附近抽查小螃蟹在缩放中的完整性。
+- **封面定稿**：主 `RenaiNouCover` 采用铅笔分镜破框版。人物局部修改后保留挽臂、抱书和书顶螃蟹，标题通过 Remotion 排入左下留白。无字原画和成图由本地素材交接。
+- **Studio 选项**：已添加 Zod Props 表单。中文字幕默认开启，额外拟音默认关闭，正式输出沿用这组设置。
+- **本地正式成片**：`out/renainou-1440p60.mp4`，2560×1440、60 fps、H.264，共 11,280 帧（03:08），AAC 双声道 48 kHz，520,576,695 字节。Windows 本机 Chrome 双并发耗时约 13 分 19 秒。已完成音视频全量解码和六处关键画面抽查，并通过 TypeScript 检查与 10 项单测。

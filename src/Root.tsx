@@ -5,7 +5,9 @@ import {
   POP_DEMO_START_FRAME,
   PopDemoSlice,
 } from './compositions/PopDemoSlice.tsx';
-import { RenaiNouCover } from './compositions/RenaiNouCover.tsx';
+import { RenaiNouCover, RenaiNouCoverStoryboard } from './compositions/RenaiNouCover.tsx';
+import { RenaiNouCoverB } from './compositions/RenaiNouCoverB.tsx';
+import { RenaiNouCoverC } from './compositions/RenaiNouCoverC.tsx';
 import { RenaiNouFull } from './compositions/RenaiNouFull.tsx';
 import {
   CLIMAX_SLICE_DURATION,
@@ -146,6 +148,8 @@ async function loadProjectData(): Promise<RenaiNouProps> {
     'assets/pop/pop-c4-close-tease-duo-b.png',
     'assets/pop/pop-emblems-duo.png',
     'assets/pop/pop-emblems-duo-b.png',
+    'assets/pop/pop-cover-hero-v1.png',
+    'assets/pop/pop-cover-storyboard-v2.png',
   ]);
   for (const shot of SHOT_MANIFEST) {
     uniquePaths.add(shot.assetPath);
@@ -285,6 +289,48 @@ export const RemotionRoot: React.FC = () => {
       <Still
         id="RenaiNouCover"
         component={RenaiNouCover as unknown as React.ComponentType<Record<string, unknown>>}
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={async () => {
+          const loaded = await getProjectDataCached();
+          return {
+            props: loaded as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      <Still
+        id="RenaiNouCoverStoryboard"
+        component={RenaiNouCoverStoryboard as unknown as React.ComponentType<Record<string, unknown>>}
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={async () => {
+          const loaded = await getProjectDataCached();
+          return {
+            props: loaded as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      <Still
+        id="RenaiNouCoverB"
+        component={RenaiNouCoverB as unknown as React.ComponentType<Record<string, unknown>>}
+        width={MV_WIDTH}
+        height={MV_HEIGHT}
+        defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={async () => {
+          const loaded = await getProjectDataCached();
+          return {
+            props: loaded as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      <Still
+        id="RenaiNouCoverC"
+        component={RenaiNouCoverC as unknown as React.ComponentType<Record<string, unknown>>}
         width={MV_WIDTH}
         height={MV_HEIGHT}
         defaultProps={DEFAULT_EMPTY_PROPS as unknown as Record<string, unknown>}

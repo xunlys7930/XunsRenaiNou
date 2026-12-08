@@ -7,7 +7,6 @@ import {
   HazardTickerBar,
   LiveSvgCross,
   LiveSvgHeart,
-  MiniCrabMascot,
   POP_BLUE,
   POP_CREAM,
   POP_CYAN,
@@ -20,9 +19,11 @@ import {
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
+  PopImpactSfxBadge,
   PopSunburstWheel,
   PopTransitionOverlay,
   PopWordSticker,
+  PunTranslateCard,
   RadialSpectrumRing,
   StaggeredRenaiNouTitle,
   pickTwoFrameAsset,
@@ -394,10 +395,7 @@ const Scene2Karamatte: React.FC<{
         }}
       />
 
-      {/* Chorus 1 Hidden MiniCrab Easter Egg cheering in bottom-right */}
-      <div style={{ position: 'absolute', right: 34, bottom: 98, zIndex: 14 }}>
-        <MiniCrabMascot size={115} frame={absFrame} pose="cheer" holdingHeart />
-      </div>
+      {/* Chorus 1 scatter crab removed: crab now follows 4-act main storyline */}
 
       {timeSec >= 61.99 && (
         <div
@@ -756,11 +754,14 @@ const Scene4AiNouYou: React.FC<{
             color: '#FFFFFF',
             WebkitTextStroke: `16px ${POP_INK}`,
             paintOrder: 'stroke fill',
-            transform: `scale(${sc.toFixed(3)}) rotate(-4deg)`,
+            transform: `translateY(-44px) scale(${sc.toFixed(3)}) rotate(-4deg)`,
             filter: `drop-shadow(18px 18px 0 ${POP_INK})`,
           }}
         >
           アイ
+        </div>
+        <div style={{ position: 'absolute', left: '50%', bottom: 112, transform: 'translateX(-50%)', zIndex: 16 }}>
+          <PunTranslateCard variant="bar" timeSec={timeSec} absFrame={absFrame} />
         </div>
       </AbsoluteFill>
     );
@@ -786,11 +787,14 @@ const Scene4AiNouYou: React.FC<{
             color: POP_GOLD,
             WebkitTextStroke: `18px ${POP_INK}`,
             paintOrder: 'stroke fill',
-            transform: `scale(${sc.toFixed(3)}) rotate(4deg)`,
+            transform: `translateY(-44px) scale(${sc.toFixed(3)}) rotate(4deg)`,
             filter: `drop-shadow(18px 18px 0 ${POP_INK})`,
           }}
         >
           脳
+        </div>
+        <div style={{ position: 'absolute', left: '50%', bottom: 112, transform: 'translateX(-50%)', zIndex: 16 }}>
+          <PunTranslateCard variant="bar" timeSec={timeSec} absFrame={absFrame} />
         </div>
       </AbsoluteFill>
     );
@@ -814,8 +818,11 @@ const Scene4AiNouYou: React.FC<{
             opacity: ringOpacity,
           }}
         />
-        <div style={{ transform: `scale(${sc.toFixed(3)})` }}>
+        <div style={{ transform: `translateY(-44px) scale(${sc.toFixed(3)})` }}>
           <ChromaticText text="ユー" fontSize={295} splitPx={Math.max(5, 24 - f * 0.9)} color="#FFFFFF" fontFamily={POP_SERIF} />
+        </div>
+        <div style={{ position: 'absolute', left: '50%', bottom: 112, transform: 'translateX(-50%)', zIndex: 16 }}>
+          <PunTranslateCard variant="bar" timeSec={timeSec} absFrame={absFrame} />
         </div>
       </AbsoluteFill>
     );
@@ -946,6 +953,7 @@ const Scene5RenaiNo: React.FC<{
           fallbackKind={isNoPhase ? 'sunburst' : 'whale'}
           frame={absFrame}
           beatImpulse={beatImpulse}
+          smearFrame={isNoPhase ? absFrame - secToFrame(71.36) : -1}
           width={820}
           height={660}
           rotateDeg={isNoPhase ? 4 : -4}
@@ -964,6 +972,9 @@ const Scene5RenaiNo: React.FC<{
       {isNoPhase && (
         <>
           <HazardTickerBar text="WARNING // RENAI NO! // BLOCKED!" frame={absFrame} top="22%" bg={POP_RED} fg="#FFFFFF" rotateDeg={-8} speed={6.5} />
+          <div style={{ position: 'absolute', left: 690, top: 210, zIndex: 15 }}>
+            <PopImpactSfxBadge text="ドン!!" enterFrame={phaseFrame} rotateDeg={8} />
+          </div>
           <div style={{ position: 'absolute', right: 140, top: '51%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ position: 'absolute', opacity: 0.9 }}>
               <LiveSvgCross progress={crossProg} size={420} color={POP_RED} />
@@ -1129,12 +1140,16 @@ const Scene7SurfaceDeny: React.FC<{
             fallbackKind="sunburst"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            smearFrame={phaseF}
             width={860}
             height={720}
             rotateDeg={beatFlip % 2 === 0 ? 3 : -2}
             shadowColor={POP_RED}
             anchorBottom
           />
+        </div>
+        <div style={{ position: 'absolute', left: 680, top: 200, zIndex: 15 }}>
+          <PopImpactSfxBadge text="ドン!!" enterFrame={phaseF} rotateDeg={-7} />
         </div>
         <div style={{ position: 'absolute', right: 140, top: '50%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ position: 'absolute', opacity: 0.9 }}>

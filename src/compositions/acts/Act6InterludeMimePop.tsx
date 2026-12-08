@@ -543,35 +543,51 @@ const TeaBreakPhase2: React.FC<{
         </div>
       )}
 
-      {/* Playful scuttling MiniCrab Easter Egg (without extra floating hearts) */}
+      {/* M2 Crab Act 2: Stealing heart -> caught & frozen (0.35s) -> "..." sign -> dash away (strictly zero dialogue words in instrumental) */}
       {timeSec >= 87.1 && (() => {
-        const hasHeart = timeSec >= 89.2;
-        const crabProg = interpolate(timeSec, [87.1, 89.2, 91.23], [0, 0.5, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        });
-        const crabX =
-          crabProg < 0.5
-            ? interpolate(crabProg, [0, 0.5], [1180, 680])
-            : interpolate(crabProg, [0.5, 1], [680, 1240]);
-        const crabY = 668 + Math.sin(absFrame * 0.28) * 12;
+        const isFreeze = timeSec >= 88.85 && timeSec < 89.2;
+        const isSign = timeSec >= 89.2 && timeSec < 89.85;
+        const isEscape = timeSec >= 89.85;
+        const isCaught = isFreeze || isSign;
+
+        const crabX = isCaught
+          ? 885
+          : !isEscape
+            ? interpolate(timeSec, [87.1, 88.85], [1180, 885], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })
+            : interpolate(timeSec, [89.85, 91.23], [885, 1360], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              });
+
+        const catchFrames = absFrame - secToFrame(88.85);
+        const catchShake = isFreeze && catchFrames >= 0 && catchFrames < 4
+          ? Math.sin(catchFrames * 2.5) * 8
+          : 0;
+        const crabY = isCaught ? 620 : 620 + Math.sin(absFrame * 0.28) * 12;
 
         return (
           <div
             style={{
               position: 'absolute',
-              left: Math.round(crabX),
+              left: Math.round(crabX + catchShake),
               top: Math.round(crabY),
               zIndex: 15,
               pointerEvents: 'none',
             }}
           >
             <MiniCrabMascot
-              size={120}
+              size={150}
               frame={absFrame}
-              pose="steal"
-              holdingHeart={hasHeart}
-              flipX={crabProg < 0.5}
+              pose={isCaught ? 'freeze' : 'steal'}
+              holdingHeart={timeSec >= 88.6}
+              sweat={isCaught}
+              alertMark={isFreeze}
+              signText={isSign ? '…' : undefined}
+              enterFrame={absFrame - secToFrame(87.1)}
+              flipX={!isEscape}
             />
           </div>
         );
@@ -773,7 +789,7 @@ const EncoreStayPhase3: React.FC<{
           zIndex: 12,
         }}
       >
-        <MiniCrabMascot size={116} frame={absFrame} pose="steal" holdingHeart />
+        <MiniCrabMascot size={140} frame={absFrame} pose="steal" holdingHeart />
       </div>
 
       <div style={{ position: 'absolute', left: 90, top: 130 }}>

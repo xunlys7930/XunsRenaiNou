@@ -19,8 +19,10 @@ import {
   POP_SERIF,
   PerspectivePopGrid,
   PopCharacterCard,
+  PopImpactSfxBadge,
   PopTransitionOverlay,
   PopWordSticker,
+  PunTranslateCard,
   RadialSpectrumRing,
   StaggeredRenaiNouTitle,
   popSpring,
@@ -628,12 +630,17 @@ const Scene2EmptyBowlQuiet: React.FC<{
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const deepSeekX = interpolate(joinProgress, [0, 1], [590, 230]);
+  const deepSeekX = interpolate(joinProgress, [0, 1], [590, 260]);
   const floatY = Math.sin(sf * 0.045) * 6;
-  const quietPush = interpolate(timeSec, [132.62, 138.67], [1, 1.07], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const quietPush = isDuoJoin
+    ? interpolate(timeSec, [135.56, 138.67], [1.07, 1.15], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : interpolate(timeSec, [132.62, 135.56], [1, 1.09], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1A1E33', transform: `scale(${quietPush.toFixed(4)})` }}>
@@ -641,7 +648,7 @@ const Scene2EmptyBowlQuiet: React.FC<{
       <AbsoluteFill
         style={{
           background: isDuoJoin
-            ? 'radial-gradient(circle at 72% 48%, rgba(255, 183, 3, 0.22) 0%, rgba(26, 30, 51, 0) 56%)'
+            ? 'radial-gradient(circle at 60% 46%, rgba(255, 183, 3, 0.28) 0%, rgba(26, 30, 51, 0) 64%)'
             : 'radial-gradient(circle at 50% 48%, rgba(76, 201, 240, 0.18) 0%, rgba(26, 30, 51, 0) 54%)',
           pointerEvents: 'none',
         }}
@@ -684,7 +691,7 @@ const Scene2EmptyBowlQuiet: React.FC<{
         />
       ))}
 
-      {/* DeepSeek Quietly Hugging Empty Bowl */}
+      {/* DeepSeek Quietly Hugging Empty Bowl (Cam 1 -> tighter Cam 2 after 135.56s) */}
       <div
         style={{
           position: 'absolute',
@@ -701,6 +708,8 @@ const Scene2EmptyBowlQuiet: React.FC<{
           beatImpulse={0}
           motionMode="tender"
           breathPhase={0}
+          cropScale={isDuoJoin ? 1.1 : 1}
+          cropOrigin="50% 34%"
           width={740}
           height={700}
           shadowColor="rgba(76, 201, 240, 0.55)"
@@ -708,12 +717,12 @@ const Scene2EmptyBowlQuiet: React.FC<{
         />
       </div>
 
-      {/* Claude Gently Approaching Empty-Handed */}
+      {/* Claude Gently Approaching Empty-Handed (Cam 2 close medium) */}
       {isDuoJoin && (
         <div
           style={{
             position: 'absolute',
-            right: Math.round(interpolate(joinProgress, [0, 1], [60, 210])),
+            right: Math.round(interpolate(joinProgress, [0, 1], [60, 240])),
             bottom: 108,
             opacity: joinProgress,
             transform: `translateY(${(-floatY * 0.8).toFixed(2)}px)`,
@@ -727,6 +736,8 @@ const Scene2EmptyBowlQuiet: React.FC<{
             beatImpulse={0}
             motionMode="tender"
             breathPhase={1.9}
+            cropScale={1.1}
+            cropOrigin="50% 34%"
             width={740}
             height={700}
             shadowColor="rgba(255, 183, 3, 0.55)"
@@ -845,26 +856,72 @@ const Scene3CloseTeaseReversal: React.FC<{
     : -80;
 
   if (isImpactPhase) {
-    const stepText = timeSec >= 144.05 ? 'ミー？' : timeSec >= 143.66 ? '悩' : 'ユー';
-    const stepColor = timeSec >= 144.05 ? POP_GOLD : timeSec >= 143.66 ? POP_RED : POP_CYAN;
-    const stepFrame =
-      timeSec >= 144.05
-        ? absFrame - secToFrame(144.05)
-        : timeSec >= 143.66
-          ? absFrame - secToFrame(143.66)
-          : absFrame - secToFrame(143.2);
-    const punch = interpolate(popSpring(stepFrame, 0, { damping: 10, stiffness: 360 }), [0, 1], [1.45, 1]);
+    const impactScale = interpolate(timeSec, [143.2, 144.8], [1.1, 1.16], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const stampF = absFrame - secToFrame(144.35);
+    const stampShake =
+      stampF >= 0 && stampF < 5 ? Math.sin(stampF * 2.5) * (1 - stampF / 5) * 7 : 0;
+    const tiltS =
+      stampF >= 0
+        ? popSpring(stampF, 0, { damping: 10, stiffness: 280, mass: 0.6 })
+        : 0;
+    const duoTilt = -2.8 * tiltS;
+
     return (
-      <AbsoluteFill style={{ backgroundColor: POP_INK }}>
+      <AbsoluteFill style={{ backgroundColor: '#1B1120' }}>
         <SoftRayBackdrop
-          rotationDeg={(absFrame * 1.4) % 360}
-          colors={['rgba(255, 42, 85, 0.25)', 'rgba(76, 201, 240, 0.2)']}
+          rotationDeg={(absFrame * 0.6) % 360}
+          colors={['rgba(255, 92, 138, 0.2)', 'rgba(255, 183, 3, 0.14)']}
         />
-        <AbsoluteFill style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ transform: `scale(${punch.toFixed(3)})` }}>
-            <ChromaticText text={stepText} fontSize={230} splitPx={14} color={stepColor} />
-          </div>
-        </AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            background:
+              'radial-gradient(circle at 50% 56%, rgba(255, 92, 138, 0.34) 0%, rgba(27, 17, 32, 0) 62%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Keep chin-lift tease duo visible under spotlight + spring head-tilt on stamp */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: 108,
+            transform: `translateX(-50%) translateX(${stampShake.toFixed(1)}px) rotate(${duoTilt.toFixed(2)}deg) scale(${impactScale.toFixed(3)})`,
+            transformOrigin: '50% 75%',
+          }}
+        >
+          <PopCharacterCard
+            assetPath="assets/pop/pop-c4-close-tease-duo-b.png"
+            availableAssets={availableAssets}
+            fallbackKind="duo"
+            frame={absFrame}
+            beatImpulse={0}
+            motionMode="tender"
+            cropScale={1.08}
+            cropOrigin="50% 34%"
+            width={1020}
+            height={700}
+            shadowColor={POP_RED}
+            anchorBottom
+          />
+        </div>
+
+        {/* M11 K2 Core Highlight: PunTranslateCard in safe top area */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: 38,
+            transform: 'translateX(-50%)',
+            zIndex: 18,
+          }}
+        >
+          <PunTranslateCard variant="card" timeSec={timeSec} absFrame={absFrame} />
+        </div>
+
         {whiteFlash > 0 && (
           <AbsoluteFill
             style={{ backgroundColor: `rgba(255, 255, 255, ${whiteFlash.toFixed(3)})`, pointerEvents: 'none' }}
@@ -1150,7 +1207,7 @@ const Scene5KadoJuudoOverload: React.FC<{
             letterSpacing: 2,
           }}
         >
-          <span>LIMIT: カド → ジュウド</span>
+          <span>LIMIT 156% // カド → ジュウド</span>
           <span style={{ color: POP_RED }}>LOVE ∞%!!</span>
         </div>
         <div
@@ -1196,9 +1253,24 @@ const Scene5KadoJuudoOverload: React.FC<{
         />
       </div>
 
-      {/* Final Chorus MiniCrab Easter Egg cheering in bottom-right */}
-      <div style={{ position: 'absolute', right: 34, bottom: 98, zIndex: 14 }}>
-        <MiniCrabMascot size={115} frame={absFrame} pose="cheer" holdingHeart />
+      {/* M2 Crab Act 3: 200px bottom-center above ZhSubtitleBar holding "私も!!" */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          bottom: 112,
+          transform: 'translateX(-50%)',
+          zIndex: 16,
+        }}
+      >
+        <MiniCrabMascot
+          size={200}
+          frame={absFrame}
+          pose="sign"
+          signText="私も!!"
+          holdingHeart
+          enterFrame={absFrame - secToFrame(151.45)}
+        />
       </div>
 
       <div style={{ position: 'absolute', left: 90, top: 210 }}>
@@ -1268,8 +1340,21 @@ const Scene6UnstableEncore: React.FC<{
           }}
         />
         <AbsoluteFill style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <ChromaticText text={word} fontSize={240} splitPx={14} color={col} />
+          <div style={{ transform: 'translateY(-52px)' }}>
+            <ChromaticText text={word} fontSize={240} splitPx={14} color={col} />
+          </div>
         </AbsoluteFill>
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: 112,
+            transform: 'translateX(-50%)',
+            zIndex: 16,
+          }}
+        >
+          <PunTranslateCard variant="loop" timeSec={timeSec} absFrame={absFrame} />
+        </div>
       </AbsoluteFill>
     );
   }
@@ -1374,9 +1459,47 @@ const Scene7CallResponseRound: React.FC<{
   availableAssets: Record<string, boolean>;
 }> = ({ sf, absFrame, timeSec, beatImpulse, availableAssets }) => {
   if (timeSec >= 165.09) {
+    // M1 Corrected Typewriter Backspace Drama (66 frames in 165.09s - 166.20s)
+    const f = Math.max(0, absFrame - secToFrame(165.09));
+    const isDeleteO = f >= 9 && f < 15;
+    const isDeleteN = f >= 15 && f < 21;
+    const isBoom = f >= 21;
+    const boomF = Math.max(0, f - 21);
+
+    const typedPrefix = f < 9 ? '恋愛NO' : isDeleteO ? '恋愛N' : '恋愛';
+    const cursorOn = Math.floor(f / 3) % 2 === 0;
+    const delShakeX = isDeleteO ? -4 : isDeleteN ? 4 : 0;
+    const boomShakeX =
+      isBoom && boomF < 8 ? Math.sin(boomF * 2.6) * (1 - boomF / 8) * 14 : 0;
+    const boomShakeY =
+      isBoom && boomF < 8 ? Math.cos(boomF * 2.2) * (1 - boomF / 8) * 8 : 0;
+    const nouScale = isBoom
+      ? interpolate(
+          popSpring(boomF, 0, { damping: 9, stiffness: 360, mass: 0.5 }),
+          [0, 1],
+          [1.65, 1]
+        )
+      : 1;
+    const noteScale =
+      boomF >= 3
+        ? popSpring(boomF - 3, 0, { damping: 11, stiffness: 280 })
+        : 0;
+
     return (
-      <AbsoluteFill style={{ backgroundColor: POP_INK }}>
-        <SoftRayBackdrop rotationDeg={(absFrame * 1.2) % 360} />
+      <AbsoluteFill
+        style={{
+          backgroundColor: isBoom ? '#2A0814' : POP_INK,
+          transform: `translate(${(delShakeX + boomShakeX).toFixed(1)}px, ${boomShakeY.toFixed(1)}px)`,
+        }}
+      >
+        <SoftRayBackdrop
+          rotationDeg={(absFrame * (isBoom ? 1.5 : 0.7)) % 360}
+          colors={
+            isBoom
+              ? ['rgba(255, 42, 85, 0.3)', 'rgba(255, 183, 3, 0.22)']
+              : ['rgba(76, 201, 240, 0.16)', 'rgba(255, 42, 85, 0.16)']
+          }
+        />
         <div
           style={{
             position: 'absolute',
@@ -1386,22 +1509,103 @@ const Scene7CallResponseRound: React.FC<{
           }}
         >
           <LiveSvgHeart
-            progress={interpolate(absFrame - secToFrame(165.09), [0, 20], [0, 1], {
+            progress={interpolate(f, [0, 22], [0, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             })}
             size={500}
+            color={isBoom ? POP_RED : POP_BLUE}
           />
         </div>
-        <AbsoluteFill style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <StaggeredRenaiNouTitle
-            absFrame={absFrame}
-            charStartSecs={[165.094, 165.428, 165.853]}
-            suffix="!!"
-            fontSize={204}
-            colors={[POP_CYAN, POP_GOLD, POP_RED]}
-            beatImpulse={beatImpulse}
-          />
+
+        <AbsoluteFill
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 28,
+            paddingBottom: 60,
+          }}
+        >
+          {/* Typewriter Input Box */}
+          <div
+            style={{
+              backgroundColor: isBoom ? POP_RED : '#FFFFFF',
+              border: `8px solid ${isBoom ? POP_GOLD : POP_RED}`,
+              borderRadius: 28,
+              padding: '24px 56px',
+              boxShadow: `14px 14px 0 ${POP_INK}`,
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'center',
+              minWidth: 680,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: POP_SERIF,
+                fontSize: 168,
+                fontWeight: 900,
+                lineHeight: 1.0,
+                color: isBoom ? '#FFFFFF' : POP_INK,
+                letterSpacing: 6,
+                WebkitTextStroke: isBoom ? `8px ${POP_INK}` : undefined,
+                paintOrder: isBoom ? 'stroke fill' : undefined,
+              }}
+            >
+              {typedPrefix}
+            </span>
+            {isBoom ? (
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontFamily: POP_SERIF,
+                  fontSize: 184,
+                  fontWeight: 900,
+                  lineHeight: 1.0,
+                  color: POP_GOLD,
+                  WebkitTextStroke: `12px ${POP_INK}`,
+                  paintOrder: 'stroke fill',
+                  transform: `scale(${nouScale.toFixed(3)}) rotate(-3deg)`,
+                  marginLeft: 6,
+                }}
+              >
+                脳!!
+              </span>
+            ) : (
+              <span
+                style={{
+                  display: 'inline-block',
+                  width: 14,
+                  height: 148,
+                  marginLeft: 12,
+                  backgroundColor: POP_RED,
+                  opacity: cursorOn ? 1 : 0.15,
+                  verticalAlign: 'middle',
+                }}
+              />
+            )}
+          </div>
+
+          {boomF >= 3 && (
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: POP_INK,
+                border: `5px solid ${POP_INK}`,
+                borderRadius: 16,
+                padding: '10px 28px',
+                boxShadow: `8px 8px 0 ${POP_INK}`,
+                fontFamily: POP_SANS,
+                fontSize: 38,
+                fontWeight: 900,
+                transform: `rotate(-2deg) scale(${interpolate(noteScale, [0, 1], [0.6, 1]).toFixed(3)})`,
+              }}
+            >
+              （打错了。也不算了。）
+            </div>
+          )}
         </AbsoluteFill>
       </AbsoluteFill>
     );
@@ -1583,11 +1787,15 @@ const Scene8FinalClimaxHeart: React.FC<{
             fallbackKind="duo"
             frame={absFrame}
             beatImpulse={beatImpulse}
+            smearFrame={boomSf}
             width={1120}
             height={780}
             shadowColor={POP_RED}
             anchorBottom
           />
+        </div>
+        <div style={{ position: 'absolute', right: 140, top: 245, zIndex: 16 }}>
+          <PopImpactSfxBadge text="ドン!!" enterFrame={boomSf} rotateDeg={9} />
         </div>
         <div
           style={{

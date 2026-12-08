@@ -677,11 +677,29 @@ const Act2TitleCardScene: React.FC<{
 }> = ({ sf, absFrame, beatImpulse, frameCurves, availableAssets }) => {
   const slideIn = popSpring(sf, 0, { damping: 12, stiffness: 220 });
   const charSlideX = interpolate(slideIn, [0, 1], [320, 0]);
-  const titleSlam = popSpring(sf, 0, { damping: 10, stiffness: 300 });
-  const titleScale = interpolate(titleSlam, [0, 1], [1.48, 1]) + 0.03 * beatImpulse;
-  const badgeSpring = popSpring(sf, 18, { damping: 13, stiffness: 240 });
+  const badgeSpring = popSpring(sf, 28, { damping: 13, stiffness: 240 });
 
-  const shakeInit = sf < 10 ? Math.sin(sf * 2.6) * (1 - sf / 10) * 8 : 0;
+  // 三拍快砸（sf = 0 / 12 / 24，0.6 秒内全砸完）+ 3 次短促震动
+  const slamDelays = [0, 12, 24] as const;
+  const slamChars = [
+    { ch: '恋', color: POP_BLUE, tilt: -4 },
+    { ch: '愛', color: POP_CYAN, tilt: 2 },
+    { ch: '脳', color: POP_ORANGE, tilt: -3 },
+  ] as const;
+
+  let shakeInit = 0;
+  for (const d of slamDelays) {
+    const lf = sf - d;
+    if (lf >= 0 && lf < 6) {
+      shakeInit += Math.sin(lf * 2.7) * (1 - lf / 6) * 8;
+    }
+  }
+
+  // 中段 sf >= 150 节拍变奏：人物靠拢推进 + 脉冲胶囊徽章
+  const midBeatS = sf >= 150 ? popSpring(sf - 150, 0, { damping: 11, stiffness: 260 }) : 0;
+  const midPushScale = 1 + midBeatS * 0.06;
+  const midInwardX = midBeatS * 24;
+
   const flashInit = sf < 5 ? interpolate(sf, [0, 5], [0.76, 0], { extrapolateRight: 'clamp' }) : 0;
   const endStretch = sf >= 303 ? interpolate(sf, [303, 333], [1, 1.07], { extrapolateRight: 'clamp' }) : 1;
   const dotShift = (sf * 0.9) % 44;
@@ -757,7 +775,8 @@ const Act2TitleCardScene: React.FC<{
           position: 'absolute',
           left: 20,
           bottom: -28,
-          transform: `translateX(${(-charSlideX).toFixed(1)}px)`,
+          transform: `translateX(${(-charSlideX + midInwardX).toFixed(1)}px) scale(${midPushScale.toFixed(3)})`,
+          transformOrigin: '50% 100%',
         }}
       >
         <PopCharacterCard
@@ -779,7 +798,8 @@ const Act2TitleCardScene: React.FC<{
           position: 'absolute',
           right: 20,
           bottom: -28,
-          transform: `translateX(${charSlideX.toFixed(1)}px)`,
+          transform: `translateX(${(charSlideX - midInwardX).toFixed(1)}px) scale(${midPushScale.toFixed(3)})`,
+          transformOrigin: '50% 100%',
         }}
       >
         <PopCharacterCard
@@ -797,20 +817,39 @@ const Act2TitleCardScene: React.FC<{
         />
       </div>
 
-      {/* Hero Title Poster: Whole "恋愛脳" slams in immediately on cut */}
+      {/* Hero Title Poster: 三拍快砸 恋 → 愛 → 脳 + 中段节拍脉冲徽章 */}
       <div
         style={{
           position: 'absolute',
           left: '50%',
           top: '37%',
-          transform: `translate(-50%, -50%) translate(${shakeInit.toFixed(1)}px, ${(shakeInit * 0.5).toFixed(1)}px) rotate(-2.5deg) scale(${titleScale.toFixed(3)})`,
+          transform: `translate(-50%, -50%) translate(${shakeInit.toFixed(1)}px, ${(shakeInit * 0.5).toFixed(1)}px) rotate(-2.5deg) scale(${(1 + 0.03 * beatImpulse).toFixed(3)})`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 22,
+          gap: 20,
           zIndex: 10,
         }}
       >
+        {sf >= 150 && (
+          <div
+            style={{
+              backgroundColor: POP_BLUE,
+              color: '#FFFFFF',
+              border: `4px solid ${POP_INK}`,
+              borderRadius: 999,
+              padding: '5px 24px',
+              fontSize: 22,
+              fontWeight: 900,
+              fontFamily: POP_DISPLAY,
+              letterSpacing: 3,
+              boxShadow: `5px 5px 0 ${POP_INK}`,
+              transform: `scale(${(interpolate(midBeatS, [0, 1], [0.7, 1]) + 0.04 * beatImpulse).toFixed(3)})`,
+            }}
+          >
+            BPM 156 // TRACK 01
+          </div>
+        )}
         <div
           style={{
             display: 'flex',
@@ -824,11 +863,27 @@ const Act2TitleCardScene: React.FC<{
             filter: `drop-shadow(16px 16px 0 ${POP_INK})`,
           }}
         >
-          <span style={{ color: POP_BLUE }}>恋</span>
-          <span style={{ color: POP_CYAN }}>愛</span>
-          <span style={{ color: POP_ORANGE }}>脳</span>
+          {slamChars.map((item, idx) => {
+            const delay = slamDelays[idx];
+            if (sf < delay) return null;
+            const s = popSpring(sf, delay, { damping: 9, stiffness: 340, mass: 0.55 });
+            const sc = interpolate(s, [0, 1], [1.68, 1]);
+            const ty = interpolate(s, [0, 1], [-48, 0]);
+            return (
+              <span
+                key={item.ch}
+                style={{
+                  color: item.color,
+                  display: 'inline-block',
+                  transform: `translateY(${ty.toFixed(1)}px) rotate(${item.tilt}deg) scale(${sc.toFixed(3)})`,
+                }}
+              >
+                {item.ch}
+              </span>
+            );
+          })}
         </div>
-        {sf >= 18 && (
+        {sf >= 28 && (
           <div
             style={{
               backgroundColor: POP_INK,
